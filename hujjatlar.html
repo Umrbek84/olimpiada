@@ -380,6 +380,77 @@
       cursor: pointer;
     }
 
+
+    /* Lex.uz Quick Hub */
+    .lex-hub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .lex-hub-header {
+      margin-bottom: 14px;
+    }
+    .lex-hub-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lex-hub-title i {
+      color: var(--primary-light);
+    }
+    .lex-hub-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .lex-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .lex-hub-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none !important;
+      color: #f1f5f9;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+      text-align: center;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .lex-hub-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+    .lex-hub-btn.lex-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    .lex-hub-btn.lex-primary:hover {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+    }
+
     /* Results Header */
     .results-meta {
       display: flex;
@@ -1066,6 +1137,44 @@
       </div>
     </section>
 
+
+    <!-- Lex.uz Quick Hub -->
+    <div class="lex-hub-card">
+      <div class="lex-hub-header">
+        <h3 class="lex-hub-title">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          Qolgan barça taʼlim hujjatlarini Lex.uz saytidan olişingiz mumkin
+        </h3>
+        <p class="lex-hub-subtitle">Havolalar rasmiy Lex.uz bazasiga olib boradi</p>
+      </div>
+      <div class="lex-hub-grid">
+        <a class="lex-hub-btn lex-primary" href="https://lex.uz/uz/classifiers/7300" target="_blank" rel="noopener">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Lex.uz: Taʼlim, fan, madaniyat</span>
+        </a>
+        <a class="lex-hub-btn" href="https://lex.uz/uz/search/all?lang=4&amp;okoz=7301&amp;status=Y&amp;minor=N" target="_blank" rel="noopener">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <span>Barça amaldagi taʼlim hujjatlari</span>
+        </a>
+        <a class="lex-hub-btn" href="https://lex.uz/uz/search/all?lang=4&amp;okoz=22709&amp;status=Y&amp;minor=N" target="_blank" rel="noopener">
+          <i class="fa-solid fa-school"></i>
+          <span>Umumiy örta taʼlim</span>
+        </a>
+        <a class="lex-hub-btn" href="https://lex.uz/uz/search/all?lang=4&amp;okoz=22708&amp;status=Y&amp;minor=N" target="_blank" rel="noopener">
+          <i class="fa-solid fa-shapes"></i>
+          <span>Maktabgaça taʼlim</span>
+        </a>
+        <a class="lex-hub-btn" href="https://lex.uz/uz/search/all?lang=4&amp;okoz=21104&amp;status=Y&amp;minor=N" target="_blank" rel="noopener">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Pedagoglar maqomi</span>
+        </a>
+        <a class="lex-hub-btn" href="https://lex.uz/uz/search/all?lang=4&amp;okoz=22714&amp;status=Y&amp;minor=N" target="_blank" rel="noopener">
+          <i class="fa-solid fa-puzzle-piece"></i>
+          <span>Qöşimça taʼlim</span>
+        </a>
+      </div>
+    </div>
+
     <!-- Results Meta -->
     <div class="results-meta">
       <div class="results-count" id="resultsCount">
@@ -1527,6 +1636,30 @@
   .category-tabs .tab-count { margin-left:auto; flex-shrink:0; }
   .category-tabs .tab-btn:first-child { grid-column:1 / -1; justify-content:center; }
   .category-tabs .tab-btn:first-child .tab-count { margin-left:0; }
+  /* Lex.uz Hub Mobile Rules */
+  .lex-hub-card {
+    padding: 14px 14px;
+    margin-bottom: 16px;
+  }
+  .lex-hub-title {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+  .lex-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .lex-hub-grid .lex-hub-btn:nth-child(1),
+  .lex-hub-grid .lex-hub-btn:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+  .lex-hub-btn {
+    padding: 9px 10px;
+    font-size: 0.8rem;
+    min-width: 0;
+  }
+
   #um-floating-home { width:44px !important; height:44px !important; min-width:0 !important; padding:0 !important; justify-content:center !important; font-size:0 !important; gap:0 !important; }
   #um-floating-home span { display:none !important; }
 }
