@@ -12,10 +12,11 @@
     "size": "2.14MB",
     "excerpt": "O‘zbekiston Respublikasi Maktabgacha va maktab taʼlimi vazirining 2026-yil 10-apreldagi 133-sonli buyrug‘i bilan umumiy o‘rta taʼlim muassasalarining 2026–2027-o‘quv yiliga mo‘ljallangan tayanch o‘quv rejalari hamda tushuntirish xatlari tasdiqlangan. 4-sinflarda Informatika fani kiritilgan, haftalik dars soatlari meʼyorlari belgilangan.",
     "description": "2026–2027-o‘quv yili uchun maktablarning tayanch o‘quv rejalari, haftalik dars soatlari taqsimoti, tushuntirish xati hamda 4-sinflarda Informatika fani joriy etilishi tartibi.",
-    "pdf_url": "https://xalqtaliminfo.uz/storage/documents/1781502831Til_egasi_xalqtalim638.pdf",
+    "pdf_url": "https://idum.uz/wp-content/uploads/max%20file/www.idum.uz__Tayanch_oquv_reja_2026-2027.pdf",
     "pdf_ru_url": null,
-    "lex_url": "https://lex.uz",
-    "source_url": "https://t.me/talimxujjatlari"
+    "lex_url": null,
+    "source_url": "https://t.me/talimxujjatlari",
+    "local_pdf": "assets/docs/hujjat_133_vazirlik.pdf"
   },
   {
     "id": "3271_nizom",
@@ -30,10 +31,11 @@
     "size": "450KB",
     "excerpt": "Umumiy o‘rta taʼlim muassasalarida pedagog xodimlar o‘rtasida dars soatlarini ustuvor ketma-ketlik (pedagogik toifa, diplom, sertifikat va boshqalar) asosida adolatli taqsimlash va tarifikatsiya ro‘yxatini shakllantirish tartibi.",
     "description": "Maktablarda pedagoglar o‘rtasida dars soatlarini 1- va 2-bosqich ko‘rsatkichlari, ustuvor ketma-ketlik asosida avtomatik va adolatli taqsimlash yo‘riqnomasi.",
-    "pdf_url": "https://lex.uz/docs/-4878470",
+    "pdf_url": "https://idum.uz/wp-content/uploads/max%20file/www.idum.uz_Sinflarni_komplektlash_hamda_tarifikatsiya_3271-1-yangi.pdf",
     "pdf_ru_url": null,
-    "lex_url": "https://lex.uz/docs/-4878470",
-    "source_url": "https://lex.uz/docs/-4878470"
+    "lex_url": "https://lex.uz/docs/4878470",
+    "source_url": "https://lex.uz/docs/-4878470",
+    "local_pdf": "assets/docs/hujjat_3271_vazirlik.pdf"
   },
   {
     "id": "49",
