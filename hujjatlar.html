@@ -526,6 +526,7 @@
     }
 
     .btn-view-doc {
+      text-decoration: none !important;
       flex: 1.2;
       min-width: 120px;
       display: inline-flex;
@@ -545,11 +546,13 @@
       white-space: nowrap;
     }
     .btn-view-doc:hover {
+      text-decoration: none !important;
       background: linear-gradient(135deg, #3b82f6, #2563eb);
       transform: translateY(-1px);
     }
 
     .btn-download-quick {
+      text-decoration: none !important;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -566,12 +569,14 @@
       white-space: nowrap;
     }
     .btn-download-quick:hover {
+      text-decoration: none !important;
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
       border-color: rgba(255, 255, 255, 0.25);
     }
 
     .btn-lex-link {
+      text-decoration: none !important;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -588,6 +593,7 @@
       white-space: nowrap;
     }
     .btn-lex-link:hover {
+      text-decoration: none !important;
       background: rgba(56, 189, 248, 0.2);
       color: #fff;
       border-color: #38bdf8;
@@ -754,6 +760,13 @@
       text-align: center;
       background: #0b1329;
     }
+    .pdf-notice-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
     .pdf-notice-icon {
       width: 68px;
       height: 68px;
@@ -853,14 +866,42 @@
         border: none;
       }
       .modal-head {
-        padding: 10px 14px;
+        padding: 12px 14px 10px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .modal-title-wrap {
+        width: 100%;
+        min-width: 0;
       }
       .modal-title {
         font-size: 0.95rem;
+        line-height: 1.35;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .modal-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .modal-ctrls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+        margin-top: 2px;
       }
       .view-mode-tabs .v-tab {
-        padding: 5px 8px;
-        font-size: 0.75rem;
+        padding: 6px 11px;
+        font-size: 0.78rem;
       }
       .pane-text {
         padding: 16px;
@@ -868,6 +909,24 @@
       }
       .pdf-toolbar-bottom {
         padding: 8px 12px;
+      }
+      .pdf-notice-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 290px;
+        margin: 0 auto;
+      }
+      .pdf-notice-actions .btn-view-doc,
+      .pdf-notice-actions .btn-download-quick {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+        padding: 11px 16px;
+        font-size: 0.9rem;
+        border-radius: 12px;
+        text-align: center;
       }
       .footer-inner {
         flex-direction: column;
@@ -1056,11 +1115,11 @@
             <div class="pdf-notice-icon">
               <i class="fa-solid fa-file-pdf"></i>
             </div>
-            <h3 class="pdf-notice-title">Bu hujjat sayt içida körsatilmaydi</h3>
+            <h3 class="pdf-notice-title">PDF faylni oçiş</h3>
             <p class="pdf-notice-desc">
-              Uşbu rasmiy hujjat taşqi manbada joylaşgan. Uni yangi oynada to‘liq oçişingiz yoki PDF shaklida yuklab olişingiz mumkin.
+              Bu qurilmada PDF sayt içida körsatilmaydi. Uni yangi oynada oçib öqişingiz yoki yuklab olişingiz mumkin.
             </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <div class="pdf-notice-actions">
               <a id="btnExternalOpen" href="#" target="_blank" class="btn-view-doc" style="padding:11px 22px;font-size:0.92rem;border-radius:12px;">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i> Yangi oynada oçiş
               </a>
@@ -1083,7 +1142,7 @@
                 <i class="fa-solid fa-arrow-up-right-from-square"></i> Lex.uz
               </a>
               <a id="modalDownloadBtn" href="#" download target="_blank" class="btn-view-doc" style="padding:6px 14px;font-size:0.82rem;">
-                <i class="fa-solid fa-download"></i> PDF yuklash
+                <i class="fa-solid fa-download"></i> PDF yuklaş
               </a>
             </div>
           </div>
