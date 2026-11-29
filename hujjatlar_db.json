@@ -713,6 +713,26 @@
     "gdrive_id": "1AS44nodfgMDOvqL2yaCRsvT6_wQlM9yr"
   },
   {
+    "id": "157",
+    "category_key": "hukumat",
+    "category_title": "Vazirlar Mahkamasi qarorlari",
+    "category_badge": "VM Qarori",
+    "category_icon": "fa-solid fa-building-columns",
+    "title": "Vazirlar Mahkamasining 2021-yil 15-oktyabrdagi 646-son qarori",
+    "doc_date": "2021-yil 15-oktyabrdagi",
+    "doc_num": "646-son",
+    "excerpt": "",
+    "pdf_url": null,
+    "pdf_ru_url": null,
+    "lex_url": "https://lex.uz/uz/docs/5679889",
+    "source_url": null,
+    "local_pdf": null,
+    "date": "15.10.2021",
+    "size": "185.98KB",
+    "description": "Taʼlim darajasi yuqori bo‘lmagan maktablarga malakali o‘qituvchi-pedagoglarni jalb qilish chora-tadbirlari to‘g‘risida (2026-yil avgustgacha kiritilgan o‘zgarishlar bilan)",
+    "gdrive_id": "1YeF68QDjzUuPKs760wd7Sy21uDtALit8"
+  },
+  {
     "id": "51",
     "category_key": "hukumat",
     "category_title": "Vazirlar Mahkamasi qarorlari",
@@ -730,6 +750,26 @@
     "size": "1.01MB",
     "description": "",
     "gdrive_id": "13qDsOAGyvO45KRaAWKgttT_ijyz7m0p1"
+  },
+  {
+    "id": "158",
+    "category_key": "hukumat",
+    "category_title": "Vazirlar Mahkamasi qarorlari",
+    "category_badge": "VM Qarori",
+    "category_icon": "fa-solid fa-building-columns",
+    "title": "Vazirlar Mahkamasining 2020-yil 12-oktyabrdagi 646-son qarori",
+    "doc_date": "2020-yil 12-oktyabrdagi",
+    "doc_num": "646-son",
+    "excerpt": "",
+    "pdf_url": null,
+    "pdf_ru_url": null,
+    "lex_url": "https://lex.uz/docs/5044726",
+    "source_url": null,
+    "local_pdf": null,
+    "date": "12.10.2020",
+    "size": "264.94KB",
+    "description": "Umumtaʼlim fanlarini bilish darajasini baholashning milliy test tizimini joriy etish to‘g‘risida (2026-yil iyulgacha kiritilgan o‘zgarishlar bilan)",
+    "gdrive_id": "1vS92u2kZsel3-lPfZQrSubrvJoE6BJDa"
   },
   {
     "id": "155",
