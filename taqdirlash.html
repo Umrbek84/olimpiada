@@ -284,5 +284,9 @@ b.addEventListener('click',function(){var r=window.matchMedia&&window.matchMedia
 <script data-goatcounter="https://umamatov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 <script src="qulaylik.js" defer></script>
+<script>/* #goliblar havolasi: suratlar yuklangach ham şu bölimda qoladi */
+(function(){if(location.hash!=='#goliblar')return;var stop=false;['touchstart','wheel','mousedown','keydown'].forEach(function(e){addEventListener(e,function(){stop=true},{passive:true,once:true})});
+function go(){var g=document.getElementById('goliblar');if(g&&!stop)g.scrollIntoView({behavior:'instant',block:'start'})}
+addEventListener('load',function(){[0,300,900,1800,3000].forEach(function(t){setTimeout(go,t)})})})();</script>
 </body>
 </html>
