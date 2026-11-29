@@ -48,6 +48,8 @@ for name, (desc, in_rss, image) in PAGES.items():
     else:
         tags.append(f'<meta name="description" content="{e(desc)}">')
     tags.append(f'<meta property="og:description" content="{e(desc)}">')
+    if name == "index.html":  # Google Search Console tasdiğı — öçirilmasin
+        tags.append('<meta name="google-site-verification" content="pf844c7jOjvc0-GUkooYl9WW6c7IVfNazrTPE4DRZYc">')
     if image:
         tags.append(f'<meta property="og:image" content="{SITE}{image}">')
     m = re.search(r'<meta charset=[^>]*>', clean, re.I)
@@ -56,7 +58,7 @@ for name, (desc, in_rss, image) in PAGES.items():
     if new != src:
         path.write_bytes(new.encode("utf-8"))
     # sana: faylning oxirgi commit sanasi
-    iso = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cI", "--", name],
+    iso = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cI", "--invert-grep", "--grep=^feat(seo)", "--", name],
                          capture_output=True, text=True).stdout.strip()
     when = dt.datetime.fromisoformat(iso.replace("Z", "+00:00")) if iso else dt.datetime.now(dt.timezone.utc)
     urls.append(f"  <url><loc>{url}</loc><lastmod>{when.date()}</lastmod></url>")
