@@ -2373,21 +2373,24 @@
     }
   </style>
   <style id="qalpoq">
-    /* Qiş mavsumi: logotipga qişki qalpoq. Bahorda şu <style> blokini öçiriş kifoya. */
+    /* Qiş mavsumi: «u» harfi katta va qalpoq kiygan. Bahorda: şu <style> blokini öçiriş va matndagi <span class="ub">u</span> ni oddiy «u» ga almaştiriş (ikon qaytadi). */
     .mg-sb-logo,.mg-mobile-logo,.mg-drawer-brand,.mg-banner-brand,.mg-footer-logo { position: relative; }
     .mg-sb-logo::before,.mg-mobile-logo::before,.mg-drawer-brand::before,.mg-banner-brand::before,.mg-footer-logo::before {
       content: ""; position: absolute; z-index: 2; pointer-events: none;
-      width: calc(var(--s) * .84); height: calc(var(--s) * .709);
-      left: calc(var(--x) + var(--s) * -.205); top: calc(var(--y) + var(--s) * -.40);
-      transform: rotate(-22deg); transform-origin: 58% 78%;
+      width: var(--f); height: calc(var(--f) * .845);
+      left: calc(var(--x) + var(--f) * -.12); top: calc(50% - var(--f) * 1.0);
+      transform: rotate(-18deg); transform-origin: 50% 90%;
       filter: drop-shadow(0 1.5px 1.5px rgba(8, 36, 84, .35));
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 54'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5a52'/%3E%3Cstop offset='.55' stop-color='%23e3202a'/%3E%3Cstop offset='1' stop-color='%23a80d1c'/%3E%3C/linearGradient%3E%3CradialGradient id='w' cx='.38' cy='.32' r='.75'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.65' stop-color='%23f4f8fd'/%3E%3Cstop offset='1' stop-color='%23c7d5e8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M17 41C18 26 25 10 39 7C50 5 58 19 59 40Z' fill='url(%23r)'/%3E%3Cpath d='M39 7C27 3 14 8 9 21L12 30C17 20 25 17 34 20C37 14 39 10 39 7Z' fill='url(%23r)'/%3E%3Cpath d='M34 20C37 15 40 12 45 11C40 14 37 19 35 25Z' fill='%238f0a17' opacity='.55'/%3E%3Cpath d='M24 33C26 23 31 15 39 11' fill='none' stroke='%23ff9a92' stroke-width='2.2' stroke-linecap='round' opacity='.75'/%3E%3Cg fill='url(%23w)'%3E%3Ccircle cx='17' cy='43' r='7'/%3E%3Ccircle cx='25' cy='42' r='7.6'/%3E%3Ccircle cx='34' cy='41.5' r='7.8'/%3E%3Ccircle cx='43' cy='41.5' r='7.8'/%3E%3Ccircle cx='51' cy='42' r='7.4'/%3E%3Ccircle cx='57' cy='43.5' r='5.8'/%3E%3C/g%3E%3Ccircle cx='10.5' cy='29' r='8.2' fill='url(%23w)' stroke='%23c3d1e4' stroke-width='.7'/%3E%3C/svg%3E") center / contain no-repeat;
     }
-    .mg-sb-logo { --s: 38px; --x: 8px; --y: 4px; }
-    .mg-mobile-logo { --s: 34px; --x: 0px; --y: 0px; }
-    .mg-drawer-brand { --s: 36px; --x: 0px; --y: 1px; }
-    .mg-banner-brand { --s: 42px; --x: 0px; --y: 0px; }
-    .mg-footer-logo { --s: 40px; --x: 0px; --y: 0px; }
+    .mg-sb-logo > svg, .mg-mobile-logo > svg, .mg-drawer-brand > svg, .mg-banner-brand > svg, .mg-footer-logo > svg { display: none; }
+    .ub { font-style: normal; font-size: 1.9em; line-height: .8; display: inline-block; vertical-align: baseline; margin-right: .02em; }
+    .mg-sb-logo { --f: 38px; --x: 12px; padding-left: 12px; }
+    .mg-mobile-logo { --f: 28px; --x: 0px; }
+    .mg-drawer-brand { --f: 28px; --x: 0px; }
+    .mg-drawer-brand::before { top: calc(var(--f) * -.4); }
+    .mg-banner-brand { --f: 34px; --x: 0px; }
+    .mg-footer-logo { --f: 38px; --x: 0px; }
   </style>
 </head>
 <body>
@@ -2406,7 +2409,7 @@
         <rect x="16" y="16" width="28" height="28" rx="6" fill="#FFFFFF"/>
         <path d="M23.5 30.2L28.2 34.8L37.5 24.5" stroke="#0068E0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <span class="mg-sb-brand-name">umamatov.uz</span>
+      <span class="mg-sb-brand-name"><span class="ub">u</span>mamatov.uz</span>
     </a>
 
     <nav class="mg-sb-nav" id="sbIconNav">
@@ -2465,7 +2468,7 @@
           <path d="M23.5 30.2L28.2 34.8L37.5 24.5" stroke="#0068E0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div>
-          <b>umamatov.uz</b>
+          <b><span class="ub">u</span>mamatov.uz</b>
           <small>Qöşköpir tumani · Taʼlim portali</small>
         </div>
       </div>
@@ -2534,7 +2537,7 @@
               <rect x="16" y="16" width="28" height="28" rx="6" fill="#0068E0"/>
               <path d="M23.5 30.2L28.2 34.8L37.5 24.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <strong style="font-size:15px;font-weight:800;color:#0068E0;">umamatov.uz</strong>
+            <strong style="font-size:15px;font-weight:800;color:#0068E0;"><span class="ub">u</span>mamatov.uz</strong>
           </a>
 
           <a href="#home" class="mg-portal-title">
@@ -2716,7 +2719,7 @@
                 <rect x="16" y="16" width="28" height="28" rx="6" fill="#0068E0"/>
                 <path d="M23.5 30.2L28.2 34.8L37.5 24.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span>umamatov.uz</span>
+              <span><span class="ub">u</span>mamatov.uz</span>
             </div>
           </div>
 
@@ -3278,7 +3281,7 @@
                 <rect x="16" y="16" width="28" height="28" rx="6" fill="#0068E0"/>
                 <path d="M23.5 30.2L28.2 34.8L37.5 24.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span>umamatov.uz</span>
+              <span><span class="ub">u</span>mamatov.uz</span>
             </a>
             <div class="mg-footer-desc">Qöşköpir tumani taʼlim bölimi — Rasmiy monitoring, olimpiada va axborot portali</div>
             <div class="mg-footer-hint">Xorazm viloyati Taʼlim va ilm-fan boşqarmasi huzuridagi Qöşköpir tumani taʼlim bölimi boş mutaxassisi Umrbek Mamatov portali.</div>
