@@ -3528,7 +3528,7 @@
             maxEl.textContent = mx + '°';
             minEl.textContent = mn + '°';
             if (iconEl) {
-              if (wc >= 71) iconEl.innerHTML = SVGS.snow;
+              if ((wc >= 71 && wc <= 77) || wc === 85 || wc === 86) iconEl.innerHTML = SVGS.snow;
               else if (wc >= 51) iconEl.innerHTML = SVGS.rain;
               else if (wc >= 2) iconEl.innerHTML = (d.current && d.current.is_day === 0) ? SVGS.partlyNight : SVGS.partly;
               else iconEl.innerHTML = (d.current && d.current.is_day === 0) ? SVGS.moon : SVGS.sun;
