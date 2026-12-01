@@ -35,7 +35,7 @@ for name, (desc, in_rss, image) in PAGES.items():
     src = path.read_bytes().decode("utf-8")
     clean = MARK.sub("", src)
     title = " ".join(html.unescape(re.search(r"<title>(.*?)</title>", clean, re.S).group(1)).split())
-    url = SITE if name == "index.html" else SITE + name
+    url = SITE if name == "index.html" else SITE + ("hujjatlar" if name == "hujjatlar.html" else name)
     tags = ['<meta name="robots" content="max-image-preview:large">',
             f'<link rel="canonical" href="{url}">',
             f'<link rel="alternate" type="application/rss+xml" title="umamatov.uz" href="{SITE}rss.xml">',
