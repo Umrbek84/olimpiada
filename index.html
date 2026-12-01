@@ -734,6 +734,19 @@
       opacity: 0.82;
     }
 
+    .mg-temp-now {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding-right: 12px;
+      margin-right: 2px;
+      border-right: 1.5px solid rgba(255, 255, 255, 0.4);
+    }
+    .mg-temp-now[hidden] { display: none; }
+    .mg-temp-now b { font-size: 34px; font-weight: 700; line-height: 1; }
+    .mg-temp-now small { font-size: 10.5px; font-weight: 600; opacity: 0.85; margin-top: 2px; letter-spacing: 0; }
+    .mg-temp-range { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; }
+
     /* Search Box */
     .mg-search-wrap {
       position: relative;
@@ -2233,6 +2246,11 @@
         width: 14px;
         height: 14px;
       }
+      .mg-temp-now { padding-right: 8px; margin-right: 0; }
+      .mg-temp-now b { font-size: 26px; }
+      .mg-temp-now:not([hidden]) + .mg-temp-range { flex-direction: column; align-items: flex-start; gap: 3px; font-size: 13px; }
+      .mg-temp-now:not([hidden]) + .mg-temp-range .mg-temp-dash { display: none; }
+      .mg-temp-now:not([hidden]) + .mg-temp-range .mg-temp-part svg { width: 11px; height: 11px; }
       .mg-region-pill.dark {
         display: none;
       }
@@ -2603,6 +2621,8 @@
                   </span>
                 </div>
                 <div class="mg-weather-temp" id="weatherTemp">
+                  <span class="mg-temp-now" id="tempNow" title="Hozirgi harorat" hidden><b id="tempNowVal">--°</b><small>hozir</small></span>
+                  <span class="mg-temp-range">
                   <span class="mg-temp-part">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
                     <span id="tempMax">--°</span>
@@ -2611,6 +2631,7 @@
                   <span class="mg-temp-part">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
                     <span id="tempMin">--°</span>
+                  </span>
                   </span>
                 </div>
               </div>
@@ -3507,6 +3528,11 @@
               else if (wc >= 51) iconEl.innerHTML = SVGS.rain;
               else if (wc >= 2) iconEl.innerHTML = SVGS.partly;
               else iconEl.innerHTML = SVGS.sun;
+            }
+            var nowEl = document.getElementById('tempNow');
+            if (nowEl && d.current && typeof d.current.temperature_2m === 'number') {
+              document.getElementById('tempNowVal').textContent = Math.round(d.current.temperature_2m) + '°';
+              nowEl.hidden = false;
             }
             if (widgetEl && d.current && typeof d.current.temperature_2m === 'number') {
               widgetEl.title = 'Qöşköpir tumani (Xorazm): hozir ' + Math.round(d.current.temperature_2m) + '°C, kunlik ' + mx + '° / ' + mn + '° (Open-Meteo jonli)';
