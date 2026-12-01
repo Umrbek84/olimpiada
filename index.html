@@ -3513,8 +3513,12 @@
         snow: '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 30h21a7.5 7.5 0 0 0 1.3-14.88A9.5 9.5 0 0 0 18 14.5 7 7 0 0 0 14 30Z" fill="#FFFFFF"/><g fill="#E0F2FE"><circle cx="17" cy="37" r="2.3"/><circle cx="24" cy="39" r="2.3"/><circle cx="31" cy="37" r="2.3"/></g></svg>'
       };
 
+      var CLOUD = '<path d="M16 37h19a8 8 0 0 0 1.4-15.88A10 10 0 0 0 17 20.5a7.5 7.5 0 0 0-1 16.5Z" fill="#FFFFFF" fill-opacity="0.95"/>';
+      SVGS.moon = '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M30 8a17 17 0 1 0 11 25A15 15 0 0 1 30 8Z" fill="#FDE68A"/></svg>';
+      SVGS.partlyNight = '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6a12 12 0 1 0 12 17A11 11 0 0 1 20 6Z" fill="#FDE68A"/>' + CLOUD + '</svg>';
+
       function loadWeather() {
-        fetch('https://api.open-meteo.com/v1/forecast?latitude=41.5333&longitude=60.35&current=temperature_2m,weathercode&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=Asia%2FTashkent&forecast_days=1')
+        fetch('https://api.open-meteo.com/v1/forecast?latitude=41.5333&longitude=60.35&current=temperature_2m,weathercode,is_day&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=Asia%2FTashkent&forecast_days=1')
           .then(function(r) { return r.json(); })
           .then(function(d) {
             if (!d || !d.daily) return;
@@ -3526,8 +3530,8 @@
             if (iconEl) {
               if (wc >= 71) iconEl.innerHTML = SVGS.snow;
               else if (wc >= 51) iconEl.innerHTML = SVGS.rain;
-              else if (wc >= 2) iconEl.innerHTML = SVGS.partly;
-              else iconEl.innerHTML = SVGS.sun;
+              else if (wc >= 2) iconEl.innerHTML = (d.current && d.current.is_day === 0) ? SVGS.partlyNight : SVGS.partly;
+              else iconEl.innerHTML = (d.current && d.current.is_day === 0) ? SVGS.moon : SVGS.sun;
             }
             var nowEl = document.getElementById('tempNow');
             if (nowEl && d.current && typeof d.current.temperature_2m === 'number') {
