@@ -65,8 +65,8 @@
       --mg-radius-sm: 10px;
       --mg-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.035);
       --mg-shadow-hover: 0 10px 26px rgba(0, 104, 224, 0.11);
-      --mg-sidebar-w: 74px;
-      --mg-sidebar-gap: 97px;
+      --mg-sidebar-w: 266px;
+      --mg-sidebar-gap: 290px;
       --mg-transition: all 0.22s ease;
     }
 
@@ -166,7 +166,7 @@
     }
 
     /* ================================================================
-       1. LEFT FIXED BLUE ICON SIDEBAR (my.gov.uz 1-to-1)
+       1. LEFT FIXED BLUE SIDEBAR (Full 266px expanded my.gov.uz 1-to-1)
        ================================================================ */
     .mg-sidebar {
       position: fixed;
@@ -179,105 +179,142 @@
       z-index: 90;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 14px 8px 16px;
+      padding: 18px 14px 16px;
       box-shadow: 0 10px 28px rgba(0, 104, 224, 0.24);
-      overflow: visible;
+      overflow: hidden;
+      color: #FFFFFF;
     }
 
     .mg-sb-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      transition: transform 0.2s ease;
+      gap: 11px;
+      padding: 4px 8px 16px;
+      margin-bottom: 6px;
+      transition: opacity 0.2s ease;
       flex-shrink: 0;
     }
     .mg-sb-logo:hover {
-      transform: scale(1.05);
+      opacity: 0.92;
+    }
+    .mg-sb-brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      line-height: 1;
     }
 
     .mg-sb-nav {
       display: flex;
       flex-direction: column;
-      align-items: center;
       width: 100%;
       flex: 1;
-      gap: 2px;
+      gap: 12px;
       overflow-y: auto;
-      overflow-x: visible;
-      scrollbar-width: none;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
     }
     .mg-sb-nav::-webkit-scrollbar {
+      width: 4px;
+    }
+    .mg-sb-nav::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .mg-sb-nav::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.32);
+      border-radius: 4px;
+    }
+
+    .mg-sb-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mg-sb-group-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 8px 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: left;
+      line-height: 1.3;
+    }
+    .mg-sb-group-head i {
+      font-size: 11px;
+      opacity: 0.85;
+      transition: transform 0.22s ease;
+    }
+    .mg-sb-group.collapsed .mg-sb-group-head i {
+      transform: rotate(-90deg);
+    }
+    .mg-sb-group.collapsed .mg-sb-group-list {
       display: none;
+    }
+
+    .mg-sb-group-list {
+      display: flex;
+      flex-direction: column;
     }
 
     .mg-sb-link {
       position: relative;
-      width: 48px;
-      height: 44px;
-      border-radius: 10px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 18px;
+      gap: 12px;
+      padding: 10px 8px;
+      border-radius: 9px;
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.3;
       transition: var(--mg-transition);
+    }
+    .mg-sb-link i {
+      width: 20px;
+      text-align: center;
+      font-size: 15.5px;
+      color: #8BE0FF;
       flex-shrink: 0;
     }
     .mg-sb-link::after {
       content: "";
       position: absolute;
-      bottom: -1px;
-      left: 10px;
-      right: 10px;
+      bottom: 0;
+      left: 8px;
+      right: 8px;
       height: 1px;
       background: rgba(255, 255, 255, 0.14);
       pointer-events: none;
     }
-    .mg-sb-link.no-sep::after,
     .mg-sb-link:last-child::after {
       display: none;
     }
     .mg-sb-link:hover,
     .mg-sb-link.active {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
       color: #FFFFFF;
     }
-
-    .mg-sb-divider {
-      width: 42px;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.28);
-      border-radius: 2px;
-      margin: 12px 0;
+    .mg-sb-link:hover i,
+    .mg-sb-link.active i {
+      color: #FFFFFF;
+    }
+    .mg-sb-tag {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
       flex-shrink: 0;
-    }
-
-    /* Floating tooltip on desktop sidebar hover */
-    .mg-sb-tooltip {
-      position: fixed;
-      left: 96px;
-      background: #0F172A;
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 8px;
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateX(-6px);
-      transition: opacity 0.15s ease, transform 0.15s ease;
-      z-index: 200;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
-    }
-    .mg-sb-tooltip.show {
-      opacity: 1;
-      transform: translateX(0);
     }
 
     /* ================================================================
@@ -425,9 +462,9 @@
 
     .mg-container {
       width: 100%;
-      max-width: 1175px;
+      max-width: 1520px;
       margin: 0 auto;
-      padding: 0 36px;
+      padding: 0 28px;
     }
 
     /* ================================================================
@@ -553,16 +590,28 @@
       box-shadow: 0 8px 24px rgba(0, 104, 224, 0.42);
     }
 
-    /* Compact header gap at narrower desktop widths */
-    @media (max-width: 1200px) and (min-width: 992px) {
+    /* Compact header gap at narrower desktop widths (1024px - 1340px) */
+    @media (max-width: 1340px) and (min-width: 1024px) {
       .mg-portal-title {
-        font-size: 13.5px;
+        font-size: 13px;
       }
       .mg-header-right {
-        gap: 10px;
+        gap: 9px;
       }
       .mg-hotline {
-        padding-right: 10px;
+        padding-right: 9px;
+      }
+      .mg-hotline-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+      }
+      .mg-hotline-text b {
+        font-size: 12.5px;
+      }
+      .mg-cta-btn {
+        padding: 0 14px;
+        font-size: 13px;
       }
     }
 
@@ -591,8 +640,9 @@
     .mg-hero-top {
       display: flex;
       align-items: center;
-      gap: 26px;
-      margin-bottom: 24px;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
       flex-wrap: wrap;
     }
 
@@ -605,21 +655,54 @@
       letter-spacing: -0.01em;
     }
 
-    .mg-region-strip {
-      display: none;
+    /* Xorazm / Qo'shko'pir weather widget (my.gov.uz 1-to-1) */
+    .mg-weather {
+      display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 600;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .mg-weather-ic {
+      font-size: 30px;
+      color: #FBBF24;
+      filter: drop-shadow(0 2px 6px rgba(251, 191, 36, 0.45));
+      line-height: 1;
+    }
+    .mg-weather-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mg-weather-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
     .mg-region-pill {
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
       background: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
+      white-space: nowrap;
+    }
+    .mg-region-pill.dark {
+      background: rgba(0, 72, 168, 0.35);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .mg-weather-temp {
+      font-size: 22px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .mg-weather-temp small {
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0.9;
     }
 
     /* Search Box */
@@ -2042,9 +2125,8 @@
       }
     }
 
-    @media (max-width: 991px) {
-      .mg-sidebar,
-      .mg-sb-tooltip {
+    @media (max-width: 1023px) {
+      .mg-sidebar {
         display: none !important;
       }
       .mg-shell {
@@ -2088,16 +2170,31 @@
       .mg-hero-top {
         flex-direction: column;
         align-items: stretch;
-        gap: 14px;
+        gap: 12px;
         margin-bottom: 18px;
       }
       .mg-hero-greeting {
         font-size: 28px;
       }
-      .mg-region-strip {
-        display: flex;
+      .mg-weather {
+        order: 2;
+      }
+      .mg-weather-ic {
+        font-size: 24px;
+      }
+      .mg-weather-info {
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 10px;
+      }
+      .mg-weather-temp {
+        font-size: 19px;
+      }
+      .mg-region-pill.dark {
+        display: none;
       }
       .mg-search-wrap {
+        order: 3;
         max-width: 100%;
       }
       .mg-stories-nav {
@@ -2221,39 +2318,60 @@
   <div class="yz-prog" id="yzProg" aria-hidden="true"><i></i></div>
 
   <!-- ================================================================
-       1. LEFT FIXED BLUE ICON SIDEBAR (Desktop 1-to-1 with my.gov.uz)
+       1. LEFT FIXED BLUE SIDEBAR (Full 266px expanded my.gov.uz 1-to-1)
        ================================================================ -->
   <aside class="mg-sidebar" aria-label="Asosiy navigatsiya">
-    <a href="#home" class="mg-sb-logo" title="umamatov.uz — Boş sahifa" aria-label="umamatov.uz Boş sahifa">
-      <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <a href="#home" class="mg-sb-logo" aria-label="umamatov.uz Boş sahifa">
+      <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="4" y="4" width="28" height="28" rx="6" fill="#71B164"/>
         <rect x="10" y="10" width="28" height="28" rx="6" fill="#4EC1F1"/>
         <rect x="16" y="16" width="28" height="28" rx="6" fill="#FFFFFF"/>
         <path d="M23.5 30.2L28.2 34.8L37.5 24.5" stroke="#0068E0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
+      <span class="mg-sb-brand-name">umamatov.uz</span>
     </a>
 
     <nav class="mg-sb-nav" id="sbIconNav">
-      <a href="#home" class="mg-sb-link active" data-tip="Boş sahifa"><i class="fa-solid fa-house"></i></a>
-      <a href="#sohalar" class="mg-sb-link" data-tip="Sohalar va xizmatlar"><i class="fa-solid fa-table-cells-large"></i></a>
-      <a href="https://olimpiada.umamatov.uz/hududiy-natijalar.html" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link" data-tip="Hududiy bosqiç natijalari"><i class="fa-solid fa-medal"></i></a>
-      <a href="https://olimpiada.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link" data-tip="Olimpiada portali (124 ğolib)"><i class="fa-solid fa-trophy"></i></a>
-      <a href="https://test.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link" data-tip="Olimpiada tayyorgarlik testlari"><i class="fa-solid fa-laptop-code"></i></a>
-      <a href="attestatsiya.html" class="mg-sb-link" data-tip="Attestatsiya test grafigi (2026 avgust-dekabr)"><i class="fa-solid fa-calendar-check"></i></a>
-      <a href="https://pedagog.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link" data-tip="Pedagoglar kasbiy rivojlaniş soati test tizimi"><i class="fa-solid fa-book-open-reader"></i></a>
-      <a href="hujjatlar.html" class="mg-sb-link no-sep" data-tip="Rasmiy hujjatlar bazasi (105 ta)"><i class="fa-solid fa-file-contract"></i></a>
+      <!-- 1-guruh: Xizmatlar -->
+      <div class="mg-sb-group">
+        <button type="button" class="mg-sb-group-head" onclick="this.parentNode.classList.toggle('collapsed')">
+          <span>Xizmatlar</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="mg-sb-group-list">
+          <a href="#ommabop" class="mg-sb-link"><i class="fa-solid fa-star"></i><span>Ommabop xizmatlar</span></a>
+          <a href="#sohalar" class="mg-sb-link"><i class="fa-solid fa-table-cells-large"></i><span>Sohalar</span></a>
+          <a href="https://olimpiada.umamatov.uz/hududiy-natijalar.html" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-medal"></i><span>Hududiy bosqiç natijalari</span></a>
+          <a href="https://olimpiada.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-trophy"></i><span>Olimpiada natijalari</span></a>
+          <a href="https://test.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-laptop-code"></i><span>Tayyorgarlik testlari</span></a>
+          <a href="attestatsiya.html" class="mg-sb-link"><i class="fa-solid fa-calendar-check"></i><span>Attestatsiya (avg-dek)</span></a>
+          <a href="https://pedagog.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-book-open-reader"></i><span>Pedagoglar test tizimi</span></a>
+          <a href="https://krk.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-user-gear"></i><span>Kasbiy rivojlaniş kuni</span></a>
+          <a href="hujjatlar.html" class="mg-sb-link"><i class="fa-solid fa-file-contract"></i><span>Rasmiy hujjatlar</span><span class="mg-sb-tag">105</span></a>
+        </div>
+      </div>
 
-      <div class="mg-sb-divider" role="separator"></div>
-
-      <a href="823qaror.html" class="mg-sb-link" data-tip="823-ustama hisoblagiç"><i class="fa-solid fa-calculator"></i></a>
-      <a href="taqsimot.html" class="mg-sb-link" data-tip="3271-dars soatlari taqsimoti"><i class="fa-solid fa-table-cells"></i></a>
-      <a href="1-chorak-yakunlari.html" class="mg-sb-link" data-tip="1-çorak yakunlari tahlili"><i class="fa-solid fa-chart-column"></i></a>
-      <a href="otm-ballari.html" class="mg-sb-link" data-tip="OTMga kiriş ballari 2026"><i class="fa-solid fa-graduation-cap"></i></a>
-      <a href="akkreditatsiya.html" class="mg-sb-link" data-tip="Akkreditatsiya 2026"><i class="fa-solid fa-stamp"></i></a>
-      <a href="haqimda.html" class="mg-sb-link no-sep" data-tip="Men haqimda"><i class="fa-solid fa-user-tie"></i></a>
+      <!-- 2-guruh: Tahlil va hisoblagichlar -->
+      <div class="mg-sb-group">
+        <button type="button" class="mg-sb-group-head" onclick="this.parentNode.classList.toggle('collapsed')">
+          <span>Tahlil va hisoblagiçlar</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="mg-sb-group-list">
+          <a href="823qaror.html" class="mg-sb-link"><i class="fa-solid fa-calculator"></i><span>823-ustama hisoblagiç</span></a>
+          <a href="taqsimot.html" class="mg-sb-link"><i class="fa-solid fa-table-cells"></i><span>3271-dars taqsimoti</span></a>
+          <a href="akkreditatsiya.html" class="mg-sb-link"><i class="fa-solid fa-stamp"></i><span>Akkreditatsiya 2026</span></a>
+          <a href="yangi-baholash.html" class="mg-sb-link"><i class="fa-solid fa-school-circle-check"></i><span>Yangi baholaş & ÇSB</span></a>
+          <a href="1-chorak-yakunlari.html" class="mg-sb-link"><i class="fa-solid fa-chart-column"></i><span>1-çorak yakunlari</span></a>
+          <a href="otm-ballari.html" class="mg-sb-link"><i class="fa-solid fa-graduation-cap"></i><span>OTMga kiriş ballari</span></a>
+          <a href="otm-qabul.html" class="mg-sb-link"><i class="fa-solid fa-building-columns"></i><span>OTMga qabul tahlili</span></a>
+          <a href="https://olimpiada.umamatov.uz/ixtirochilik/index.html" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-lightbulb"></i><span>“Ixtiroçilikka qadam”</span></a>
+          <a href="jonli.html" target="_blank" rel="noopener" class="mg-sb-link"><i class="fa-solid fa-circle-play"></i><span>Jonli efir</span></a>
+          <a href="haqimda.html" class="mg-sb-link"><i class="fa-solid fa-user-tie"></i><span>Men haqimda</span></a>
+        </div>
+      </div>
     </nav>
   </aside>
-  <div class="mg-sb-tooltip" id="sbTooltip" role="tooltip"></div>
 
   <!-- ================================================================
        MOBILE SLIDE-IN DRAWER (Barcha bo'limlar telefonda)
@@ -2381,10 +2499,6 @@
           <div class="mg-hero-top">
             <h1 class="mg-hero-greeting">Xuş kelibsiz!</h1>
 
-            <div class="mg-region-strip">
-              <span class="mg-region-pill"><i class="fa-solid fa-location-dot" style="margin-right:5px;"></i>Xorazm v. · Qöşköpir</span>
-            </div>
-
             <div class="mg-search-wrap" id="searchWrap">
               <div class="mg-search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -2401,6 +2515,18 @@
                 </button>
               </div>
               <div class="mg-search-results" id="searchResults" role="listbox"></div>
+            </div>
+
+            <!-- Xorazm / Qo'shko'pir ob-havo bloki (my.gov.uz 1-to-1) -->
+            <div class="mg-weather" id="weatherWidget" title="Qöşköpir tumani, Xorazm viloyati">
+              <i class="fa-solid fa-sun mg-weather-ic" id="weatherIcon"></i>
+              <div class="mg-weather-info">
+                <div class="mg-weather-pills">
+                  <span class="mg-region-pill">Xorazm v.</span>
+                  <span class="mg-region-pill dark">Qöşköpir</span>
+                </div>
+                <div class="mg-weather-temp" id="weatherTemp"><small>↑</small>8° <small>– ↓</small>3°</div>
+              </div>
             </div>
           </div>
 
@@ -2860,7 +2986,7 @@
         </section>
 
         <!-- 10. OMMABOP XIZMATLAR (my.gov.uz 1-to-1 cards with #ID & meta) -->
-        <section aria-label="Ommabop xizmatlar">
+        <section id="ommabop" aria-label="Ommabop xizmatlar">
           <div class="mg-sec-head">
             <h2 class="mg-sec-title">Ommabop xizmatlar</h2>
             <a href="#sohalar" class="mg-sec-more">Barça xizmatlar <i class="fa-solid fa-arrow-right"></i></a>
@@ -3235,22 +3361,26 @@
       next.addEventListener('click', function() { track.scrollBy({ left: 280, behavior: 'smooth' }); });
     })();
 
-    // 3. Desktop Left Blue Sidebar Tooltip
+    // 3. Qo'shko'pir (Xorazm) jonli ob-havo ma'lumoti (Open-Meteo, xavfsiz fallback bilan)
     (function() {
-      var tip = document.getElementById('sbTooltip');
-      var links = document.querySelectorAll('#sbIconNav .mg-sb-link[data-tip]');
-      if (!tip || !links.length) return;
-      links.forEach(function(el) {
-        el.addEventListener('mouseenter', function() {
-          var rect = el.getBoundingClientRect();
-          tip.textContent = el.getAttribute('data-tip');
-          tip.style.top = (rect.top + rect.height / 2 - 16) + 'px';
-          tip.classList.add('show');
-        });
-        el.addEventListener('mouseleave', function() {
-          tip.classList.remove('show');
-        });
-      });
+      var tempEl = document.getElementById('weatherTemp');
+      var iconEl = document.getElementById('weatherIcon');
+      if (!tempEl) return;
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=41.5333&longitude=60.35&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=Asia%2FTashkent&forecast_days=1')
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          if (!d || !d.daily) return;
+          var mx = Math.round(d.daily.temperature_2m_max[0]);
+          var mn = Math.round(d.daily.temperature_2m_min[0]);
+          var wc = d.daily.weathercode[0];
+          tempEl.innerHTML = '<small>↑</small>' + mx + '° <small>– ↓</small>' + mn + '°';
+          if (iconEl) {
+            if (wc >= 71) iconEl.className = 'fa-solid fa-snowflake mg-weather-ic';
+            else if (wc >= 51) iconEl.className = 'fa-solid fa-cloud-rain mg-weather-ic';
+            else if (wc >= 2) iconEl.className = 'fa-solid fa-cloud-sun mg-weather-ic';
+            else iconEl.className = 'fa-solid fa-sun mg-weather-ic';
+          }
+        }).catch(function() {});
     })();
 
     // 4. Mobile Slide-in Drawer
