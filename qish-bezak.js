@@ -1,6 +1,8 @@
 /* Qiş bezagi (boş sahifa): yoğayotgan qor va bezatilgan arça.
-   Bahorda olib taşlaş: şu fayl, qish-archa.webp va index.html dagi qish-bezak.js qatorini öçiriş kifoya. */
+   2027-yil 10-yanvardan boshlab avtomatik o'chadi. */
 (function () {
+  var CUTOFF = new Date('2027-01-10T00:00:00+05:00').getTime();
+  if (Date.now() >= CUTOFF) return;
   if (document.getElementById('qb-snow')) return;
   var d = document;
   var IMG = '<img src="qish-archa.webp" width="480" height="579" alt="" decoding="async">';

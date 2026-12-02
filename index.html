@@ -2373,7 +2373,7 @@
     }
   </style>
   <style id="qalpoq">
-    /* Qiş mavsumi: «u» harfi katta va qalpoq kiygan. Bahorda: şu <style> blokini öçiriş va matndagi <span class="ub">u</span> ni oddiy «u» ga almaştiriş (ikon qaytadi). */
+    /* Qiş mavsumi: «u» harfi katta va qalpoq kiygan. 2027-yil 10-yanvardan keyin qalpoq va katta «u» avtomat o'chadi, galichka SVG chiqmaydi, oddiy «umamatov.uz» qoladi. */
     .mg-sb-logo,.mg-mobile-logo,.mg-drawer-brand,.mg-banner-brand,.mg-footer-logo { position: relative; }
     .mg-sb-logo::before,.mg-mobile-logo::before,.mg-drawer-brand::before,.mg-banner-brand::before,.mg-footer-logo::before {
       content: ""; position: absolute; z-index: 2; pointer-events: none;
@@ -2392,7 +2392,26 @@
     .mg-drawer-brand::before { top: calc(var(--f) * -.4); }
     .mg-banner-brand { --f: 34px; --x: 0px; }
     .mg-footer-logo { --f: 38px; --x: 0px; }
+
+    /* 2027-yil 10-yanvardan keyin avtomatik holat: qalpoq yo'q, «u» kichik, galichka SVG chiqmaydi */
+    html.qish-tugadi .mg-sb-logo::before,
+    html.qish-tugadi .mg-mobile-logo::before,
+    html.qish-tugadi .mg-drawer-brand::before,
+    html.qish-tugadi .mg-banner-brand::before,
+    html.qish-tugadi .mg-footer-logo::before { display: none !important; }
+    html.qish-tugadi .mg-sb-logo { padding-left: 8px; }
+    html.qish-tugadi .ub,
+    html.qish-tugadi .mg-banner-brand span .ub,
+    html.qish-tugadi .mg-footer-logo span .ub { font-size: 1em; line-height: inherit; margin-right: 0; }
   </style>
+  <script>
+    (function () {
+      var cutoff = new Date('2027-01-10T00:00:00+05:00').getTime();
+      if (Date.now() >= cutoff) {
+        document.documentElement.classList.add('qish-tugadi');
+      }
+    })();
+  </script>
 </head>
 <body>
 
