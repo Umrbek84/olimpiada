@@ -13,6 +13,7 @@ PAGES = {
  "1-chorak-yakunlari.html": ("Qöşköpir tumani maktablarida 1-çorak yakunlari: öquvçilar bilim darajasi tahlili.", True, None),
  "yangi-baholash.html": ("Yangi baholaş tizimi va 1-çorak onlayn ÇSB grafigi.", True, None),
  "musiqa-ustama.html": ("Musiqa öqituvçilari uçun 20 foizgaça ustama: VMning 617-son qarori.", True, "assets/yangilik/musiqa-darsi.jpg"),
+ "goliblar-geografiya.html": ("Xorazm viloyati hududiy bosqiçi, geografiya: Matkarimov Dostonbek 3-örin.", True, "assets/yangilik/geografiya-3-orin.jpg"),
  "hujjatlar.html": ("Taʼlimga oid qonun, farmon, qaror va buyruqlar.", True, None),
  "hududiy-natijalar.html": ("Asosiy fan olimpiadasi hududiy bosqiçi natijalari.", True, None),
  "hududiy-bosqich.html": ("Asosiy fan olimpiadasi hududiy bosqiçi reja-grafigi.", True, None),
@@ -36,7 +37,7 @@ for name, (desc, in_rss, image) in PAGES.items():
     src = path.read_bytes().decode("utf-8")
     clean = MARK.sub("", src)
     title = " ".join(html.unescape(re.search(r"<title>(.*?)</title>", clean, re.S).group(1)).split())
-    url = SITE if name == "index.html" else SITE + (name[:-5] if name in ("hujjatlar.html", "musiqa-ustama.html") else name)
+    url = SITE if name == "index.html" else SITE + (name[:-5] if name in ("hujjatlar.html", "musiqa-ustama.html", "goliblar-geografiya.html") else name)
     tags = ['<meta name="robots" content="max-image-preview:large">',
             f'<link rel="canonical" href="{url}">',
             f'<link rel="alternate" type="application/rss+xml" title="umamatov.uz" href="{SITE}rss.xml">',
