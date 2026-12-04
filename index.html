@@ -317,6 +317,8 @@
       color: #FFFFFF;
       flex-shrink: 0;
     }
+    .mg-sb-tag.amber { background: #F59E0B; color: #0F172A; }
+    .mg-sb-tag.new { background: var(--mg-green-badge); color: #FFFFFF; }
 
     /* ================================================================
        MOBILE SLIDE-IN DRAWER (<= 1024px)
@@ -2433,42 +2435,60 @@
     </a>
 
     <nav class="mg-sb-nav" id="sbIconNav">
-      <!-- 1-guruh: Xizmatlar -->
       <div class="mg-sb-group">
         <button type="button" class="mg-sb-group-head" onclick="this.parentNode.classList.toggle('collapsed')">
-          <span>Xizmatlar</span>
+          <span>Asosiy</span>
           <i class="fa-solid fa-chevron-down"></i>
         </button>
         <div class="mg-sb-group-list">
-          <a href="#ommabop" class="mg-sb-link"><i class="fa-solid fa-star"></i><span>Ommabop xizmatlar</span></a>
-          <a href="#sohalar" class="mg-sb-link"><i class="fa-solid fa-table-cells-large"></i><span>Sohalar</span></a>
-          <a href="https://olimpiada.umamatov.uz/hududiy-natijalar.html" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-medal"></i><span>Hududiy bosqiç natijalari</span></a>
-          <a href="https://olimpiada.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-trophy"></i><span>Olimpiada natijalari</span></a>
-          <a href="https://test.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-laptop-code"></i><span>Tayyorgarlik testlari</span></a>
-          <a href="attestatsiya.html" class="mg-sb-link"><i class="fa-solid fa-calendar-check"></i><span>Attestatsiya (avg-dek)</span></a>
-          <a href="https://pedagog.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-book-open-reader"></i><span>Pedagoglar test tizimi</span></a>
-          <a href="https://krk.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-user-gear"></i><span>Kasbiy rivojlaniş kuni</span></a>
-          <a href="hujjatlar" class="mg-sb-link"><i class="fa-solid fa-file-contract"></i><span>Rasmiy hujjatlar</span><span class="mg-sb-tag">105</span></a>
+          <a href="#home" class="mg-sb-link"><i class="fa-solid fa-house"></i><span>Boş sahifa</span></a>
+          <a href="haqimda.html" class="mg-sb-link"><i class="fa-solid fa-user-tie"></i><span>Men haqimda</span></a>
+          <a href="hujjatlar" class="mg-sb-link"><i class="fa-solid fa-file-contract"></i><span>Rasmiy hujjatlar</span><span class="mg-sb-tag amber">105 TA</span></a>
         </div>
       </div>
 
-      <!-- 2-guruh: Tahlil va hisoblagichlar -->
       <div class="mg-sb-group">
         <button type="button" class="mg-sb-group-head" onclick="this.parentNode.classList.toggle('collapsed')">
-          <span>Tahlil va hisoblagiçlar</span>
+          <span>Öquvçilar uçun</span>
           <i class="fa-solid fa-chevron-down"></i>
         </button>
         <div class="mg-sb-group-list">
-          <a href="823qaror.html" class="mg-sb-link"><i class="fa-solid fa-calculator"></i><span>823-ustama hisoblagiç</span></a>
-          <a href="taqsimot.html" class="mg-sb-link"><i class="fa-solid fa-table-cells"></i><span>3271-dars taqsimoti</span></a>
-          <a href="akkreditatsiya.html" class="mg-sb-link"><i class="fa-solid fa-stamp"></i><span>Akkreditatsiya 2026</span></a>
-          <a href="yangi-baholash.html" class="mg-sb-link"><i class="fa-solid fa-school-circle-check"></i><span>Yangi baholaş & ÇSB</span></a>
-          <a href="1-chorak-yakunlari.html" class="mg-sb-link"><i class="fa-solid fa-chart-column"></i><span>1-çorak yakunlari</span></a>
-          <a href="otm-ballari.html" class="mg-sb-link"><i class="fa-solid fa-graduation-cap"></i><span>OTMga kiriş ballari</span></a>
-          <a href="otm-qabul.html" class="mg-sb-link"><i class="fa-solid fa-building-columns"></i><span>OTMga qabul tahlili</span></a>
+          <a href="https://olimpiada.umamatov.uz/hududiy-natijalar.html" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-medal"></i><span>Hududiy natijalar</span><span class="mg-sb-tag new">YANGI</span></a>
+          <a href="https://olimpiada.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-trophy"></i><span>Olimpiada natijalari</span></a>
+          <a href="https://olimpiada.umamatov.uz/hududiy-bosqich.html" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-calendar-days"></i><span>Hududiy grafigi</span></a>
+          <a href="https://test.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-laptop-code"></i><span>Tayyorgarlik testlari</span></a>
+          <a href="otm-ballari.html" class="mg-sb-link"><i class="fa-solid fa-ranking-star"></i><span>OTMga kiriş ballari 2026</span></a>
           <a href="https://olimpiada.umamatov.uz/ixtirochilik/index.html" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-lightbulb"></i><span>“Ixtiroçilikka qadam”</span></a>
           <a href="jonli.html" target="_blank" rel="noopener" class="mg-sb-link"><i class="fa-solid fa-circle-play"></i><span>Jonli efir</span></a>
-          <a href="haqimda.html" class="mg-sb-link"><i class="fa-solid fa-user-tie"></i><span>Men haqimda</span></a>
+        </div>
+      </div>
+
+      <div class="mg-sb-group">
+        <button type="button" class="mg-sb-group-head" onclick="this.parentNode.classList.toggle('collapsed')">
+          <span>Pedagoglar uçun</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="mg-sb-group-list">
+          <a href="attestatsiya.html" class="mg-sb-link"><i class="fa-solid fa-table-list"></i><span>Attestatsiya (2026 avg-dek)</span></a>
+          <a href="https://pedagog.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-book-open-reader"></i><span>Kasbiy rivojlaniş soati testi</span></a>
+          <a href="https://krk.umamatov.uz" target="_blank" onclick="return umOpenSub(this.href)" class="mg-sb-link"><i class="fa-solid fa-user-gear"></i><span>Kasbiy rivojlaniş kuni (KRK)</span></a>
+          <a href="823qaror.html" class="mg-sb-link"><i class="fa-solid fa-calculator"></i><span>823-ustama hisoblagiç</span></a>
+          <a href="taqsimot.html" class="mg-sb-link"><i class="fa-solid fa-table-cells"></i><span>3271-dars soatlari taqsimoti</span></a>
+        </div>
+      </div>
+
+      <div class="mg-sb-group">
+        <button type="button" class="mg-sb-group-head" onclick="this.parentNode.classList.toggle('collapsed')">
+          <span>Taʼlim taşkilotlari</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="mg-sb-group-list">
+          <a href="akkreditatsiya.html" class="mg-sb-link"><i class="fa-solid fa-stamp"></i><span>Akkreditatsiya 2026</span></a>
+          <a href="yangi-baholash.html" class="mg-sb-link"><i class="fa-solid fa-school-circle-check"></i><span>Yangi baholaş & ÇSB</span></a>
+          <a href="1-chorak-yakunlari.html" class="mg-sb-link"><i class="fa-solid fa-chart-column"></i><span>1-çorak yakunlari tahlili</span></a>
+          <a href="otm-qabul.html" class="mg-sb-link"><i class="fa-solid fa-building-columns"></i><span>OTMga qabul tahlili</span></a>
+          <a href="otm-solishtirma.html" class="mg-sb-link"><i class="fa-solid fa-code-compare"></i><span>4- va 5-blok soliştirma</span></a>
+          <a href="otm-past-natija.html" class="mg-sb-link"><i class="fa-solid fa-chart-simple"></i><span>Past natija tahlili</span></a>
         </div>
       </div>
     </nav>
