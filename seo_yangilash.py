@@ -14,6 +14,7 @@ PAGES = {
  "yangi-baholash.html": ("Yangi baholaş tizimi va 1-çorak onlayn ÇSB grafigi.", True, None),
  "musiqa-ustama.html": ("Musiqa öqituvçilari uçun 20 foizgaça ustama: VMning 617-son qarori.", True, "assets/yangilik/musiqa-darsi.jpg"),
  "goliblar-geografiya.html": ("Xorazm viloyati hududiy bosqiçi, geografiya: Matkarimov Dostonbek 3-örin.", True, "assets/yangilik/geografiya-3-orin.jpg"),
+ "ixtirochilik-goliblar.html": ("Qöşköpir tumani «Ixtiroçilikka qadam» tanlovi ğoliblari: 1-örin Agro robot (GrowerX), 2-örin Aqlli uy, 3-örin Robot-yordamçi. Viloyat bosqiçiga tavsiya etildi.", True, "assets/yangilik/ixtirochilik-goliblar.jpg"),
  "ixtirochilik-tanlov.html": ("4-dekabr kuni Qöşköpir tumani 4-sonli IDUMda «Ixtiroçilikka qadam» tanlovining tuman bosqiçi ötkazilmoqda: 17 ta loyiha, 5 ta yönaliş, 7 nafar hakam.", True, "assets/yangilik/ixtirochilik-2.jpg"),
  "goliblar-nemis-tili.html": ("Xorazm viloyati asosiy olimpiadasi hududiy bosqiçi: Qöşköpir tumani öquvçisi Farxodov Behruzbek nemis tili fanidan 3-örinni egalladi.", True, "assets/yangilik/nemis-tili-3-orin.jpg"),
  "hujjatlar.html": ("Taʼlimga oid qonun, farmon, qaror va buyruqlar.", True, None),
