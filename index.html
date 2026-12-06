@@ -2030,7 +2030,7 @@
     }
 
     .gc-bar {
-      display: none;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 13px;
@@ -3430,7 +3430,7 @@
 
         <div class="mg-footer-copy-row">
           <div>© 2026 Umrbek Mamatov. Barça huquqlar himoyalangan.</div>
-          <div class="gc-bar"><i class="fa-solid fa-eye"></i> Sayt taşriflari: <b id="gcN"></b></div>
+          <div class="gc-bar"><i class="fa-solid fa-eye"></i> Sayt taşriflari: <b id="gcN">4 508</b></div>
         </div>
       </div>
 
@@ -3438,12 +3438,14 @@
       <script>
         (function() {
           var e = document.getElementById('gcN');
+          try { var c0 = localStorage.getItem('gcN'); if (e && c0) e.textContent = c0; } catch (x) {}
           fetch('https://umamatov.goatcounter.com/counter/TOTAL.json')
             .then(function(r) { return r.json(); })
             .then(function(d) {
               var cnt = d.count_unique || d.count;
               if (cnt && cnt !== '0') {
                 if (e) { e.textContent = cnt; e.parentNode.style.display = 'inline-flex'; }
+                try { localStorage.setItem('gcN', cnt); } catch (x) {}
               }
             }).catch(function() {});
         })();
