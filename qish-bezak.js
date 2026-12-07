@@ -1,4 +1,4 @@
-/* Qiş bezagi (boş sahifa): yoğayotgan qor va bezatilgan arça.
+/* Qiş bezagi (boş sahifa): yoğayotgan qor, pastki qor uyumi va bezatilgan arça.
    2027-yil 10-yanvardan boshlab avtomatik o'chadi. */
 (function () {
   var CUTOFF = new Date('2027-01-10T00:00:00+05:00').getTime();
@@ -10,9 +10,9 @@
   var MINI = '<div class="qb-tree">' + IMG + '</div>';
   var SCENE = '<div class="qb-tree">' + IMG + TW + '</div>';
   var FLAKE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%235aa8ee' stroke-width='1.7' stroke-linecap='round' fill='none'%3E%3Cpath id='a' d='M0-10V10M-3-8L0-5L3-8M-3 8L0 5L3 8'/%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3C/g%3E%3C/svg%3E\")";
-  var DRIFT = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 58' preserveAspectRatio='none'%3E%3Cpath d='M0 58V30C35 14 70 12 105 24C140 36 165 8 210 14C255 20 280 40 320 28C360 16 395 18 420 30V58Z' fill='%23cfe4fa'/%3E%3Cpath d='M0 58V40C30 28 65 26 100 36C135 46 170 24 215 28C260 32 285 48 325 40C365 32 395 32 420 40V58Z' fill='%23ffffff'/%3E%3C/svg%3E\")";
+  var DRIFT = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64V36C75 18 145 14 230 28C315 42 390 12 485 16C580 20 640 44 740 30C840 16 915 10 1010 26C1095 40 1150 22 1200 36V64Z' fill='%23c5dff8'/%3E%3Cpath d='M0 64V44C80 26 160 22 245 36C330 48 410 18 505 24C600 30 660 50 755 36C850 22 930 18 1020 34C1100 46 1155 30 1200 44V64Z' fill='%23eaf4ff'/%3E%3Cpath d='M0 64V50C90 32 175 30 260 42C345 54 425 26 520 32C615 38 675 54 770 42C865 30 945 26 1035 42C1110 52 1160 38 1200 50V64Z' fill='%23ffffff'/%3E%3C/svg%3E\")";
   var css = [
-    '#qb-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:100}',
+    '#qb-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:94}',
     '#qb-snow i{position:absolute;top:-24px;display:block;animation:qb-fall linear infinite;will-change:transform}',
     '#qb-snow b{display:block;border-radius:50%;animation:qb-sway ease-in-out infinite alternate}',
     '#qb-snow b.d{background:#b5d9fb;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 5px rgba(90,168,238,.55)}',
@@ -29,8 +29,10 @@
     '@media (max-width:339px){#qb-mini{width:46px;top:8px}}',
     '@media (min-width:769px){#qb-mini{display:none}}',
     '@media (prefers-reduced-motion:reduce){#qb-snow{display:none}#qb-scene s{animation:none}}',
-    '#qb-drift{height:58px;margin:0;pointer-events:none;position:relative;z-index:1;background:' + DRIFT + ' repeat-x left bottom/420px 58px}',
-    '@media (max-width:600px){#qb-drift{height:42px;background-size:300px 42px}}',
+    '#qb-drift{position:fixed;left:0;right:0;bottom:0;height:56px;margin:0;pointer-events:none;z-index:95;background:' + DRIFT + ' repeat-x left bottom/1200px 56px;filter:drop-shadow(0 -3px 10px rgba(0,104,224,.14))}',
+    '.mg-footer{padding-bottom:84px !important}',
+    '.mg-sidebar{padding-bottom:58px !important}',
+    '@media (max-width:768px){#qb-drift{height:40px;background-size:720px 40px}.mg-footer{padding-bottom:68px !important}}',
     '@media print{#qb-snow,#qb-mini,#qb-scene,#qb-drift{display:none}}'
   ].join('');
   var st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
@@ -62,7 +64,7 @@
   if (footer) {
     var scene = d.createElement('div'); scene.id = 'qb-scene'; scene.innerHTML = SCENE;
     footer.parentNode.insertBefore(scene, footer);
-    var drift = d.createElement('div'); drift.id = 'qb-drift'; drift.setAttribute('aria-hidden', 'true');
-    footer.parentNode.insertBefore(drift, footer.nextSibling);
   }
+  var drift = d.createElement('div'); drift.id = 'qb-drift'; drift.setAttribute('aria-hidden', 'true');
+  d.body.appendChild(drift);
 })();
