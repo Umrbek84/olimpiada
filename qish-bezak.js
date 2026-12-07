@@ -10,6 +10,7 @@
   var MINI = '<div class="qb-tree">' + IMG + '</div>';
   var SCENE = '<div class="qb-tree">' + IMG + TW + '</div>';
   var FLAKE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%235aa8ee' stroke-width='1.7' stroke-linecap='round' fill='none'%3E%3Cpath id='a' d='M0-10V10M-3-8L0-5L3-8M-3 8L0 5L3 8'/%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3C/g%3E%3C/svg%3E\")";
+  var DRIFT = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 58' preserveAspectRatio='none'%3E%3Cpath d='M0 58V30C35 14 70 12 105 24C140 36 165 8 210 14C255 20 280 40 320 28C360 16 395 18 420 30V58Z' fill='%23cfe4fa'/%3E%3Cpath d='M0 58V40C30 28 65 26 100 36C135 46 170 24 215 28C260 32 285 48 325 40C365 32 395 32 420 40V58Z' fill='%23ffffff'/%3E%3C/svg%3E\")";
   var css = [
     '#qb-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:100}',
     '#qb-snow i{position:absolute;top:-24px;display:block;animation:qb-fall linear infinite;will-change:transform}',
@@ -28,7 +29,9 @@
     '@media (max-width:339px){#qb-mini{width:46px;top:8px}}',
     '@media (min-width:769px){#qb-mini{display:none}}',
     '@media (prefers-reduced-motion:reduce){#qb-snow{display:none}#qb-scene s{animation:none}}',
-    '@media print{#qb-snow,#qb-mini,#qb-scene{display:none}}'
+    '#qb-drift{height:58px;margin:0;pointer-events:none;position:relative;z-index:1;background:' + DRIFT + ' repeat-x left bottom/420px 58px}',
+    '@media (max-width:600px){#qb-drift{height:42px;background-size:300px 42px}}',
+    '@media print{#qb-snow,#qb-mini,#qb-scene,#qb-drift{display:none}}'
   ].join('');
   var st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
 
@@ -59,5 +62,7 @@
   if (footer) {
     var scene = d.createElement('div'); scene.id = 'qb-scene'; scene.innerHTML = SCENE;
     footer.parentNode.insertBefore(scene, footer);
+    var drift = d.createElement('div'); drift.id = 'qb-drift'; drift.setAttribute('aria-hidden', 'true');
+    footer.parentNode.insertBefore(drift, footer.nextSibling);
   }
 })();
