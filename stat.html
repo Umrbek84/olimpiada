@@ -39,7 +39,8 @@
 
   function yukla() {
     document.getElementById('ich').innerHTML = '<div class="karta yuk">⏳ Yuklanmoqda…</div>';
-    fetch(API, { method: 'POST', body: JSON.stringify({ tur: 'stat', initData: (tg && tg.initData) || '' }) })
+    var UQ = new URLSearchParams(location.search);
+    fetch(API, { method: 'POST', body: JSON.stringify({ tur: 'stat', initData: (tg && tg.initData) || '', u: UQ.get('u') || '', s: UQ.get('s') || '' }) })
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (!r || !r.ok) throw new Error((r && r.xato) || 'Yuklab bölmadi');
@@ -76,7 +77,7 @@
         '<div class="belgi"><span><b style="background:var(--yashil)"></b>Hal qilingan ' + hal + '</span><span><b style="background:var(--qizil)"></b>Rad ' + m.rad +
         '</span><span><b style="background:var(--sariq)"></b>Javob kutmoqda ' + m.kutmoqda + '</span></div>';
     }
-    h += '<a class="t' + (m.kutmoqda ? '' : ' yashil') + '" href="murojaat.html?r=1">' +
+    h += '<a class="t' + (m.kutmoqda ? '' : ' yashil') + '" href="murojaat.html?r=1' + location.search.replace(/^\?/, '&') + '">' +
       (m.kutmoqda ? '✍️ Javobsiz murojaatlar: ' + m.kutmoqda + ' ta' : '📥 Murojaatlarni oçiş') + '</a></div>';
 
     h += '<div class="t kul" id="yangila" style="margin-top:0">🔄 Yangilaş</div>';

@@ -42,11 +42,12 @@
   var API = 'https://script.google.com/macros/s/AKfycbx2nCva-ydRsxzXDgL1phU_h7qY_wasGquKEbTZPuWxkjyELYy1eO7uZmdgcIf85Z0iQQ/exec';
   var KRS = 'https://pedagog.umamatov.uz/';
   var tg = window.Telegram && Telegram.WebApp;
+  var UQ = new URLSearchParams(location.search), U_ID = UQ.get('u') || '', U_S = UQ.get('s') || '';   // klaviatura tugmasi imzosi
   if (tg) { tg.ready(); tg.expand(); }
   var $ = function (id) { return document.getElementById(id); };
   function html(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
   function soro(m) {
-    m.initData = (tg && tg.initData) || '';
+    m.initData = (tg && tg.initData) || ''; m.u = U_ID; m.s = U_S;
     return fetch(API, { method: 'POST', body: JSON.stringify(m) }).then(function (r) { return r.json(); });
   }
   function xato(m) { $('ich').innerHTML = '<div class="xato">⚠️ ' + html(m) + '</div>'; }
@@ -59,7 +60,7 @@
     return /(ovna|evna|qizi)\b/.test(t) || /^\S+(ova|eva|ina)\b/.test(t) ? '👩‍🏫' : '👨‍🏫';
   }
 
-  if (!tg || !tg.initData) {
+  if (!tg || (!tg.initData && !U_S)) {
     xato('Bu sahifa faqat Telegramdagi @umamatov_uz_bot orqali oçiladi.');
   } else {
     soro({ tur: 'pin' }).then(function (r) {

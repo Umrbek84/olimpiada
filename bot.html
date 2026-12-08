@@ -25,6 +25,7 @@
 
   var OLIMP = 'https://olimpiada.umamatov.uz/';
   // [belgi, nom, izoh, manzil, fon rangi, tashqi brauzerda oçilsinmi]
+  var UQ = new URLSearchParams(location.search), U_ID = UQ.get('u') || '', U_S = UQ.get('s') || '';   // klaviatura tugmasi imzosi
   var BOLIM = {
     o: { nom: '🎓 Öquvçilar uçun', ost: 'Olimpiada, tayyorgarlik va OTM', r1: '#0b8a5f', r2: '#5ccf9a', k: [
       ['🏆', 'Olimpiada natijalari', 'Tuman bosqiçi natijalari', OLIMP, '#fff4d6'],
@@ -63,7 +64,7 @@
   b.k.forEach(function (x) {
     var a = document.createElement('a');
     // ichki sahifalar har gal yangi oçilsin (eski nusxa keşdan olinmasin)
-    a.href = /^https?:/.test(x[3]) ? x[3] : x[3] + (x[3].indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now();
+    a.href = /^https?:/.test(x[3]) ? x[3] : x[3] + (x[3].indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now() + (U_S ? '&u=' + U_ID + '&s=' + U_S : '');
     if (x[6]) a.className = 'keng';
     a.innerHTML = '<div class="ik" style="--c:' + x[4] + '">' + x[0] + '</div>' +
       '<div><b>' + x[1] + '</b><br><span>' + x[2] + '</span></div>' + (x[5] ? '<i class="tash">↗ brauzer</i>' : '');
@@ -75,8 +76,8 @@
   });
 
   // Bot chatidagi ortiqça xabarlarni tozalaş
-  if (tg && tg.initData) {
-    try { fetch(API, { method: 'POST', body: JSON.stringify({ tur: 'toza', initData: tg.initData }) }); } catch (e) {}
+  if (tg && (tg.initData || U_S)) {
+    try { fetch(API, { method: 'POST', body: JSON.stringify({ tur: 'toza', initData: tg.initData || '', u: U_ID, s: U_S }) }); } catch (e) {}
   }
 </script>
 </body>
