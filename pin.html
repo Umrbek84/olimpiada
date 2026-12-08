@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Bugungi KRS PIN-kodi</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="tg-web.css">
+<style>
+  .tanla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tanla.uç { grid-template-columns: 1fr 1fr 1fr; }
+  .tanla button { font: inherit; font-size: 15.5px; border: 0; border-radius: 12px; padding: 11px 8px; background: var(--fon); color: var(--matn);
+    cursor: pointer; text-align: left; line-height: 1.25; }
+  .tanla.uç button { text-align: center; }
+  .tanla button:active { background: #dce8f7; }
+  .tanla button small { color: var(--xira); }
+  .yol { font-size: 14px; color: var(--xira); margin-bottom: 10px; }
+  .kun { display: flex; gap: 12px; align-items: center; }
+  .kun .ik { font-size: 38px; }
+  .pin { text-align: center; padding: 18px 10px; border-radius: 18px; color: #fff; margin: 14px 0;
+    background: linear-gradient(135deg, #1f8a4c, #3cc47c); box-shadow: 0 6px 18px rgba(31,138,76,.25); }
+  .pin small { display: block; font-size: 14px; opacity: .9; }
+  .pin b { display: block; font-size: 52px; letter-spacing: 12px; margin: 6px 0 2px; font-family: 'Times New Roman', serif; }
+  .qoida { font-size: 14.5px; line-height: 1.5; }
+  .el { background: var(--fon); border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.45; }
+  .bosh-yoq { text-align: center; padding: 14px 0; }
+  .bosh-yoq .ik { font-size: 54px; }
+</style>
+</head>
+<body>
+<div class="bosh" style="--r1:#1f8a4c;--r2:#3cc47c">
+  <img class="rasm" src="logo.png" alt="" onerror="this.style.display='none'">
+  <h1>🔑 Bugungi KRS PIN-kodi</h1>
+  <p>PIN-kod faqat KRS mashğuloti bölgan kuni beriladi</p>
+</div>
+<div class="q">
+  <div class="karta" id="ich"><div class="yuk">⏳ Taqvim tekşirilmoqda…</div></div>
+</div>
+
+<script>
+  var API = 'https://script.google.com/macros/s/AKfycbx2nCva-ydRsxzXDgL1phU_h7qY_wasGquKEbTZPuWxkjyELYy1eO7uZmdgcIf85Z0iQQ/exec';
+  var KRS = 'https://pedagog.umamatov.uz/';
+  var tg = window.Telegram && Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+  var $ = function (id) { return document.getElementById(id); };
+  function html(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function soro(m) {
+    m.initData = (tg && tg.initData) || '';
+    return fetch(API, { method: 'POST', body: JSON.stringify(m) }).then(function (r) { return r.json(); });
+  }
+  function xato(m) { $('ich').innerHTML = '<div class="xato">⚠️ ' + html(m) + '</div>'; }
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/[ʻʼ'`’‘]/g, '').replace(/ö/g, 'o').replace(/ğ/g, 'g').replace(/ş/g, 'sh').replace(/ç/g, 'ch')
+      .replace(/[^a-zа-яё0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function jins(ism) {
+    var t = norm(ism);
+    return /(ovna|evna|qizi)\b/.test(t) || /^\S+(ova|eva|ina)\b/.test(t) ? '👩‍🏫' : '👨‍🏫';
+  }
+
+  if (!tg || !tg.initData) {
+    xato('Bu sahifa faqat Telegramdagi @umamatov_uz_bot orqali oçiladi.');
+  } else {
+    soro({ tur: 'pin' }).then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.xato) || 'Yuklab bölmadi');
+      if (!r.krs) return yoq(r.keyingi);
+      window.KUN = r;
+      return soro({ tur: 'natija' }).then(function (b) {
+        if (!b || !b.ok) throw new Error((b && b.xato) || 'Pedagoglar röyxati yuklanmadi');
+        window.baza = b.baza;
+        window.maktablar = Object.keys(baza).sort(function (a, c) { return (parseInt(a, 10) || 999) - (parseInt(c, 10) || 999) || a.localeCompare(c); });
+        maktabTanla();
+      });
+    }).catch(function (x) { xato(x.message || 'Internet bilan boğlanib bölmadi'); });
+  }
+
+  function kunKarta() {
+    return '<div class="kun"><div class="ik">📘</div><div><b style="font-size:18px">Bugun KRS kuni</b><br>' +
+      '<span class="izoh">📅 ' + html(KUN.sana) + ' (' + html(KUN.kun) + ')</span></div></div>' +
+      '<div class="el" style="margin-top:10px">📚 ' + html(KUN.tadbir) + '</div>';
+  }
+
+  function yoq(k) {
+    $('ich').innerHTML = '<div class="bosh-yoq"><div class="ik">📅</div><h2>Bugun KRS mashğuloti yöq</h2>' +
+      '<div class="izoh">PIN-kod faqat mashğulot kuni, öşa kun uçun beriladi.</div></div>' +
+      (k ? '<div class="el">⏭ <b>Keyingi KRS kuni:</b> ' + html(k.sana) + ' (' + html(k.kun) + ')<br>📚 ' + html(k.tadbir) + '</div>' : '');
+  }
+
+  function maktabTanla() {
+    $('ich').innerHTML = kunKarta() + '<h2 style="margin-top:16px">🏫 Maktabingizni tanlang</h2><div class="tanla uç">' + maktablar.map(function (m, i) {
+      return '<button data-i="' + i + '">' + html(m.replace('-sonli maktab', '-maktab').replace(' umumiy örta taʼlim maktabi', '')) + '</button>';
+    }).join('') + '</div>';
+    bos(function (b) { fanTanla(maktablar[b.dataset.i]); });
+  }
+  function fanTanla(m) {
+    var fanlar = {};
+    baza[m].forEach(function (t) { fanlar[t[1]] = (fanlar[t[1]] || 0) + 1; });
+    var f = Object.keys(fanlar).sort();
+    $('ich').innerHTML = '<span class="orqa" id="o1">⬅️ Maktablar</span><div class="yol">🏫 ' + html(m) + '</div><h2>📚 Faningizni tanlang</h2>' +
+      '<div class="tanla">' + f.map(function (x, i) { return '<button data-i="' + i + '">' + html(x) + ' <small>(' + fanlar[x] + ')</small></button>'; }).join('') + '</div>';
+    $('o1').onclick = maktabTanla;
+    bos(function (b) { ismTanla(m, f[b.dataset.i]); });
+  }
+  function ismTanla(m, fan) {
+    var l = baza[m].filter(function (t) { return t[1] === fan; }).sort(function (a, b) { return a[0].localeCompare(b[0]); });
+    $('ich').innerHTML = '<span class="orqa" id="o1">⬅️ Fanlar</span><div class="yol">🏫 ' + html(m) + ' · 📚 ' + html(fan) + '</div><h2>👤 Özingizni tanlang</h2>' +
+      '<div class="tanla">' + l.map(function (t, i) { return '<button data-i="' + i + '">' + jins(t[0]) + ' ' + html(t[0]) + '</button>'; }).join('') + '</div>';
+    $('o1').onclick = function () { fanTanla(m); };
+    bos(function (b) { pinOl(l[b.dataset.i][0], m, fan); });
+  }
+  function bos(fn) {
+    Array.prototype.forEach.call(document.querySelectorAll('.tanla button'), function (b) { b.onclick = function () { fn(b); }; });
+    window.scrollTo(0, 0);
+  }
+
+  function pinOl(ism, m, fan) {
+    $('ich').innerHTML = '<div class="yuk">⏳ PIN-kod olinmoqda…</div>';
+    soro({ tur: 'pin', ism: ism, maktab: m, fan: fan }).then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.xato) || 'Olib bölmadi');
+      if (!r.krs || !r.pin) return yoq(r.keyingi);
+      $('ich').innerHTML = kunKarta() +
+        '<div class="pin"><small>🔑 Bugungi PIN-kod</small><b id="kod">' + html(r.pin) + '</b><small>👤 ' + html(ism) + '</small></div>' +
+        '<div class="t" id="nusxa">📋 PIN-kodni nusxalaş</div>' +
+        '<div class="t yashil" id="kir">📘 KRS testiga kiriş</div>' +
+        '<div class="el qoida" style="margin-top:12px">⏱️ <b>Savollar va vaqt:</b> ' + html(r.savol) + '<br><br>' +
+        '⚠️ PIN-kod faqat bugun belgilangan fan öqituvçilari uçun amal qiladi.<br>' +
+        '⚠️ Test davomida ekrandan çiqiş, boşqa ilovaga ötiş taqiqlanadi (4-qoidabuzarlikda test bekor qilinadi).</div>';
+      $('nusxa').onclick = function () {
+        var b = this;
+        (navigator.clipboard ? navigator.clipboard.writeText(r.pin) : Promise.reject()).then(function () { b.textContent = '✅ Nusxalandi'; })
+          .catch(function () { b.textContent = '🔑 ' + r.pin; });
+      };
+      $('kir').onclick = function () { if (tg && tg.openLink) tg.openLink(KRS); else location.href = KRS; };
+      window.scrollTo(0, 0);
+    }).catch(function (x) { xato(x.message || 'Internet bilan boğlanib bölmadi'); });
+  }
+</script>
+</body>
+</html>
