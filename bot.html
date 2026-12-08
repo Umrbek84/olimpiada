@@ -83,7 +83,10 @@
       fetch(API, { method: 'POST', body: JSON.stringify({ tur: 'toza', initData: tg.initData || '', u: U_ID, s: U_S }) })
         .then(function (r) { return r.json(); })
         .then(function (d) {     // faqat adminga: barça PIN-kodlar jadvali
-          if (d && d.admin && b === BOLIM.p) kafelQosh(['🗂', 'PIN-kodlar jadvali', 'Barça KRS kunlari va PIN-kodlar (faqat admin)', 'pinlar.html', '#fff4d6', 0, 1], 1);
+          if (d && d.admin && b === BOLIM.p) {
+            kafelQosh(['🚫', 'KRS testida bloklanganlar', 'Ruxsat beriş va yopiş (faqat admin)', 'bloklar.html', '#fde8e8', 0, 1], 1);
+            kafelQosh(['🗂', 'PIN-kodlar jadvali', 'Barça KRS kunlari va PIN-kodlar (faqat admin)', 'pinlar.html', '#fff4d6', 0, 1], 1);
+          }
         }).catch(function () {});
     } catch (e) {}
   }
