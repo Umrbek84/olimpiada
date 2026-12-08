@@ -61,7 +61,8 @@
   var kafel = document.getElementById('kafel');
   b.k.forEach(function (x) {
     var a = document.createElement('a');
-    a.href = x[3];
+    // ichki sahifalar har gal yangi oçilsin (eski nusxa keşdan olinmasin)
+    a.href = /^https?:/.test(x[3]) ? x[3] : x[3] + (x[3].indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now();
     if (x[6]) a.className = 'keng';
     a.innerHTML = '<div class="ik" style="--c:' + x[4] + '">' + x[0] + '</div>' +
       '<div><b>' + x[1] + '</b><br><span>' + x[2] + '</span></div>' + (x[5] ? '<i class="tash">↗ brauzer</i>' : '');
