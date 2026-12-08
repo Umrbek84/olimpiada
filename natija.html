@@ -79,9 +79,10 @@
     }).join('') + '</div>';
     bos(function (b) { fanTanla(maktablar[b.dataset.i]); });
   }
+  function F(t) { var f = [t[1]]; (t[2] || []).forEach(function (x) { if (x && f.indexOf(x) < 0) f.push(x); }); return f; }   // pedagogning barça KRS fanlari
   function fanTanla(m) {
     var fanlar = {};
-    baza[m].forEach(function (t) { fanlar[t[1]] = (fanlar[t[1]] || 0) + 1; });
+    baza[m].forEach(function (t) { F(t).forEach(function (x) { fanlar[x] = (fanlar[x] || 0) + 1; }); });
     var f = Object.keys(fanlar).sort();
     $('ich').innerHTML = '<span class="orqa" id="o1">⬅️ Maktablar</span><div class="yol">🏫 ' + html(m) + '</div><h2>📚 Faningizni tanlang</h2>' +
       '<div class="tanla">' + f.map(function (x, i) { return '<button data-i="' + i + '">' + html(x) + ' <small>(' + fanlar[x] + ')</small></button>'; }).join('') + '</div>';
@@ -89,11 +90,11 @@
     bos(function (b) { ismTanla(m, f[b.dataset.i]); });
   }
   function ismTanla(m, fan) {
-    var l = baza[m].filter(function (t) { return t[1] === fan; }).sort(function (a, b) { return a[0].localeCompare(b[0]); });
+    var l = baza[m].filter(function (t) { return F(t).indexOf(fan) >= 0; }).sort(function (a, b) { return a[0].localeCompare(b[0]); });
     $('ich').innerHTML = '<span class="orqa" id="o1">⬅️ Fanlar</span><div class="yol">🏫 ' + html(m) + ' · 📚 ' + html(fan) + '</div><h2>👤 Özingizni tanlang</h2>' +
       '<div class="tanla">' + l.map(function (t, i) { return '<button data-i="' + i + '">' + jins(t[0]) + ' ' + html(t[0]) + '</button>'; }).join('') + '</div>';
     $('o1').onclick = function () { fanTanla(m); };
-    bos(function (b) { var t = l[b.dataset.i]; natija(t[0], m, t[1], function () { ismTanla(m, fan); }); });
+    bos(function (b) { var t = l[b.dataset.i]; natija(t[0], m, F(t).join(', '), function () { ismTanla(m, fan); }); });
   }
   function bos(fn) {
     Array.prototype.forEach.call(document.querySelectorAll('.tanla button'), function (b) { b.onclick = function () { fn(b); }; });
@@ -110,7 +111,7 @@
         var mos = s.every(function (x, i) {
           return n.indexOf(x) >= 0 || (sk[i].length >= 2 && wk.some(function (y) { return y.indexOf(sk[i]) === 0; }));
         });
-        if (mos) top.push([t[0], m, t[1]]);
+        if (mos) top.push([t[0], m, F(t).join(', ')]);
       });
     });
     var qidir = '<button class="t kul" id="togri">🔎 «' + html($('izla').value.trim()) + '» böyiça natijalarni izlaş</button>';
