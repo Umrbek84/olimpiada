@@ -49,8 +49,10 @@
   }
   function norm(s) {
     return String(s || '').toLowerCase().replace(/[ʻʼ'`’‘]/g, '').replace(/ö/g, 'o').replace(/ğ/g, 'g').replace(/ş/g, 'sh').replace(/ç/g, 'ch')
-      .replace(/\s+/g, ' ').trim();
+      .replace(/[^a-zа-яё0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
   }
+  // Turliça yozilgan ismlar uçun (DJUMANIYAZOVA / Jumaniyozova): undoşlar kaliti
+  function kalit(w) { return norm(w).replace(/dj/g, 'j').replace(/x/g, 'h').replace(/q/g, 'k').replace(/w/g, 'v').replace(/[aeiouy ]/g, ''); }
   function jins(ism) {
     var t = norm(ism);
     if (/(ovna|evna|qizi)\b/.test(t) || /^\S+(ova|eva|ina)\b/.test(t)) return '👩‍🏫';
@@ -99,19 +101,28 @@
   function izla() {
     var q = norm($('izla').value);
     if (q.length < 3) { maktabTanla(); return; }
-    var s = q.split(' '), top = [];
+    var s = q.split(' '), sk = s.map(kalit), top = [];
     maktablar.forEach(function (m) {
       baza[m].forEach(function (t) {
-        var n = norm(t[0]);
-        if (s.every(function (w) { return n.indexOf(w) >= 0; })) top.push([t[0], m, t[1]]);
+        var n = norm(t[0]), w = n.split(' '), wk = w.map(kalit);
+        var mos = s.every(function (x, i) {
+          return n.indexOf(x) >= 0 || (sk[i].length >= 2 && wk.some(function (y) { return y.indexOf(sk[i]) === 0; }));
+        });
+        if (mos) top.push([t[0], m, t[1]]);
       });
     });
-    if (!top.length) { $('ich').innerHTML = '<div class="yuk">🤷 «' + html($('izla').value) + '» topilmadi</div>'; return; }
+    var qidir = '<button class="t kul" id="togri">🔎 «' + html($('izla').value.trim()) + '» böyiça natijalarni izlaş</button>';
+    if (!top.length) {
+      $('ich').innerHTML = '<div class="yuk" style="padding:20px 0">🤷 Pedagoglar röyxatida topilmadi</div>' + qidir;
+      $('togri').onclick = function () { natija($('izla').value.trim(), '—', '—', izla); };
+      return;
+    }
     top = top.slice(0, 40);
     $('ich').innerHTML = '<h2>👤 Topildi: ' + top.length + '</h2><div class="tanla" style="grid-template-columns:1fr">' + top.map(function (t, i) {
       return '<button data-i="' + i + '">' + jins(t[0]) + ' <b>' + html(t[0]) + '</b><br><small>🏫 ' + html(t[1]) + ' · ' + html(t[2]) + '</small></button>';
-    }).join('') + '</div>';
+    }).join('') + '</div>' + qidir;
     bos(function (b) { var t = top[b.dataset.i]; natija(t[0], t[1], t[2], izla); });
+    $('togri').onclick = function () { natija($('izla').value.trim(), '—', '—', izla); };
   }
   var kut;
   $('izla').addEventListener('input', function () { clearTimeout(kut); kut = setTimeout(izla, 250); });
