@@ -52,7 +52,7 @@
 
   function chiz(r) {
     document.getElementById('vaqt').textContent = '🕒 ' + r.vaqt + ' holatiga';
-    var a = r.azo, m = r.mur, e = r.elon;
+    var a = r.azo, m = r.mur;
     var eng = Math.max.apply(null, a.kunlik.map(function (k) { return k[1]; }).concat([1]));
     var h = '';
 
@@ -78,13 +78,6 @@
     }
     h += '<a class="t' + (m.kutmoqda ? '' : ' yashil') + '" href="murojaat.html?r=1">' +
       (m.kutmoqda ? '✍️ Javobsiz murojaatlar: ' + m.kutmoqda + ' ta' : '📥 Murojaatlarni oçiş') + '</a></div>';
-
-    h += '<div class="karta"><h2>📢 Eʼlonlar</h2><div class="raq" style="grid-template-columns:1fr 1fr 1fr">' +
-      P(e.soni, '📢 Jami eʼlon', 'var(--asosiy)') +
-      P(e.oxirgi ? e.oxirgi.jonatildi : 0, '📬 Oxirgisi yetdi', 'var(--yashil)') +
-      P(e.oxirgi ? e.oxirgi.oqidi : 0, '👁 Oxirgisini öqidi', 'var(--sariq)') + '</div>' +
-      (e.oxirgi ? '<div class="el">🗓 ' + html(e.oxirgi.sana) + '<br><b>' + html(e.oxirgi.sarlavha) + '</b></div>' : '') +
-      '<a class="t" href="elon.html?admin=1">✍️ Yangi eʼlon yoziş</a></div>';
 
     h += '<div class="t kul" id="yangila" style="margin-top:0">🔄 Yangilaş</div>';
     document.getElementById('ich').innerHTML = h;
