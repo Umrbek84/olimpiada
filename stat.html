@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Bot statistikasi</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="tg-web.css">
+<style>
+  .bosh { --r1: #12355b; --r2: #2f7dd1; }
+  .ustun { display: flex; align-items: flex-end; gap: 4px; height: 120px; margin-top: 6px; }
+  .ustun div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .ustun i { display: block; width: 100%; background: linear-gradient(180deg, #4ec1f1, #0068e0); border-radius: 6px 6px 2px 2px; min-height: 3px; }
+  .ustun small { font-size: 10px; color: var(--xira); margin-top: 4px; }
+  .ustun em { font-style: normal; font-size: 11px; font-weight: bold; margin-bottom: 2px; }
+  .chiz { height: 12px; border-radius: 8px; background: var(--fon); overflow: hidden; display: flex; margin: 12px 0 4px; }
+  .chiz i { display: block; height: 100%; }
+  .belgi { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--xira); }
+  .belgi b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; }
+  .el { background: var(--fon); border-radius: 12px; padding: 12px; margin-top: 10px; line-height: 1.5; }
+  .ikki { display: flex; gap: 10px; } .ikki .t { flex: 1; }
+</style>
+</head>
+<body>
+<div class="bosh">
+  <img class="rasm" src="logo.png" alt="" onerror="this.style.display='none'">
+  <h1>📊 Bot statistikasi</h1>
+  <p id="vaqt">@umamatov_uz_bot</p>
+</div>
+<div class="q" id="ich"><div class="karta yuk">⏳ Yuklanmoqda…</div></div>
+
+<script>
+  var API = 'https://script.google.com/macros/s/AKfycbx2nCva-ydRsxzXDgL1phU_h7qY_wasGquKEbTZPuWxkjyELYy1eO7uZmdgcIf85Z0iQQ/exec';
+  var tg = window.Telegram && Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+  function html(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function P(k, n, rang) { return '<div><b style="color:' + rang + '">' + k + '</b><span>' + n + '</span></div>'; }
+
+  function yukla() {
+    document.getElementById('ich').innerHTML = '<div class="karta yuk">⏳ Yuklanmoqda…</div>';
+    fetch(API, { method: 'POST', body: JSON.stringify({ tur: 'stat', initData: (tg && tg.initData) || '' }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.xato) || 'Yuklab bölmadi');
+        chiz(r);
+      })
+      .catch(function (x) {
+        document.getElementById('ich').innerHTML = '<div class="karta"><div class="xato">⚠️ ' + html(x.message || 'Internet bilan bogʻlanib bölmadi') + '</div></div>';
+      });
+  }
+
+  function chiz(r) {
+    document.getElementById('vaqt').textContent = '🕒 ' + r.vaqt + ' holatiga';
+    var a = r.azo, m = r.mur, e = r.elon;
+    var eng = Math.max.apply(null, a.kunlik.map(function (k) { return k[1]; }).concat([1]));
+    var h = '';
+
+    h += '<div class="karta"><h2>👥 Bot aʼzolari</h2><div class="raq">' +
+      P(a.jami, '👥 Jami', 'var(--asosiy)') + P(a.faol, '✅ Faol', 'var(--yashil)') + P(a.blok, '🚫 Bloklagan', 'var(--qizil)') +
+      P(a.bugun, '🆕 Bugun', 'var(--sariq)') + P(a.hafta, '📅 7 kunda', '#5b3cc4') +
+      P(a.jami ? Math.round(a.faol / a.jami * 100) + '%' : '—', '💚 Faollik', 'var(--yashil)') + '</div>' +
+      '<div class="izoh" style="margin-top:14px">📈 Oxirgi 14 kunda qöşilganlar</div><div class="ustun">' +
+      a.kunlik.map(function (k) {
+        return '<div>' + (k[1] ? '<em>' + k[1] + '</em>' : '') + '<i style="height:' + Math.round(k[1] / eng * 100) + '%"></i><small>' + k[0].slice(0, 2) + '</small></div>';
+      }).join('') + '</div></div>';
+
+    var hal = m.javob + m.qabul;
+    h += '<div class="karta"><h2>📥 Murojaatlar</h2><div class="raq">' +
+      P(m.jami, '📨 Jami kelgan', 'var(--asosiy)') + P(m.korilgan, '👁 Öqilgan', '#5a6b7c') + P(m.jami - m.korilgan, '📭 Öqilmagan', 'var(--sariq)') +
+      P(m.javob, '↩️ Javob berilgan', 'var(--yashil)') + P(m.qabul, '✅ Qabul qilingan', '#0b8a5f') + P(m.rad, '⛔ Rad etilgan', 'var(--qizil)') + '</div>';
+    if (m.jami) {
+      var f = function (x) { return (x / m.jami * 100) + '%'; };
+      h += '<div class="chiz"><i style="width:' + f(hal) + ';background:var(--yashil)"></i><i style="width:' + f(m.rad) + ';background:var(--qizil)"></i>' +
+        '<i style="width:' + f(m.kutmoqda) + ';background:var(--sariq)"></i></div>' +
+        '<div class="belgi"><span><b style="background:var(--yashil)"></b>Hal qilingan ' + hal + '</span><span><b style="background:var(--qizil)"></b>Rad ' + m.rad +
+        '</span><span><b style="background:var(--sariq)"></b>Javob kutmoqda ' + m.kutmoqda + '</span></div>';
+    }
+    h += '<a class="t' + (m.kutmoqda ? '' : ' yashil') + '" href="murojaat.html?r=1">' +
+      (m.kutmoqda ? '✍️ Javobsiz murojaatlar: ' + m.kutmoqda + ' ta' : '📥 Murojaatlarni oçiş') + '</a></div>';
+
+    h += '<div class="karta"><h2>📢 Eʼlonlar</h2><div class="raq" style="grid-template-columns:1fr 1fr 1fr">' +
+      P(e.soni, '📢 Jami eʼlon', 'var(--asosiy)') +
+      P(e.oxirgi ? e.oxirgi.jonatildi : 0, '📬 Oxirgisi yetdi', 'var(--yashil)') +
+      P(e.oxirgi ? e.oxirgi.oqidi : 0, '👁 Oxirgisini öqidi', 'var(--sariq)') + '</div>' +
+      (e.oxirgi ? '<div class="el">🗓 ' + html(e.oxirgi.sana) + '<br><b>' + html(e.oxirgi.sarlavha) + '</b></div>' : '') +
+      '<a class="t" href="elon.html?admin=1">✍️ Yangi eʼlon yoziş</a></div>';
+
+    h += '<div class="t kul" id="yangila" style="margin-top:0">🔄 Yangilaş</div>';
+    document.getElementById('ich').innerHTML = h;
+    document.getElementById('yangila').onclick = yukla;
+  }
+  yukla();
+</script>
+</body>
+</html>

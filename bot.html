@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Taʼlim portali</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="tg-web.css">
+</head>
+<body>
+<div class="bosh" id="bosh">
+  <img class="rasm" src="logo.png" alt="" onerror="this.style.display='none'">
+  <h1 id="sarlavha">Taʼlim portali</h1>
+  <p id="ost">Umrbek Mamatov — bosh mutaxassis</p>
+</div>
+<div class="q">
+  <div class="kafel" id="kafel"></div>
+</div>
+
+<script>
+  var API = 'https://script.google.com/macros/s/AKfycbx2nCva-ydRsxzXDgL1phU_h7qY_wasGquKEbTZPuWxkjyELYy1eO7uZmdgcIf85Z0iQQ/exec';
+  var tg = window.Telegram && Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  var OLIMP = 'https://olimpiada.umamatov.uz/';
+  // [belgi, nom, izoh, manzil, fon rangi, tashqi brauzerda oçilsinmi]
+  var BOLIM = {
+    o: { nom: '🎓 Öquvçilar uçun', ost: 'Olimpiada, tayyorgarlik va OTM', r1: '#0b8a5f', r2: '#5ccf9a', k: [
+      ['🏆', 'Olimpiada natijalari', 'Tuman bosqiçi natijalari', OLIMP, '#fff4d6'],
+      ['🥇', 'Hududiy bosqiç', 'Viloyat bosqiçi natijalari', OLIMP + 'hududiy-natijalar.html', '#ffe9d6'],
+      ['📅', 'Hududiy bosqiç grafigi', 'Qaysi fan qaçon', 'hududiy-bosqich.html', '#e7f0fc'],
+      ['💻', 'Tayyorgarlik testlari', 'Onlayn mashq testlari', 'https://test.umamatov.uz/', '#e9f6ee'],
+      ['🎓', 'OTMga kiriş ballari', 'Ötiş ballari va kvotalar', 'otm-ballari.html', '#f1e9fc'],
+      ['💡', 'Ixtiroçilikka qadam', 'Tanlov va göliblar', OLIMP + 'ixtirochilik/index.html', '#fff3e0']
+    ] },
+    p: { nom: '👩‍🏫 Pedagoglar uçun', ost: 'Attestatsiya, KRK va KRS, hisoblagiçlar', r1: '#0068e0', r2: '#4ec1f1', k: [
+      ['📅', 'Attestatsiya test topşiriş grafigi', 'F.I.Ş. böyiça qidiriş', 'attestatsiya.html', '#e7f0fc', 0, 1],
+      ['🔎', 'KRK/KRS natijalari', 'Özingizning natijalaringiz', 'natija.html', '#e9f6ee'],
+      ['📝', 'KRK testi', 'Brauzerda oçiladi', 'https://krk.umamatov.uz/', '#fff4d6', 1],
+      ['📘', 'KRS testi', 'Brauzerda oçiladi', 'https://pedagog.umamatov.uz/', '#e7f0fc', 1],
+      ['🧮', '823-ustama hisoblagiç', 'Ustama miqdorini hisoblaş', '823qaror.html', '#f1e9fc'],
+      ['🗓', '3271-dars soatlari', 'Dars soatlari taqsimoti', 'taqsimot.html', '#ffe9d6']
+    ] },
+    t: { nom: '🏫 Taʼlim taşkilotlari', ost: 'Akkreditatsiya, baholaş va tahlillar', r1: '#5b3cc4', r2: '#9b7cf0', k: [
+      ['🏅', 'Akkreditatsiya 2026', 'Maktablar akkreditatsiyasi', 'akkreditatsiya.html', '#fff4d6'],
+      ['✅', 'Yangi baholaş va ÇSB', 'Baholaş tizimi', 'yangi-baholash.html', '#e9f6ee'],
+      ['📊', '1-çorak yakunlari', 'Çorak tahlili', '1-chorak-yakunlari.html', '#e7f0fc'],
+      ['🏛️', 'OTMga qabul tahlili', 'Bitiruvçilar natijasi', 'otm-qabul.html', '#f1e9fc'],
+      ['⚖️', '4- va 5-blok soliştirma', 'Bloklar böyiça', 'otm-solishtirma.html', '#ffe9d6'],
+      ['📉', 'Past natija tahlili', 'Qayerda past natija', 'otm-past-natija.html', '#fde8e8']
+    ] }
+  };
+
+  var b = BOLIM[new URLSearchParams(location.search).get('b')] || BOLIM.p;
+  document.title = b.nom.replace(/^\S+\s/, '');
+  document.getElementById('sarlavha').textContent = b.nom;
+  document.getElementById('ost').textContent = b.ost;
+  document.getElementById('bosh').style.cssText = '--r1:' + b.r1 + ';--r2:' + b.r2;
+
+  var kafel = document.getElementById('kafel');
+  b.k.forEach(function (x) {
+    var a = document.createElement('a');
+    a.href = x[3];
+    if (x[6]) a.className = 'keng';
+    a.innerHTML = '<div class="ik" style="--c:' + x[4] + '">' + x[0] + '</div>' +
+      '<div><b>' + x[1] + '</b><br><span>' + x[2] + '</span></div>' + (x[5] ? '<i class="tash">↗ brauzer</i>' : '');
+    if (x[5]) a.onclick = function (e) {            // KRK/KRS testlari tashqi brauzerda
+      e.preventDefault();
+      if (tg && tg.openLink) tg.openLink(x[3]); else location.href = x[3];
+    };
+    kafel.appendChild(a);
+  });
+
+  // Bot chatidagi ortiqça xabarlarni tozalaş
+  if (tg && tg.initData) {
+    try { fetch(API, { method: 'POST', body: JSON.stringify({ tur: 'toza', initData: tg.initData }) }); } catch (e) {}
+  }
+</script>
+</body>
+</html>

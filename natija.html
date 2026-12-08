@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>KRK va KRS natijalari</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="tg-web.css">
+<style>
+  .tanla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tanla.uç { grid-template-columns: 1fr 1fr 1fr; }
+  .tanla button { font: inherit; font-size: 15.5px; border: 0; border-radius: 12px; padding: 11px 8px; background: var(--fon); color: var(--matn);
+    cursor: pointer; text-align: left; line-height: 1.25; }
+  .tanla.uç button { text-align: center; }
+  .tanla button:active { background: #dce8f7; }
+  .tanla button small { color: var(--xira); }
+  .yol { font-size: 14px; color: var(--xira); margin-bottom: 10px; }
+  .natq { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--fon); }
+  .natq:last-child { border-bottom: 0; }
+  .natq .nm { font-weight: bold; } .natq .s { font-size: 13px; color: var(--xira); }
+  .foiz { min-width: 64px; text-align: center; font-weight: bold; color: #fff; border-radius: 10px; padding: 6px 8px; }
+  .shaxs { display: flex; gap: 12px; align-items: center; }
+  .shaxs .ik { font-size: 34px; }
+</style>
+</head>
+<body>
+<div class="bosh">
+  <img class="rasm" src="logo.png" alt="" onerror="this.style.display='none'">
+  <h1>🔎 KRK va KRS natijalari</h1>
+  <p>Maktab → fan → F.I.Ş. yoki ism böyiça qidiring</p>
+</div>
+<div class="q">
+  <div class="karta">
+    <input class="izla" id="izla" placeholder="🔎 Familiya yoki ism…" autocomplete="off">
+  </div>
+  <div class="karta" id="ich"><div class="yuk">⏳ Yuklanmoqda…</div></div>
+</div>
+
+<script>
+  var API = 'https://script.google.com/macros/s/AKfycbx2nCva-ydRsxzXDgL1phU_h7qY_wasGquKEbTZPuWxkjyELYy1eO7uZmdgcIf85Z0iQQ/exec';
+  var tg = window.Telegram && Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+  var $ = function (id) { return document.getElementById(id); };
+  function html(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function soro(m) {
+    m.initData = (tg && tg.initData) || '';
+    return fetch(API, { method: 'POST', body: JSON.stringify(m) }).then(function (r) { return r.json(); });
+  }
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/[ʻʼ'`’‘]/g, '').replace(/ö/g, 'o').replace(/ğ/g, 'g').replace(/ş/g, 'sh').replace(/ç/g, 'ch')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function jins(ism) {
+    var t = norm(ism);
+    if (/(ovna|evna|qizi)\b/.test(t) || /^\S+(ova|eva|ina)\b/.test(t)) return '👩‍🏫';
+    return '👨‍🏫';
+  }
+  function rang(f) { return f >= 80 ? '#1f8a4c' : f >= 60 ? '#0068e0' : f >= 40 ? '#f08c00' : '#d62828'; }
+
+  var baza = null, maktablar = [];
+  function xato(m) { $('ich').innerHTML = '<div class="xato">⚠️ ' + html(m) + '</div>'; }
+
+  soro({ tur: 'natija' }).then(function (r) {
+    if (!r || !r.ok) throw new Error((r && r.xato) || 'Yuklab bölmadi');
+    baza = r.baza;
+    maktablar = Object.keys(baza).sort(function (a, b) { return (parseInt(a, 10) || 999) - (parseInt(b, 10) || 999) || a.localeCompare(b); });
+    var q = new URLSearchParams(location.search).get('q');
+    if (q) { $('izla').value = q; izla(); } else maktabTanla();
+  }).catch(function (x) { xato(x.message || 'Internet bilan bogʻlanib bölmadi'); });
+
+  function maktabTanla() {
+    $('ich').innerHTML = '<h2>🏫 Maktabingizni tanlang</h2><div class="tanla uç">' + maktablar.map(function (m, i) {
+      return '<button data-i="' + i + '">' + html(m.replace('-sonli maktab', '-maktab').replace(' umumiy örta taʼlim maktabi', '')) + '</button>';
+    }).join('') + '</div>';
+    bos(function (b) { fanTanla(maktablar[b.dataset.i]); });
+  }
+  function fanTanla(m) {
+    var fanlar = {};
+    baza[m].forEach(function (t) { fanlar[t[1]] = (fanlar[t[1]] || 0) + 1; });
+    var f = Object.keys(fanlar).sort();
+    $('ich').innerHTML = '<span class="orqa" id="o1">⬅️ Maktablar</span><div class="yol">🏫 ' + html(m) + '</div><h2>📚 Faningizni tanlang</h2>' +
+      '<div class="tanla">' + f.map(function (x, i) { return '<button data-i="' + i + '">' + html(x) + ' <small>(' + fanlar[x] + ')</small></button>'; }).join('') + '</div>';
+    $('o1').onclick = maktabTanla;
+    bos(function (b) { ismTanla(m, f[b.dataset.i]); });
+  }
+  function ismTanla(m, fan) {
+    var l = baza[m].filter(function (t) { return t[1] === fan; }).sort(function (a, b) { return a[0].localeCompare(b[0]); });
+    $('ich').innerHTML = '<span class="orqa" id="o1">⬅️ Fanlar</span><div class="yol">🏫 ' + html(m) + ' · 📚 ' + html(fan) + '</div><h2>👤 Özingizni tanlang</h2>' +
+      '<div class="tanla">' + l.map(function (t, i) { return '<button data-i="' + i + '">' + jins(t[0]) + ' ' + html(t[0]) + '</button>'; }).join('') + '</div>';
+    $('o1').onclick = function () { fanTanla(m); };
+    bos(function (b) { var t = l[b.dataset.i]; natija(t[0], m, t[1], function () { ismTanla(m, fan); }); });
+  }
+  function bos(fn) {
+    Array.prototype.forEach.call(document.querySelectorAll('.tanla button'), function (b) { b.onclick = function () { fn(b); }; });
+    window.scrollTo(0, 0);
+  }
+
+  function izla() {
+    var q = norm($('izla').value);
+    if (q.length < 3) { maktabTanla(); return; }
+    var s = q.split(' '), top = [];
+    maktablar.forEach(function (m) {
+      baza[m].forEach(function (t) {
+        var n = norm(t[0]);
+        if (s.every(function (w) { return n.indexOf(w) >= 0; })) top.push([t[0], m, t[1]]);
+      });
+    });
+    if (!top.length) { $('ich').innerHTML = '<div class="yuk">🤷 «' + html($('izla').value) + '» topilmadi</div>'; return; }
+    top = top.slice(0, 40);
+    $('ich').innerHTML = '<h2>👤 Topildi: ' + top.length + '</h2><div class="tanla" style="grid-template-columns:1fr">' + top.map(function (t, i) {
+      return '<button data-i="' + i + '">' + jins(t[0]) + ' <b>' + html(t[0]) + '</b><br><small>🏫 ' + html(t[1]) + ' · ' + html(t[2]) + '</small></button>';
+    }).join('') + '</div>';
+    bos(function (b) { var t = top[b.dataset.i]; natija(t[0], t[1], t[2], izla); });
+  }
+  var kut;
+  $('izla').addEventListener('input', function () { clearTimeout(kut); kut = setTimeout(izla, 250); });
+
+  function natija(ism, m, fan, orqaga) {
+    $('ich').innerHTML = '<div class="yuk">⏳ <b>' + html(ism) + '</b> natijalari yuklanmoqda…</div>';
+    soro({ tur: 'natija', ism: ism }).then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.xato) || 'Yuklab bölmadi');
+      var h = '<span class="orqa" id="o1">⬅️ Orqaga</span>' +
+        '<div class="shaxs"><div class="ik">' + jins(ism) + '</div><div><b style="font-size:19px">' + html(ism) + '</b><br>' +
+        '<span class="izoh">🏫 ' + html(m) + ' · 📚 ' + html(fan) + '</span></div></div>';
+      h += '<h2 style="margin-top:18px">📝 KRK natijalari</h2>' + (r.krk.length ? r.krk.map(function (x) {
+        var f = Number(x.foiz) || 0;
+        return '<div class="natq"><div><div class="nm">' + html(x.test) + '</div><div class="s">🗓 ' + html(x.sana) +
+          (x.xulosa ? ' · ' + html(x.xulosa) : '') + ' · ' + html(x.ball) + ' ball</div></div>' +
+          '<div class="foiz" style="background:' + rang(f) + '">' + f + '%</div></div>';
+      }).join('') : '<div class="izoh">Hozirça natija yöq</div>');
+      h += '<h2 style="margin-top:18px">📘 KRS natijalari</h2>' + (r.krs.length ? r.krs.map(function (x) {
+        return '<div class="natq"><div><div class="nm">' + html(x.fan) + '</div><div class="s">🗓 ' + html(x.sana) +
+          ' · ' + x.ball + '/' + x.jami + (x.holat && !/muvaffaq/i.test(x.holat) ? ' · ' + html(x.holat) : '') + '</div></div>' +
+          '<div class="foiz" style="background:' + rang(x.foiz) + '">' + x.foiz + '%</div></div>';
+      }).join('') : '<div class="izoh">Hozirça natija yöq</div>');
+      $('ich').innerHTML = h;
+      $('o1').onclick = orqaga;
+      window.scrollTo(0, 0);
+    }).catch(function (x) { xato(x.message || 'Internet bilan bogʻlanib bölmadi'); });
+  }
+</script>
+</body>
+</html>

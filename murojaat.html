@@ -103,8 +103,15 @@
       <div class="hisob"><span id="hisob">0</span> / 1500</div>
       <div class="xato" id="xato1"></div>
       <button class="t" id="jonat" type="button">📨 Jönatiş</button>
-      <div class="izoh">Javob şu Telegram botga keladi.</div>
+      <div class="izoh">Javob kelganda bot sizga xabar beradi. Javobni şu oynadagi «📂 Mening murojaatlarim» bölimida öqiysiz.</div>
     </div>
+    <button class="t kul" id="menTugma" type="button" style="margin-top:0">📂 Mening murojaatlarim</button>
+  </div>
+
+  <!-- ================= ÖQITUVÇI: öz murojaatlari ================= -->
+  <div id="meningV" class="yashir">
+    <div id="meningIchi"><div class="karta yuk">⏳ Yuklanmoqda…</div></div>
+    <button class="t" id="yangiMur" type="button">✍️ Yangi murojaat yoziş</button>
   </div>
 
   <!-- ================= ADMIN: murojaatni körish va javob beriş ================= -->
@@ -153,9 +160,10 @@
   var n = new URLSearchParams(location.search).get('n');
   var royxatRejim = new URLSearchParams(location.search).get('r') === '1';
   var filtr = 'hammasi';
+  var meningRejim = new URLSearchParams(location.search).get('m') === '1', formdan = false;
 
   function korsat(id) {
-    ['forma', 'admin', 'tayyor', 'royxatV'].forEach(function (x) { $(x).classList.toggle('yashir', x !== id); });
+    ['forma', 'admin', 'tayyor', 'royxatV', 'meningV'].forEach(function (x) { $(x).classList.toggle('yashir', x !== id); });
   }
   function soro(malumot) {
     malumot.initData = initData;
@@ -166,7 +174,7 @@
     $('tMatn').textContent = matn;
     korsat('tayyor');
     if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-    setTimeout(function () { if (royxatRejim) royxatBosh(); else if (tg) tg.close(); }, royxatRejim ? 1800 : 2600);
+    setTimeout(function () { if (royxatRejim) royxatBosh(); else if (formdan) meningBosh(); else if (tg) tg.close(); }, royxatRejim || formdan ? 2000 : 2600);
   }
   function xato(id, m) { $(id).textContent = '⚠️ ' + m; $(id).style.display = 'block'; }
   function html(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
@@ -190,6 +198,36 @@
       });
     };
     $('jonat').onclick = jonat;
+    $('menTugma').onclick = meningBosh;
+    $('sarlavha').textContent = '✉️ Bosh mutaxassisga murojaat';
+    $('ostsarlavha').textContent = 'Umrbek Mamatov — bosh mutaxassis';
+    if (initData) soro({ tur: 'toza' }).catch(function () {});
+  }
+
+  /* ---------- öqituvçi: öz murojaatlari ---------- */
+  function meningBosh() {
+    korsat('meningV');
+    window.scrollTo(0, 0);
+    $('sarlavha').textContent = '📂 Mening murojaatlarim';
+    $('ostsarlavha').textContent = 'Yuborgan murojaatlaringiz va javoblar';
+    $('yangiMur').onclick = function () { $('matn').value = ''; $('hisob').textContent = '0'; $('jonat').disabled = false; $('jonat').textContent = '📨 Jönatiş'; formaBosh(); };
+    $('meningIchi').innerHTML = '<div class="karta yuk">⏳ Yuklanmoqda…</div>';
+    soro({ tur: 'mening' }).then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.xato) || 'Yuklab bölmadi');
+      if (!r.royxat.length) { $('meningIchi').innerHTML = '<div class="karta yuk">📭 Hali murojaat yubormagansiz</div>'; return; }
+      $('meningIchi').innerHTML = r.royxat.map(function (m) {
+        var h = holatNomi[m.holat] || [m.holat, ''], kut = m.holat === 'yangi';
+        return '<div class="karta mk ' + (kut ? 'kut' : (h[1] || '')) + '" style="cursor:default">' +
+          '<h3><span>№' + html(m.n) + '</span><span class="holat ' + h[1] + '">' + html(kut ? '⏳ Javob kutilmoqda' : h[0]) + '</span></h3>' +
+          '<div class="q2">🕒 ' + html(m.sana) + (m.maktab ? ' · 🏫 ' + html(m.maktab) : '') + '</div>' +
+          '<div class="m2">' + html(m.matn) + '</div>' +
+          (kut ? '' : '<div class="jv' + (m.holat === 'rad etildi' ? ' rad' : '') + '"><b>' +
+            (m.holat === 'javob berildi' ? '📨 Bosh mutaxassis javobi' : html(h[0])) + '</b>' + (m.jsana ? ' · ' + html(m.jsana) : '') +
+            (m.javob ? '\n' + html(m.javob) : '') + '</div>') + '</div>';
+      }).join('');
+    }).catch(function (x) {
+      $('meningIchi').innerHTML = '<div class="karta"><div class="xato" style="display:block">⚠️ ' + html(x.message || 'Internet bilan bogʻlanib bölmadi') + '</div></div>';
+    });
   }
 
   function jonat() {
@@ -202,9 +240,10 @@
     $('jonat').disabled = true;
     $('jonat').textContent = '⏳ Jönatilmoqda…';
     var ok = function (raqam) {
+      formdan = true;
       tayyor('Rahmat! Jönatildi',
         'Murojaatingiz' + (raqam ? ' (№' + raqam + ')' : '') + ' bosh mutaxassis Umrbek Mamatovga jönatildi. ' +
-        'Tez orada şu xabaringizga javob beriladi.');
+        'Javob kelganda bot xabar beradi.');
     };
     var zaxira = function () {                    // klaviatura tugmasidan oçilgan bölsa
       if (tg && tg.sendData) { d.tur = undefined; tg.sendData(JSON.stringify(d)); return; }
@@ -336,7 +375,7 @@
     });
   }
 
-  if (n) adminBosh(); else if (royxatRejim) royxatBosh(); else formaBosh();
+  if (n) adminBosh(); else if (royxatRejim) royxatBosh(); else if (meningRejim) meningBosh(); else formaBosh();
 </script>
 </body>
 </html>
