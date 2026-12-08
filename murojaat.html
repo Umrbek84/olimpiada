@@ -283,7 +283,7 @@
     var l = filtr === 'yangi' ? yangi : royxat;
     if (!l.length) { $('royxatIchi').innerHTML = '<div class="karta yuk">' + (filtr === 'yangi' ? '✅ Yangi murojaat yöq' : 'Hali murojaat kelmagan') + '</div>'; return; }
     $('royxatIchi').innerHTML = l.map(function (m) {
-      var h = holatNomi[m.holat] || [m.holat, ''];
+      var h = (m.holat === 'yangi' && m.korildi) ? ['👁 Körilgan', 'qabul'] : (holatNomi[m.holat] || [m.holat, '']);
       return '<div class="karta mk' + (m.holat === 'yangi' ? '' : ' hal') + '" data-n="' + html(m.n) + '">' +
         '<h3><span>№' + html(m.n) + ' · ' + html(m.ism) + '</span><span class="holat ' + h[1] + '">' + html(h[0]) + '</span></h3>' +
         '<div class="q2">' + (m.maktab ? '🏫 ' + html(m.maktab) + ' · ' : '') + '🕒 ' + html(m.sana) + '</div>' +
