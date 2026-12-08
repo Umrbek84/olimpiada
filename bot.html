@@ -62,7 +62,7 @@
   document.getElementById('bosh').style.cssText = '--r1:' + b.r1 + ';--r2:' + b.r2;
 
   var kafel = document.getElementById('kafel');
-  b.k.forEach(function (x) {
+  function kafelQosh(x, boshiga) {
     var a = document.createElement('a');
     // ichki sahifalar har gal yangi oçilsin (eski nusxa keşdan olinmasin)
     a.href = /^https?:/.test(x[3]) ? x[3] : x[3] + (x[3].indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now() + (U_S ? '&u=' + U_ID + '&s=' + U_S : '');
@@ -73,12 +73,19 @@
       e.preventDefault();
       if (tg && tg.openLink) tg.openLink(x[3]); else location.href = x[3];
     };
-    kafel.appendChild(a);
-  });
+    if (boshiga) kafel.insertBefore(a, kafel.firstChild); else kafel.appendChild(a);
+  }
+  b.k.forEach(function (x) { kafelQosh(x); });
 
   // Bot chatidagi ortiqça xabarlarni tozalaş
   if (tg && (tg.initData || U_S)) {
-    try { fetch(API, { method: 'POST', body: JSON.stringify({ tur: 'toza', initData: tg.initData || '', u: U_ID, s: U_S }) }); } catch (e) {}
+    try {
+      fetch(API, { method: 'POST', body: JSON.stringify({ tur: 'toza', initData: tg.initData || '', u: U_ID, s: U_S }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {     // faqat adminga: barça PIN-kodlar jadvali
+          if (d && d.admin && b === BOLIM.p) kafelQosh(['🗂', 'PIN-kodlar jadvali', 'Barça KRS kunlari va PIN-kodlar (faqat admin)', 'pinlar.html', '#fff4d6', 0, 1], 1);
+        }).catch(function () {});
+    } catch (e) {}
   }
 </script>
 </body>

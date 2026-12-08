@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>KRS PIN-kodlar jadvali</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="tg-web.css">
+<style>
+  .raq3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 4px; }
+  .raq3 div { background: var(--fon); border-radius: 14px; padding: 10px 4px; text-align: center; }
+  .raq3 b { display: block; font-size: 24px; }
+  .raq3 span { font-size: 12.5px; color: var(--xira); }
+  .filtr { display: flex; gap: 8px; margin: 2px 0 12px; overflow-x: auto; }
+  .filtr button { font: inherit; font-size: 15px; border: 0; border-radius: 20px; padding: 8px 14px; background: var(--karta);
+    color: var(--matn); box-shadow: 0 2px 8px rgba(0,40,90,.1); white-space: nowrap; cursor: pointer; }
+  .filtr button.f { background: var(--asosiy); color: #fff; }
+  .oy { font-size: 15px; font-weight: bold; color: var(--xira); text-transform: uppercase; letter-spacing: .5px; margin: 18px 4px 8px; }
+  .qator { display: flex; align-items: stretch; gap: 12px; background: var(--karta); border-radius: 16px; padding: 12px;
+    box-shadow: 0 4px 14px rgba(0,40,90,.09); margin-bottom: 10px; position: relative; }
+  .qator.otgan { opacity: .62; }
+  .qator.bugun { box-shadow: 0 0 0 3px #3cc47c, 0 6px 18px rgba(31,138,76,.25); }
+  .sana { flex: 0 0 58px; border-radius: 13px; text-align: center; padding: 6px 2px; background: #e7f0fc; color: #0b4a9e; }
+  .qator.bugun .sana { background: linear-gradient(135deg, #1f8a4c, #3cc47c); color: #fff; }
+  .qator.otgan .sana { background: #eceff2; color: #5a6b7c; }
+  .sana b { display: block; font-size: 26px; line-height: 1.05; }
+  .sana small { display: block; font-size: 12px; }
+  .ort { flex: 1; min-width: 0; }
+  .ort .m { display: inline-block; font-size: 12.5px; font-weight: bold; border-radius: 8px; padding: 2px 8px; background: #fff3e0; color: #a35a00; margin-bottom: 4px; }
+  .ort .fan { font-size: 15.5px; line-height: 1.3; }
+  .ort .h { font-size: 12.5px; color: var(--xira); margin-top: 4px; }
+  .pin { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 76px;
+    border-radius: 13px; background: var(--fon); padding: 4px 8px; cursor: pointer; }
+  .pin b { font-size: 25px; letter-spacing: 3px; font-family: 'Times New Roman', serif; }
+  .pin small { font-size: 11px; color: var(--xira); }
+  .qator.bugun .pin { background: #e9f6ee; color: #1f8a4c; }
+  .yoq { text-align: center; color: var(--xira); padding: 24px 0; }
+</style>
+<script src="tgorqaga.js" defer></script>
+</head>
+<body>
+<div class="bosh" style="--r1:#a35a00;--r2:#f0b400">
+  <img class="rasm" src="logo.png" alt="" onerror="this.style.display='none'">
+  <h1>🗂 KRS PIN-kodlar jadvali</h1>
+  <p>Barça KRS mashğulotlari, sanalari va PIN-kodlari</p>
+</div>
+<div class="q">
+  <div class="karta" id="bosh"><div class="yuk">⏳ Jadval yuklanmoqda…</div></div>
+  <div id="ich"></div>
+</div>
+
+<script>
+  var API = 'https://script.google.com/macros/s/AKfycbx2nCva-ydRsxzXDgL1phU_h7qY_wasGquKEbTZPuWxkjyELYy1eO7uZmdgcIf85Z0iQQ/exec';
+  var tg = window.Telegram && Telegram.WebApp;
+  var UQ = new URLSearchParams(location.search), U_ID = UQ.get('u') || '', U_S = UQ.get('s') || '';
+  if (tg) { tg.ready(); tg.expand(); }
+  var $ = function (id) { return document.getElementById(id); };
+  function html(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  var OY = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'];
+  var KUN = ['Yakşanba', 'Duşanba', 'Seşanba', 'Çorşanba', 'Payşanba', 'Juma', 'Şanba'];
+  var D = null, filtr = 'kelgusi';
+
+  if (!tg || (!tg.initData && !U_S)) {
+    $('bosh').innerHTML = '<div class="xato">⚠️ Bu sahifa faqat Telegramdagi @umamatov_uz_bot orqali oçiladi.</div>';
+  } else {
+    fetch(API, { method: 'POST', body: JSON.stringify({ tur: 'pinlar', initData: tg.initData || '', u: U_ID, s: U_S }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.xato) || 'Yuklab bölmadi');
+        D = r; chiz();
+      })
+      .catch(function (x) { $('bosh').innerHTML = '<div class="xato">⚠️ ' + html(x.message || 'Internet bilan boğlanib bölmadi') + '</div>'; });
+  }
+
+  function chiz() {
+    var r = D.r, bg = D.bugun;
+    var otgan = r.filter(function (x) { return x.sana < bg; }).length, kel = r.filter(function (x) { return x.sana > bg; }).length;
+    var bugunX = r.filter(function (x) { return x.sana === bg; })[0];
+    var keyingi = r.filter(function (x) { return x.sana > bg; })[0];
+    var h = '<div class="raq3"><div><b>' + r.length + '</b><span>📋 Jami KRS kuni</span></div>' +
+      '<div><b style="color:var(--yashil)">' + otgan + '</b><span>✅ Ötgan</span></div>' +
+      '<div><b style="color:var(--asosiy)">' + kel + '</b><span>⏳ Qolgan</span></div></div>';
+    if (bugunX) h += '<div class="izoh" style="margin-top:10px">🔥 <b>Bugun KRS:</b> PIN-kod <b>' + html(bugunX.pin) + '</b></div>';
+    else if (keyingi) h += '<div class="izoh" style="margin-top:10px">📅 Bugun KRS yöq. Keyingisi: <b>' + sanaMatn(keyingi.sana) + '</b></div>';
+    $('bosh').innerHTML = h;
+
+    var ro = r.filter(function (x) {
+      return filtr === 'hammasi' || (filtr === 'kelgusi' ? x.sana >= bg : x.sana < bg);
+    });
+    if (filtr === 'otgan') ro = ro.slice().reverse();
+    var t = '<div class="filtr">' + [['kelgusi', '⏳ Bugun va keyingi'], ['otgan', '✅ Ötganlar'], ['hammasi', '📋 Hammasi']].map(function (f) {
+      return '<button data-f="' + f[0] + '"' + (filtr === f[0] ? ' class="f"' : '') + '>' + f[1] + '</button>';
+    }).join('') + '</div>';
+    var oy = '';
+    if (!ro.length) t += '<div class="yoq">Bu bölimda KRS kuni yöq</div>';
+    ro.forEach(function (x) {
+      var p = x.sana.split('-'), o = OY[Number(p[1]) - 1] + ' ' + p[0];
+      if (o !== oy) { oy = o; t += '<div class="oy">' + o + '</div>'; }
+      var hafta = KUN[new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay()];
+      var m = (x.tadbir.match(/(\d+)\s*-\s*maş/i) || [])[1];
+      var fan = x.tadbir.replace(/\s*[—-]\s*\d+\s*-\s*maş\S*\s*$/i, '');
+      var cls = x.sana === bg ? ' bugun' : (x.sana < bg ? ' otgan' : '');
+      var yub = /yuborildi/i.test(x.holat) ? ' · 📨 guruhga yuborilgan' : '';
+      t += '<div class="qator' + cls + '">' +
+        '<div class="sana"><b>' + Number(p[2]) + '</b><small>' + OY[Number(p[1]) - 1].slice(0, 3) + '</small><small>' + hafta.slice(0, 3) + '</small></div>' +
+        '<div class="ort">' + (m ? '<span class="m">' + m + '-maşğulot</span>' : '') +
+        '<div class="fan">' + html(fan) + '</div>' +
+        '<div class="h">' + hafta + (x.sana === bg ? ' · 🔥 bugun' : '') + yub + '</div></div>' +
+        '<div class="pin" data-p="' + html(x.pin) + '"><b>' + html(x.pin) + '</b><small>nusxa</small></div></div>';
+    });
+    $('ich').innerHTML = t;
+    Array.prototype.forEach.call(document.querySelectorAll('.filtr button'), function (b) {
+      b.onclick = function () { filtr = b.dataset.f; chiz(); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.pin'), function (b) {
+      b.onclick = function () {
+        var p = b.dataset.p;
+        try { navigator.clipboard.writeText(p); } catch (e) {}
+        b.querySelector('small').textContent = '✅ olindi';
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        setTimeout(function () { b.querySelector('small').textContent = 'nusxa'; }, 1500);
+      };
+    });
+  }
+
+  function sanaMatn(s) {
+    var p = s.split('-');
+    return Number(p[2]) + '-' + OY[Number(p[1]) - 1] + ', ' + KUN[new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay()];
+  }
+</script>
+</body>
+</html>
