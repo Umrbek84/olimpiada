@@ -66,19 +66,6 @@
         return '<div>' + (k[1] ? '<em>' + k[1] + '</em>' : '') + '<i style="height:' + Math.round(k[1] / eng * 100) + '%"></i><small>' + k[0].slice(0, 2) + '</small></div>';
       }).join('') + '</div></div>';
 
-    var hal = m.javob + m.qabul;
-    h += '<div class="karta"><h2>📥 Murojaatlar</h2><div class="raq">' +
-      P(m.jami, '📨 Jami kelgan', 'var(--asosiy)') + P(m.korilgan, '👁 Öqilgan', '#5a6b7c') + P(m.jami - m.korilgan, '📭 Öqilmagan', 'var(--sariq)') +
-      P(m.javob, '↩️ Javob berilgan', 'var(--yashil)') + P(m.qabul, '✅ Qabul qilingan', '#0b8a5f') + P(m.rad, '⛔ Rad etilgan', 'var(--qizil)') + '</div>';
-    if (m.jami) {
-      var f = function (x) { return (x / m.jami * 100) + '%'; };
-      h += '<div class="chiz"><i style="width:' + f(hal) + ';background:var(--yashil)"></i><i style="width:' + f(m.rad) + ';background:var(--qizil)"></i>' +
-        '<i style="width:' + f(m.kutmoqda) + ';background:var(--sariq)"></i></div>' +
-        '<div class="belgi"><span><b style="background:var(--yashil)"></b>Hal qilingan ' + hal + '</span><span><b style="background:var(--qizil)"></b>Rad ' + m.rad +
-        '</span><span><b style="background:var(--sariq)"></b>Javob kutmoqda ' + m.kutmoqda + '</span></div>';
-    }
-    h += '<a class="t' + (m.kutmoqda ? '' : ' yashil') + '" href="murojaat.html?r=1' + location.search.replace(/^\?/, '&') + '">' +
-      (m.kutmoqda ? '✍️ Javobsiz murojaatlar: ' + m.kutmoqda + ' ta' : '📥 Murojaatlarni oçiş') + '</a></div>';
 
     h += '<div class="t kul" id="yangila" style="margin-top:0">🔄 Yangilaş</div>';
     document.getElementById('ich').innerHTML = h;
