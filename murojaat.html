@@ -53,6 +53,11 @@
   .ikki { display: flex; gap: 8px; } .ikki .t { flex: 1; font-size: 16px; }
   .yuk { text-align: center; padding: 50px 0; color: var(--xira); }
   .yashir { display: none; }
+  .mk { cursor: pointer; border-left: 5px solid var(--asosiy); }
+  .mk.hal { border-left-color: #b9c3cc; }
+  .mk h3 { margin: 0 0 4px; font-size: 18px; display: flex; justify-content: space-between; gap: 8px; }
+  .mk .q2 { color: var(--xira); font-size: 14px; }
+  .mk .m2 { margin-top: 8px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 </style>
 </head>
 <body>
@@ -102,6 +107,15 @@
     </div>
   </div>
 
+  <!-- ================= ADMIN: murojaatlar röyxati ================= -->
+  <div id="royxatV" class="yashir">
+    <div class="ikki" style="margin-bottom:12px">
+      <button class="t" id="fYangi" type="button" style="margin:0">🆕 Yangilari</button>
+      <button class="t kul" id="fHamma" type="button" style="margin:0">📋 Hammasi</button>
+    </div>
+    <div id="royxatIchi"><div class="karta yuk">⏳ Yuklanmoqda…</div></div>
+  </div>
+
   <!-- ================= Tayyor ================= -->
   <div id="tayyor" class="karta tayyor yashir">
     <div class="b">✅</div>
@@ -118,9 +132,11 @@
   var initData = (tg && tg.initData) || '';
   var foyd = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
   var n = new URLSearchParams(location.search).get('n');
+  var royxatRejim = new URLSearchParams(location.search).get('r') === '1';
+  var filtr = 'yangi';
 
   function korsat(id) {
-    ['forma', 'admin', 'tayyor'].forEach(function (x) { $(x).classList.toggle('yashir', x !== id); });
+    ['forma', 'admin', 'tayyor', 'royxatV'].forEach(function (x) { $(x).classList.toggle('yashir', x !== id); });
   }
   function soro(malumot) {
     malumot.initData = initData;
@@ -131,7 +147,7 @@
     $('tMatn').textContent = matn;
     korsat('tayyor');
     if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-    setTimeout(function () { if (tg) tg.close(); }, 2600);
+    setTimeout(function () { if (royxatRejim) royxatBosh(); else if (tg) tg.close(); }, royxatRejim ? 1800 : 2600);
   }
   function xato(id, m) { $(id).textContent = '⚠️ ' + m; $(id).style.display = 'block'; }
   function html(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
@@ -185,6 +201,12 @@
                     'qabul qilindi': ['✅ Qabul qilindi', 'qabul'], 'rad etildi': ['⛔ Rad etildi', 'rad'] };
   function adminBosh() {
     korsat('admin');
+    window.scrollTo(0, 0);
+    $('javob').value = ''; $('xato2').style.display = 'none';
+    $('javobKarta').classList.add('yashir');
+    $('malumot').innerHTML = '<div class="yuk">⏳ Yuklanmoqda…</div>';
+    ['jTugma', 'qTugma', 'rTugma'].forEach(function (x) { $(x).disabled = false; });
+    $('jTugma').textContent = '📨 Javob jönatiş'; $('qTugma').textContent = '✅ Qabul qilindi'; $('rTugma').textContent = '⛔ Rad etiş';
     $('sarlavha').textContent = '📩 Murojaat №' + n;
     $('ostsarlavha').textContent = 'Körib çiqiş va javob beriş';
     soro({ tur: 'olish', n: n }).then(function (r) {
@@ -232,10 +254,47 @@
     $('jTugma').onclick = function () { amal('javob', 'jTugma'); };
     $('qTugma').onclick = function () { amal('qabul', 'qTugma'); };
     $('rTugma').onclick = function () { amal('rad', 'rTugma'); };
-    $('yTugma').onclick = function () { if (tg) tg.close(); };
+    $('yTugma').textContent = royxatRejim ? '⬅️ Röyxatga qaytiş' : '✖️ Yopiş';
+    $('yTugma').onclick = function () { if (royxatRejim) royxatBosh(); else if (tg) tg.close(); };
   }
 
-  if (n) adminBosh(); else formaBosh();
+  /* ---------- admin: barça murojaatlar ---------- */
+  var royxat = [];
+  function royxatBosh() {
+    korsat('royxatV');
+    $('sarlavha').textContent = '📥 Murojaatlar';
+    $('ostsarlavha').textContent = 'Kelgan murojaatlarni öqiş va javob beriş';
+    $('fYangi').onclick = function () { filtr = 'yangi'; chizR(); };
+    $('fHamma').onclick = function () { filtr = 'hammasi'; chizR(); };
+    soro({ tur: 'royxat' }).then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.xato) || 'Yuklab bölmadi');
+      royxat = r.royxat || [];
+      chizR();
+    }).catch(function (x) {
+      $('royxatIchi').innerHTML = '<div class="karta"><div class="xato" style="display:block">⚠️ ' + html(x.message || 'Internet bilan bogʻlanib bölmadi') + '</div></div>';
+    });
+  }
+  function chizR() {
+    $('fYangi').className = 't' + (filtr === 'yangi' ? '' : ' kul');
+    $('fHamma').className = 't' + (filtr === 'hammasi' ? '' : ' kul');
+    var yangi = royxat.filter(function (m) { return m.holat === 'yangi'; });
+    $('fYangi').textContent = '🆕 Yangilari (' + yangi.length + ')';
+    $('fHamma').textContent = '📋 Hammasi (' + royxat.length + ')';
+    var l = filtr === 'yangi' ? yangi : royxat;
+    if (!l.length) { $('royxatIchi').innerHTML = '<div class="karta yuk">' + (filtr === 'yangi' ? '✅ Yangi murojaat yöq' : 'Hali murojaat kelmagan') + '</div>'; return; }
+    $('royxatIchi').innerHTML = l.map(function (m) {
+      var h = holatNomi[m.holat] || [m.holat, ''];
+      return '<div class="karta mk' + (m.holat === 'yangi' ? '' : ' hal') + '" data-n="' + html(m.n) + '">' +
+        '<h3><span>№' + html(m.n) + ' · ' + html(m.ism) + '</span><span class="holat ' + h[1] + '">' + html(h[0]) + '</span></h3>' +
+        '<div class="q2">' + (m.maktab ? '🏫 ' + html(m.maktab) + ' · ' : '') + '🕒 ' + html(m.sana) + '</div>' +
+        '<div class="m2">' + html(m.matn) + '</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('.mk'), function (k) {
+      k.onclick = function () { n = k.dataset.n; adminBosh(); };
+    });
+  }
+
+  if (n) adminBosh(); else if (royxatRejim) royxatBosh(); else formaBosh();
 </script>
 </body>
 </html>
