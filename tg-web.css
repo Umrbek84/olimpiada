@@ -10,6 +10,8 @@
   --qizil: #d62828;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* telefon brauzeri harflarni özi kattalaştirmasin */
+body { overflow-x: hidden; }
 body { margin: 0; font-family: "Times New Roman", Times, serif; background: var(--fon); color: var(--matn); font-size: 17px; }
 .bosh { background: linear-gradient(135deg, var(--r1, #0068e0), var(--r2, #4ec1f1)); color: #fff; padding: 20px 18px 46px; text-align: center; }
 .bosh .rasm { width: 70px; height: 70px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; background: #fff; }
