@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Haftalik KRS monitoringi — Qöşköpir</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="tg-web.css">
+<style>
+  .bosh { padding-bottom: 92px; }
+  .hafta { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; }
+  .hafta button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.22); color: #fff; font-size: 20px; cursor: pointer; }
+  .hafta button:disabled { opacity: .3; }
+  .hafta b { font-size: 18px; min-width: 190px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--karta); border-radius: 16px; padding: 5px; gap: 5px;
+    box-shadow: 0 6px 22px rgba(0,40,90,.14); margin: -76px 0 12px; position: relative; }
+  .seg button { font: inherit; font-size: 16px; font-weight: bold; border: 0; border-radius: 12px; padding: 12px 6px; background: transparent; color: var(--xira); cursor: pointer; }
+  .seg button.f { background: linear-gradient(135deg, var(--r1), var(--r2)); color: #fff; box-shadow: 0 4px 12px rgba(0,60,140,.25); }
+  .kunlar { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px 4px; scrollbar-width: none; }
+  .kunlar::-webkit-scrollbar { display: none; }
+  .kunlar button { font: inherit; font-size: 14.5px; border: 0; border-radius: 18px; padding: 7px 13px; background: var(--karta); color: var(--matn);
+    box-shadow: 0 2px 8px rgba(0,40,90,.1); white-space: nowrap; cursor: pointer; }
+  .kunlar button.f { background: var(--matn); color: var(--karta); }
+  .st { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .st div { background: var(--fon); border-radius: 14px; padding: 11px 12px; }
+  .st b { display: block; font-size: 25px; line-height: 1.15; }
+  .st span { font-size: 13px; color: var(--xira); }
+  .halqa { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .halqa svg { flex: 0 0 104px; }
+  .halqa .yz b { font-size: 19px; display: block; margin-bottom: 3px; }
+  .halqa .yz span { font-size: 14px; color: var(--xira); line-height: 1.4; }
+  .bar { height: 9px; border-radius: 6px; background: var(--fon); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 6px; }
+  .kun { display: flex; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--fon); }
+  .kun:first-of-type { border-top: 0; }
+  .kun .sn { flex: 0 0 52px; text-align: center; border-radius: 12px; padding: 5px 2px; background: #e7f0fc; color: #0b4a9e; }
+  .kun .sn b { display: block; font-size: 22px; line-height: 1.05; } .kun .sn small { font-size: 11.5px; }
+  .kun .o { flex: 1; min-width: 0; }
+  .kun .o .n { font-size: 15px; line-height: 1.25; margin-bottom: 6px; }
+  .kun .o .n em { font-style: normal; font-size: 12px; font-weight: bold; color: #a35a00; background: #fff3e0; border-radius: 7px; padding: 1px 6px; margin-left: 4px; }
+  .kun .fz { flex: 0 0 auto; text-align: right; }
+  .kun .fz b { font-size: 19px; display: block; } .kun .fz small { font-size: 12px; color: var(--xira); }
+  .sar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .sar h2 { margin: 0 !important; }
+  .tart { display: flex; gap: 6px; }
+  .tart button { font: inherit; font-size: 13px; border: 0; border-radius: 10px; padding: 5px 9px; background: var(--fon); color: var(--xira); cursor: pointer; }
+  .tart button.f { background: var(--asosiy); color: #fff; }
+  .mk { padding: 10px 0; border-top: 1px solid var(--fon); cursor: pointer; }
+  .mk:first-of-type { border-top: 0; }
+  .mk .y { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .mk .r { flex: 0 0 28px; height: 28px; border-radius: 9px; background: var(--fon); display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: bold; color: var(--xira); }
+  .mk .r.m1 { background: #ffe9a8; color: #8a5a00; } .mk .r.m2 { background: #e6eaef; color: #4a5866; } .mk .r.m3 { background: #f6d8bf; color: #8a4b1a; }
+  .mk .nm { flex: 1; font-size: 16px; }
+  .mk .pc { font-weight: bold; font-size: 16px; } .mk .pc small { font-weight: normal; font-size: 12.5px; color: var(--xira); margin-left: 4px; }
+  .mk .tf { display: none; margin-top: 9px; background: var(--fon); border-radius: 12px; padding: 10px 12px; font-size: 14px; line-height: 1.45; }
+  .mk.och .tf { display: block; }
+  .tf .kq { color: var(--xira); font-size: 13px; margin-top: 6px; }
+  .tf .kq:first-child { margin-top: 0; }
+  .tf ul { margin: 3px 0 0; padding-left: 18px; }
+  .tq { display: flex; height: 26px; border-radius: 9px; overflow: hidden; margin: 4px 0 10px; }
+  .tq i { display: flex; align-items: center; justify-content: center; color: #fff; font-style: normal; font-size: 12.5px; font-weight: bold; min-width: 0; }
+  .leg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 14px; }
+  .leg span::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+  .fn { padding: 9px 0; border-top: 1px solid var(--fon); }
+  .fn:first-of-type { border-top: 0; }
+  .fn .y { display: flex; justify-content: space-between; gap: 8px; font-size: 15.5px; margin-bottom: 5px; }
+  .fn .y small { color: var(--xira); font-size: 12.5px; }
+  .tp { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--fon); }
+  .tp:first-of-type { border-top: 0; }
+  .tp .r { flex: 0 0 30px; font-size: 20px; text-align: center; }
+  .tp .o { flex: 1; min-width: 0; } .tp .o b { display: block; font-size: 15.5px; } .tp .o small { font-size: 13px; color: var(--xira); }
+  .tp .pc { font-weight: bold; font-size: 17px; color: var(--yashil); }
+  .yoq { text-align: center; color: var(--xira); padding: 26px 0; }
+  .vaqt { text-align: center; font-size: 13px; color: var(--xira); margin-top: 4px; }
+</style>
+<script src="tgorqaga.js" defer></script>
+</head>
+<body>
+<div class="bosh" style="--r1:#0b4a9e;--r2:#2f9be8">
+  <h1>📊 Haftalik KRS monitoringi</h1>
+  <p>Qöşköpir tumani pedagoglari · davomat va bilim</p>
+  <div class="hafta"><button id="old" aria-label="Oldingi hafta">‹</button><b id="hnom">…</b><button id="key" aria-label="Keyingi hafta">›</button></div>
+</div>
+<div class="q" style="--r1:#0b4a9e;--r2:#2f9be8">
+  <div class="seg"><button data-b="d" class="f">📋 Davomat</button><button data-b="b">📊 Bilim monitoringi</button></div>
+  <div id="kunlar" class="kunlar"></div>
+  <div id="ich"><div class="karta"><div class="yuk">⏳ Hisoblanmoqda… (bir necha soniya)</div></div></div>
+  <div class="vaqt" id="vaqt"></div>
+</div>
+
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbx2nCva-ydRsxzXDgL1phU_h7qY_wasGquKEbTZPuWxkjyELYy1eO7uZmdgcIf85Z0iQQ/exec';
+  var tg = window.Telegram && Telegram.WebApp;
+  if (tg && tg.initData) { tg.ready(); tg.expand(); }
+  var $ = function (id) { return document.getElementById(id); };
+  function h(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function f1(x) { return (Math.round(x * 10) / 10).toString().replace('.', ','); }
+  function fz(a, b) { return b ? f1(a / b * 100) : '0'; }
+  var OY = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'];
+  var KUN = ['Yak', 'Duş', 'Seş', 'Çor', 'Pay', 'Jum', 'Şan'];
+  function rang(p) { return p >= 90 ? '#1f8a4c' : p >= 75 ? '#3aa55d' : p >= 60 ? '#f08c00' : '#d62828'; }
+  function bRang(p) { return p >= 86 ? '#1f8a4c' : p >= 71 ? '#2f7fd8' : p >= 56 ? '#f08c00' : '#d62828'; }
+  function mt(a, b) { return (parseInt(a, 10) || 999) - (parseInt(b, 10) || 999) || a.localeCompare(b); }
+  function sp(s) { var p = s.split('-'); return { k: +p[2], o: +p[1] - 1, y: +p[0], d: new Date(+p[0], +p[1] - 1, +p[2]) }; }
+
+  var D = null, bolim = 'd', kun = 'all', tart = 'foiz', haftaQ = new URLSearchParams(location.search).get('h') || '';
+
+  function yukla(hf) {
+    $('ich').innerHTML = '<div class="karta"><div class="yuk">⏳ Hisoblanmoqda… (bir necha soniya)</div></div>';
+    fetch(API, { method: 'POST', body: JSON.stringify({ tur: 'haftalik', h: hf || '' }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r || !r.ok) throw new Error((r && r.xato) || 'Yuklab bölmadi');
+        D = r; kun = 'all'; chiz();
+        try { history.replaceState(null, '', '?h=' + r.hafta); } catch (x) {}
+      })
+      .catch(function (x) { $('ich').innerHTML = '<div class="karta"><div class="xato">⚠️ ' + h(x.message || 'Internet bilan boğlanib bölmadi') + '</div></div>'; });
+  }
+
+  function haftaNom() {
+    if (!D.hafta) return 'KRS kunlari yöq';
+    var a = sp(D.hafta), b = sp(D.oxir);
+    return a.o === b.o ? a.k + '–' + b.k + '-' + OY[b.o] + ' ' + b.y : a.k + '-' + OY[a.o] + ' – ' + b.k + '-' + OY[b.o];
+  }
+
+  function chiz() {
+    $('hnom').textContent = haftaNom();
+    var i = D.haftalar.indexOf(D.hafta);
+    $('old').disabled = i < 0 || i >= D.haftalar.length - 1;
+    $('key').disabled = i <= 0;
+    $('vaqt').textContent = D.vaqt ? 'Maʼlumot ' + D.vaqt + ' holatiga' : '';
+    if (!D.kunlar.length) { $('kunlar').innerHTML = ''; $('ich').innerHTML = '<div class="karta"><div class="yoq">Bu haftada KRS kunlari yöq</div></div>'; return; }
+    $('kunlar').innerHTML = '<button data-k="all"' + (kun === 'all' ? ' class="f"' : '') + '>🗓 Butun hafta</button>' + D.kunlar.map(function (x, j) {
+      var s = sp(x.sana);
+      return '<button data-k="' + j + '"' + (kun === String(j) ? ' class="f"' : '') + '>' + s.k + '-' + OY[s.o].slice(0, 3) + ' · ' + h(x.tadbir.split(/[(,]/)[0].trim()) + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#kunlar button'), function (b) { b.onclick = function () { kun = b.dataset.k; chiz(); }; });
+    $('ich').innerHTML = bolim === 'd' ? davomat() : bilim();
+    Array.prototype.forEach.call(document.querySelectorAll('.mk'), function (e) { e.onclick = function () { e.classList.toggle('och'); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('.tart button'), function (b) { b.onclick = function (ev) { ev.stopPropagation(); tart = b.dataset.t; chiz(); }; });
+  }
+
+  function tanlangan() { return kun === 'all' ? D.kunlar : [D.kunlar[+kun]]; }
+
+  function halqa(p, c) {
+    var r = 44, L = 2 * Math.PI * r, d = L * Math.min(p, 100) / 100;
+    return '<svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="' + r + '" fill="none" stroke="var(--fon)" stroke-width="12"/>' +
+      '<circle cx="52" cy="52" r="' + r + '" fill="none" stroke="' + c + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + d + ' ' + L + '" transform="rotate(-90 52 52)"/>' +
+      '<text x="52" y="58" text-anchor="middle" font-size="22" font-weight="bold" fill="' + c + '" font-family="Times New Roman">' + f1(p) + '%</text></svg>';
+  }
+
+  function davomat() {
+    var K = tanlangan(), jami = 0, qatn = 0, mk = {};
+    K.forEach(function (x) {
+      jami += x.jami; qatn += x.qatn;
+      x.mak.forEach(function (m) {
+        var o = mk[m[0]] = mk[m[0]] || { j: 0, q: 0, k: [] };
+        o.j += m[1]; o.q += m[2]; o.k.push({ x: x, j: m[1], q: m[2], yoq: m[3] });
+      });
+    });
+    var p = jami ? qatn / jami * 100 : 0;
+    var t = '<div class="karta"><div class="halqa">' + halqa(p, rang(p)) + '<div class="yz"><b>Davomat körsatkiçi</b><span>' +
+      (kun === 'all' ? K.length + ' ta KRS kuni böyiça jami' : h(K[0].tadbir) + ', ' + K[0].ses + '-maşğulot') + '</span></div></div>' +
+      '<div class="st"><div><b>' + jami + '</b><span>👥 Reja (pedagog)</span></div><div><b style="color:var(--yashil)">' + qatn + '</b><span>✅ Qatnaşdi</span></div>' +
+      '<div><b style="color:var(--qizil)">' + (jami - qatn) + '</b><span>❌ Qatnaşmadi</span></div>' +
+      '<div><b>' + Object.keys(mk).filter(function (m) { return mk[m].q === mk[m].j; }).length + ' / ' + Object.keys(mk).length + '</b><span>🏫 100% qatnaşgan maktab</span></div></div></div>';
+    if (kun === 'all' && K.length > 1) {
+      t += '<div class="karta"><h2>🗓 Kunlar kesimida</h2>' + K.map(function (x) {
+        var s = sp(x.sana), q = x.jami ? x.qatn / x.jami * 100 : 0;
+        return '<div class="kun"><div class="sn"><b>' + s.k + '</b><small>' + OY[s.o].slice(0, 3) + ' · ' + KUN[s.d.getDay()] + '</small></div>' +
+          '<div class="o"><div class="n">' + h(x.tadbir) + '<em>' + x.ses + '-maşğ.</em></div><div class="bar"><i style="width:' + q + '%;background:' + rang(q) + '"></i></div></div>' +
+          '<div class="fz"><b style="color:' + rang(q) + '">' + f1(q) + '%</b><small>' + x.qatn + ' / ' + x.jami + '</small></div></div>';
+      }).join('') + '</div>';
+    }
+    var nom = Object.keys(mk);
+    nom.sort(tart === 'raqam' ? mt : tart === 'qarz' ? function (a, b) { return (mk[b].j - mk[b].q) - (mk[a].j - mk[a].q) || mt(a, b); }
+      : function (a, b) { return mk[b].q / mk[b].j - mk[a].q / mk[a].j || mk[b].j - mk[a].j || mt(a, b); });
+    t += '<div class="karta"><div class="sar"><h2>🏫 Maktablar</h2><div class="tart">' +
+      [['foiz', '% böyiça'], ['qarz', 'Qarz'], ['raqam', '№']].map(function (b) { return '<button data-t="' + b[0] + '"' + (tart === b[0] ? ' class="f"' : '') + '>' + b[1] + '</button>'; }).join('') +
+      '</div></div><div class="izoh" style="margin:-4px 0 6px">Maktab ustiga bosing — qatnaşmaganlar ro‘yxati oçiladi</div>' +
+      nom.map(function (n, j) {
+        var o = mk[n], q = o.q / o.j * 100, r = tart === 'foiz' ? j + 1 : '';
+        var tf = o.k.map(function (z) {
+          var s = sp(z.x.sana);
+          return '<div class="kq">' + s.k + '-' + OY[s.o] + ' · ' + h(z.x.tadbir.split('(')[0].trim()) + ' — <b>' + z.q + ' / ' + z.j + '</b></div>' +
+            (z.yoq.length ? '<ul>' + z.yoq.map(function (y) { return '<li>' + h(y) + '</li>'; }).join('') + '</ul>' : '<div>✅ Hammasi qatnaşgan</div>');
+        }).join('');
+        return '<div class="mk"><div class="y"><span class="r' + (r && r <= 3 ? ' m' + r : '') + '">' + (r || '🏫') + '</span><span class="nm">' + h(n) + '</span>' +
+          '<span class="pc" style="color:' + rang(q) + '">' + f1(q) + '%<small>' + o.q + '/' + o.j + '</small></span></div>' +
+          '<div class="bar"><i style="width:' + q + '%;background:' + rang(q) + '"></i></div><div class="tf">' + tf + '</div></div>';
+      }).join('') + '</div>';
+    return t;
+  }
+
+  function bilim() {
+    var K = tanlangan(), N = [];
+    K.forEach(function (x) { x.nat.forEach(function (r) { N.push(r); }); });
+    if (!N.length) return '<div class="karta"><div class="yoq">Bu davrda test natijalari hali yöq</div></div>';
+    var sum = 0, g = [0, 0, 0, 0], fn = {}, mk = {};
+    N.forEach(function (r) {
+      var p = r[3]; sum += p;
+      g[p >= 86 ? 0 : p >= 71 ? 1 : p >= 56 ? 2 : 3]++;
+      var a = fn[r[2]] = fn[r[2]] || [0, 0]; a[0] += p; a[1]++;
+      var b = mk[r[1]] = mk[r[1]] || [0, 0]; b[0] += p; b[1]++;
+    });
+    var ort = sum / N.length;
+    var G = [['Aʼlo (86–100%)', '#1f8a4c'], ['Yaxşi (71–85%)', '#2f7fd8'], ['Qoniqarli (56–70%)', '#f08c00'], ['Qoniqarsiz (0–55%)', '#d62828']];
+    var t = '<div class="karta"><div class="halqa">' + halqa(ort, bRang(ort)) + '<div class="yz"><b>Örtaça natija</b><span>' + N.length + ' ta test natijasi' +
+      (kun === 'all' ? ', ' + K.length + ' ta KRS kuni' : ', ' + h(K[0].tadbir)) + '</span></div></div>' +
+      '<div class="tq">' + g.map(function (c, j) { var w = c / N.length * 100; return w ? '<i style="width:' + w + '%;background:' + G[j][1] + '">' + (w >= 9 ? Math.round(w) + '%' : '') + '</i>' : ''; }).join('') + '</div>' +
+      '<div class="leg">' + G.map(function (x, j) { return '<span style="--c:' + x[1] + '">' + x[0].split(' ')[0] + ': <b>' + g[j] + '</b></span>'; }).join('') + '</div></div>';
+    var fl = Object.keys(fn).sort(function (a, b) { return fn[b][0] / fn[b][1] - fn[a][0] / fn[a][1]; });
+    t += '<div class="karta"><h2>📚 Fanlar kesimida</h2>' + fl.map(function (f) {
+      var p = fn[f][0] / fn[f][1];
+      return '<div class="fn"><div class="y"><span>' + h(f) + ' <small>· ' + fn[f][1] + ' nafar</small></span><b style="color:' + bRang(p) + '">' + f1(p) + '%</b></div>' +
+        '<div class="bar"><i style="width:' + p + '%;background:' + bRang(p) + '"></i></div></div>';
+    }).join('') + '</div>';
+    var ml = Object.keys(mk).sort(function (a, b) { return mk[b][0] / mk[b][1] - mk[a][0] / mk[a][1] || mk[b][1] - mk[a][1]; });
+    t += '<div class="karta"><h2>🏫 Maktablar reytingi</h2><div class="izoh" style="margin:-6px 0 6px">Örtaça natija foizi böyiça</div>' + ml.map(function (n, j) {
+      var p = mk[n][0] / mk[n][1], r = j + 1;
+      return '<div class="mk" style="cursor:default"><div class="y"><span class="r' + (r <= 3 ? ' m' + r : '') + '">' + r + '</span><span class="nm">' + h(n) + '</span>' +
+        '<span class="pc" style="color:' + bRang(p) + '">' + f1(p) + '%<small>' + mk[n][1] + ' ta</small></span></div>' +
+        '<div class="bar"><i style="width:' + p + '%;background:' + bRang(p) + '"></i></div></div>';
+    }).join('') + '</div>';
+    var top = N.slice().sort(function (a, b) { return b[3] - a[3] || b[4] - a[4]; }).slice(0, 10);
+    t += '<div class="karta"><h2>🌟 Eng yuqori natijalar</h2>' + top.map(function (r, j) {
+      return '<div class="tp"><span class="r">' + (['🥇', '🥈', '🥉'][j] || (j + 1)) + '</span><div class="o"><b>' + h(r[0]) + '</b><small>' + h(r[1]) + ' · ' + h(r[2]) + '</small></div>' +
+        '<span class="pc">' + f1(r[3]) + '%</span></div>';
+    }).join('') + '</div>';
+    return t;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+    b.onclick = function () {
+      bolim = b.dataset.b;
+      Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (x) { x.classList.toggle('f', x === b); });
+      if (D) chiz();
+    };
+  });
+  $('old').onclick = function () { var i = D.haftalar.indexOf(D.hafta); if (i < D.haftalar.length - 1) yukla(D.haftalar[i + 1]); };
+  $('key').onclick = function () { var i = D.haftalar.indexOf(D.hafta); if (i > 0) yukla(D.haftalar[i - 1]); };
+  yukla(haftaQ);
+})();
+</script>
+</body>
+</html>
