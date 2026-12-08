@@ -7,15 +7,19 @@
 <title>Umamatov.uz — Taʼlim portali</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  body { margin: 0; font-family: "Times New Roman", Times, serif; background: #eef3f8; color: #6b7a89;
-    display: flex; align-items: center; justify-content: center; height: 100vh; font-size: 17px; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; font-family: "Times New Roman", Times, serif; background: #eef3f8; color: #3d4b59;
+    display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; height: 100vh; font-size: 17px; text-align: center; }
+  a.btn { display: none; background: #1f6fd1; color: #fff; text-decoration: none; padding: 11px 22px; border-radius: 10px; font-size: 17px; }
 </style>
 </head>
 <body>
-⏳ Oçilmoqda…
+<div id="m">⏳ Oçilmoqda…</div>
+<a class="btn" id="b" href="#" target="_blank" rel="noopener">🌐 Brauzerda oçiş</a>
 <script>
-/* Botning asosiy web ilovasi: t.me/umamatov_uz_bot?startapp=… havolasi şu yerga keladi
-   va kerakli sahifaga yönaltiradi. Masalan: startapp=h_2026-12-07 → haftalik.html?h=2026-12-07 */
+/* Botning asosiy web ilovasi: t.me/umamatov_uz_bot?startapp=… havolasi şu yerga keladi.
+   Telefonda — Telegram içida oçiladi; kompyuterda (Telegram Desktop / Web) — brauzerda oçiladi.
+   startapp=h_2026-12-07 → haftalik.html?h=2026-12-07 */
 (function () {
   var tg = window.Telegram && Telegram.WebApp, p = '';
   try { p = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('tgWebAppStartParam') || ''; } catch (e) {}
@@ -23,7 +27,17 @@
   if ((m = /^h_?(\d{4}-\d\d-\d\d)?$/.exec(p))) url = 'haftalik.html' + (m[1] ? '?h=' + m[1] : '');
   else if (p === 'pin') url = 'pin.html';
   else if (p === 'natija') url = 'natija.html';
-  location.replace(url + location.hash);          // Telegram maʼlumotlari (#tgWebAppData) saqlanadi
+
+  var plat = (tg && tg.platform) || '';
+  var kompyuter = /^(tdesktop|macos|weba|webk|web|unigram)$/.test(plat);
+  if (!kompyuter) { location.replace(url + location.hash); return; }   // telefon: Telegram içida
+
+  var toliq = 'https://umamatov.uz/' + url, b = document.getElementById('b');
+  b.href = toliq;
+  b.onclick = function (e) { e.preventDefault(); try { tg.openLink(toliq); } catch (x) { window.open(toliq, '_blank'); } setTimeout(function () { tg.close(); }, 300); };
+  try { tg.openLink(toliq); setTimeout(function () { tg.close(); }, 800); } catch (e) {}
+  // Agar brauzer avtomatik oçilmasa — tugma qoladi
+  setTimeout(function () { document.getElementById('m').textContent = 'Sahifa kompyuterdagi brauzerda oçiladi.'; b.style.display = 'inline-block'; }, 600);
 })();
 </script>
 </body>
