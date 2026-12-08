@@ -225,7 +225,7 @@
     t += '<div class="karta"><h2>🏫 Maktablar reytingi</h2><div class="izoh" style="margin:-6px 0 6px">Örtaça natija foizi böyiça</div>' + ml.map(function (n, j) {
       var p = pf(n), r = j + 1;
       return '<div class="mk" style="cursor:default"><div class="y"><span class="r' + (r <= 3 ? ' m' + r : '') + '">' + r + '</span><span class="nm">' + h(n) + '</span>' +
-        '<span class="pc" style="color:' + bRang(p) + '">' + f1(p) + '%<small>' + (mk[n][1] ? mk[n][1] + ' ta' : '0 / ' + (rj[n] || 0) + ' nafar') + '</small></span></div>' +
+        '<span class="pc" style="color:' + bRang(p) + '">' + f1(p) + '%<small>' + (rj[n] ? mk[n][1] + ' / ' + rj[n] + ' nafar' : mk[n][1] + ' ta') + '</small></span></div>' +
         '<div class="bar"><i style="width:' + p + '%;background:' + bRang(p) + '"></i></div></div>';
     }).join('') + '</div>';
     var top = N.slice().sort(function (a, b) { return b[3] - a[3] || b[4] - a[4]; }).slice(0, 10);
