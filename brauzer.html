@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brauzerda oçiş</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: "Times New Roman", Times, serif; background: #f3f6fb; color: #1d2b3a; text-align: center; }
+  .k { padding: 24px; max-width: 360px; }
+  h1 { font-size: 22px; margin: 0 0 18px; }
+  button { font: inherit; font-size: 20px; padding: 14px 22px; border: 0; border-radius: 12px;
+           background: #2f7d4f; color: #fff; width: 100%; }
+  p { font-size: 15px; color: #5b6b7b; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="k">
+  <h1 id="n">Test oçilmoqda…</h1>
+  <button id="b" type="button">Brauzerda oçiş</button>
+  <p>Agar test öz-özidan oçilmasa, tugmani bosing.</p>
+</div>
+<script>
+  // Faqat şu manzillar oçiladi (boşqa havola qabul qilinmaydi)
+  var MANZIL = {
+    krk: { url: 'https://krk.umamatov.uz/', nom: '📝 KRK testi' },
+    krs: { url: 'https://pedagog.umamatov.uz/', nom: '📘 KRS testi' }
+  };
+  var t = (new URLSearchParams(location.search).get('t') || '').toLowerCase();
+  var m = MANZIL[t] || MANZIL.krs;
+  var tg = window.Telegram && Telegram.WebApp;
+  document.getElementById('n').textContent = m.nom;
+
+  var ketdi = false;
+  function yop() { if (!ketdi) { ketdi = true; setTimeout(function () { tg.close(); }, 300); } }
+  function och(bosildi) {
+    if (tg && tg.platform && tg.platform !== 'unknown') {
+      tg.openLink(m.url);                       // telefondagi asosiy brauzerda oçadi
+      if (bosildi) setTimeout(yop, 700);        // tugma bosilganda albatta yopiladi
+    } else {
+      location.href = m.url;                    // Telegramdan taşqarida oddiy ötiş
+    }
+  }
+  // Brauzer oçilib, Telegram oynasi orqaga ketganda Mini App öz-özidan yopiladi
+  document.addEventListener('visibilitychange', function () { if (document.hidden && tg) yop(); });
+  window.addEventListener('blur', function () { if (tg && tg.platform !== 'unknown') yop(); });
+  if (tg) { tg.ready(); tg.onEvent && tg.onEvent('deactivated', yop); }
+  document.getElementById('b').onclick = function () { och(true); };
+  och(false);
+</script>
+</body>
+</html>
