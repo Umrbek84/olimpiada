@@ -26,7 +26,8 @@
   // Faqat şu manzillar oçiladi (boşqa havola qabul qilinmaydi)
   var MANZIL = {
     krk: { url: 'https://krk.umamatov.uz/', nom: '📝 KRK testi' },
-    krs: { url: 'https://pedagog.umamatov.uz/', nom: '📘 KRS testi' }
+    krs: { url: 'https://pedagog.umamatov.uz/', nom: '📘 KRS testi' },
+    test: { url: 'https://test.umamatov.uz/', nom: '💻 Tayyorgarlik testlari' }
   };
   var t = (new URLSearchParams(location.search).get('t') || '').toLowerCase();
   var m = MANZIL[t] || MANZIL.krs;

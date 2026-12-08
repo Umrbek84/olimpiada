@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Bosh mutaxassisga murojaat</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --fon: var(--tg-theme-secondary-bg-color, #eef3f8);
+    --karta: var(--tg-theme-bg-color, #ffffff);
+    --matn: var(--tg-theme-text-color, #1d2b3a);
+    --xira: var(--tg-theme-hint-color, #6b7a89);
+    --asosiy: #0068e0;
+    --yashil: #1f8a4c;
+    --qizil: #d62828;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Times New Roman", Times, serif; background: var(--fon); color: var(--matn); font-size: 17px; }
+  .bosh { background: linear-gradient(135deg, #0068e0, #4ec1f1); color: #fff; padding: 22px 18px 46px; text-align: center; }
+  .bosh .rasm { width: 74px; height: 74px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; background: #fff; }
+  .bosh h1 { font-size: 22px; margin: 10px 0 2px; }
+  .bosh p { margin: 0; opacity: .92; font-size: 15px; }
+  .q { padding: 0 14px 28px; margin-top: -30px; }
+  .karta { background: var(--karta); border-radius: 16px; padding: 16px; box-shadow: 0 6px 22px rgba(0, 40, 90, .12); margin-bottom: 14px; }
+  label { display: block; font-weight: bold; margin: 12px 0 6px; font-size: 15px; }
+  label:first-child { margin-top: 0; }
+  input, textarea { width: 100%; font: inherit; font-size: 17px; color: var(--matn); background: var(--fon);
+    border: 2px solid transparent; border-radius: 12px; padding: 11px 12px; outline: none; }
+  input:focus, textarea:focus { border-color: var(--asosiy); background: var(--karta); }
+  textarea { min-height: 150px; resize: vertical; }
+  .qator { display: flex; gap: 8px; }
+  .qator input { flex: 1; }
+  .hisob { text-align: right; color: var(--xira); font-size: 13px; margin-top: 4px; }
+  .t { display: block; width: 100%; border: 0; border-radius: 13px; padding: 14px; font: inherit; font-size: 18px;
+    font-weight: bold; color: #fff; background: var(--asosiy); margin-top: 10px; cursor: pointer; }
+  .t:disabled { opacity: .55; }
+  .t.yashil { background: var(--yashil); } .t.qizil { background: var(--qizil); } .t.kul { background: #8a96a3; }
+  .kichik { width: auto; padding: 10px 12px; font-size: 15px; margin: 0; white-space: nowrap; background: var(--yashil); }
+  .izoh { color: var(--xira); font-size: 14px; margin-top: 8px; line-height: 1.4; }
+  .xato { background: #fde8e8; color: var(--qizil); border-radius: 10px; padding: 10px; margin-top: 10px; display: none; }
+  .tayyor { text-align: center; padding: 40px 18px; }
+  .tayyor .b { font-size: 76px; }
+  .tayyor h2 { color: var(--yashil); margin: 10px 0; }
+  .m { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--fon); align-items: flex-start; }
+  .m:last-child { border-bottom: 0; }
+  .m b { min-width: 26px; }
+  .m a { color: var(--asosiy); text-decoration: none; font-weight: bold; }
+  .savol { white-space: pre-wrap; background: var(--fon); border-left: 4px solid var(--asosiy); border-radius: 10px; padding: 12px; line-height: 1.45; }
+  .holat { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 14px; font-weight: bold; color: #fff; background: var(--asosiy); }
+  .holat.javob { background: var(--yashil); } .holat.rad { background: var(--qizil); } .holat.qabul { background: #5a6b7c; }
+  .ikki { display: flex; gap: 8px; } .ikki .t { flex: 1; font-size: 16px; }
+  .yuk { text-align: center; padding: 50px 0; color: var(--xira); }
+  .yashir { display: none; }
+</style>
+</head>
+<body>
+<div class="bosh">
+  <img class="rasm" src="logo.png" alt="" onerror="this.style.display='none'">
+  <h1 id="sarlavha">✉️ Bosh mutaxassisga murojaat</h1>
+  <p id="ostsarlavha">Umrbek Mamatov — bosh mutaxassis</p>
+</div>
+
+<div class="q">
+  <!-- ================= ÖQITUVÇI: murojaat yoziş ================= -->
+  <div id="forma" class="yashir">
+    <div class="karta">
+      <label for="fish">👤 Familiya, ism, otasining ismi</label>
+      <input id="fish" maxlength="120" autocomplete="name" placeholder="Masalan: Karimova Nilufar Baxtiyorovna">
+      <label for="maktab">🏫 Maktab yoki taşkilot</label>
+      <input id="maktab" maxlength="80" placeholder="Masalan: 12-maktab">
+      <label for="tel">📱 Telefon raqam</label>
+      <div class="qator">
+        <input id="tel" maxlength="30" inputmode="tel" placeholder="+998 __ ___ __ __">
+        <button class="t kichik" id="telTugma" type="button">📲 Ulaşiş</button>
+      </div>
+    </div>
+    <div class="karta">
+      <label for="matn">💬 Savol, taklif yoki muammoingiz</label>
+      <textarea id="matn" maxlength="1500" placeholder="Murojaatingizni şu yerga yozing…"></textarea>
+      <div class="hisob"><span id="hisob">0</span> / 1500</div>
+      <div class="xato" id="xato1"></div>
+      <button class="t" id="jonat" type="button">📨 Jönatiş</button>
+      <div class="izoh">Javob şu Telegram botga keladi.</div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN: murojaatni körish va javob beriş ================= -->
+  <div id="admin" class="yashir">
+    <div class="karta" id="malumot"><div class="yuk">⏳ Yuklanmoqda…</div></div>
+    <div class="karta yashir" id="javobKarta">
+      <label for="javob">✍️ Javobingiz (rad etilsa — sababi)</label>
+      <textarea id="javob" maxlength="3500" placeholder="Javob matnini yozing…"></textarea>
+      <div class="xato" id="xato2"></div>
+      <button class="t yashil" id="jTugma" type="button">📨 Javob jönatiş</button>
+      <div class="ikki">
+        <button class="t" id="qTugma" type="button">✅ Qabul qilindi</button>
+        <button class="t qizil" id="rTugma" type="button">⛔ Rad etiş</button>
+      </div>
+      <button class="t kul" id="yTugma" type="button">✖️ Yopiş</button>
+    </div>
+  </div>
+
+  <!-- ================= Tayyor ================= -->
+  <div id="tayyor" class="karta tayyor yashir">
+    <div class="b">✅</div>
+    <h2 id="tSarlavha">Rahmat!</h2>
+    <div id="tMatn"></div>
+  </div>
+</div>
+
+<script>
+  var API = 'https://script.google.com/macros/s/AKfycbx2nCva-ydRsxzXDgL1phU_h7qY_wasGquKEbTZPuWxkjyELYy1eO7uZmdgcIf85Z0iQQ/exec';
+  var tg = window.Telegram && Telegram.WebApp;
+  var $ = function (id) { return document.getElementById(id); };
+  if (tg) { tg.ready(); tg.expand(); }
+  var initData = (tg && tg.initData) || '';
+  var foyd = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
+  var n = new URLSearchParams(location.search).get('n');
+
+  function korsat(id) {
+    ['forma', 'admin', 'tayyor'].forEach(function (x) { $(x).classList.toggle('yashir', x !== id); });
+  }
+  function soro(malumot) {
+    malumot.initData = initData;
+    return fetch(API, { method: 'POST', body: JSON.stringify(malumot) }).then(function (r) { return r.json(); });
+  }
+  function tayyor(sarlavha, matn) {
+    $('tSarlavha').textContent = sarlavha;
+    $('tMatn').textContent = matn;
+    korsat('tayyor');
+    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+    setTimeout(function () { if (tg) tg.close(); }, 2600);
+  }
+  function xato(id, m) { $(id).textContent = '⚠️ ' + m; $(id).style.display = 'block'; }
+  function html(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+
+  /* ---------- öqituvçi ---------- */
+  function formaBosh() {
+    korsat('forma');
+    $('fish').value = [foyd.last_name, foyd.first_name].filter(Boolean).join(' ');
+    try {
+      var eski = JSON.parse(localStorage.getItem('murojaat_maʼlumot') || '{}');
+      if (eski.fish) $('fish').value = eski.fish;
+      if (eski.maktab) $('maktab').value = eski.maktab;
+      if (eski.tel) $('tel').value = eski.tel;
+    } catch (e) {}
+    $('matn').addEventListener('input', function () { $('hisob').textContent = $('matn').value.length; });
+    if (!(tg && tg.requestContact && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9'))) $('telTugma').style.display = 'none';
+    $('telTugma').onclick = function () {
+      tg.requestContact(function (ok, javob) {
+        var c = javob && javob.responseUnsafe && javob.responseUnsafe.contact;
+        if (ok && c && c.phone_number) $('tel').value = (String(c.phone_number).charAt(0) === '+' ? '' : '+') + c.phone_number;
+      });
+    };
+    $('jonat').onclick = jonat;
+  }
+
+  function jonat() {
+    $('xato1').style.display = 'none';
+    var d = { tur: 'murojaat', fish: $('fish').value.trim(), maktab: $('maktab').value.trim(),
+              tel: $('tel').value.trim(), matn: $('matn').value.trim() };
+    if (d.fish.length < 3) return xato('xato1', 'Familiya va ismingizni yozing.');
+    if (d.matn.length < 5) return xato('xato1', 'Murojaat matnini yozing.');
+    try { localStorage.setItem('murojaat_maʼlumot', JSON.stringify({ fish: d.fish, maktab: d.maktab, tel: d.tel })); } catch (e) {}
+    $('jonat').disabled = true;
+    $('jonat').textContent = '⏳ Jönatilmoqda…';
+    var ok = function (raqam) {
+      tayyor('Rahmat! Jönatildi',
+        'Murojaatingiz' + (raqam ? ' (№' + raqam + ')' : '') + ' bosh mutaxassis Umrbek Mamatovga jönatildi. ' +
+        'Tez orada şu xabaringizga javob beriladi.');
+    };
+    var zaxira = function () {                    // klaviatura tugmasidan oçilgan bölsa
+      if (tg && tg.sendData) { d.tur = undefined; tg.sendData(JSON.stringify(d)); return; }
+      $('jonat').disabled = false; $('jonat').textContent = '📨 Jönatiş';
+      xato('xato1', 'Jönatib bölmadi. Internetni tekşirib, qayta urinib köring.');
+    };
+    if (!initData) return zaxira();
+    soro(d).then(function (r) { if (r && r.ok) ok(r.n); else zaxira(); }).catch(zaxira);
+  }
+
+  /* ---------- admin ---------- */
+  var holatNomi = { 'yangi': ['🆕 Yangi', ''], 'javob berildi': ['↩️ Javob berildi', 'javob'],
+                    'qabul qilindi': ['✅ Qabul qilindi', 'qabul'], 'rad etildi': ['⛔ Rad etildi', 'rad'] };
+  function adminBosh() {
+    korsat('admin');
+    $('sarlavha').textContent = '📩 Murojaat №' + n;
+    $('ostsarlavha').textContent = 'Körib çiqiş va javob beriş';
+    soro({ tur: 'olish', n: n }).then(function (r) {
+      if (!r || !r.ok) { $('malumot').innerHTML = '<div class="xato" style="display:block">⚠️ ' + html((r && r.xato) || 'Yuklab bölmadi') + '</div>'; return; }
+      var m = r.m, h = holatNomi[m.holat] || [m.holat, ''];
+      var user = String(m.user || '').replace('@', '');
+      var s = '<div class="m"><b>👤</b><div><b>' + html(m.ism) + '</b></div></div>';
+      if (m.maktab) s += '<div class="m"><b>🏫</b><div>' + html(m.maktab) + '</div></div>';
+      if (m.tel) s += '<div class="m"><b>📱</b><div><a href="tel:' + html(String(m.tel).replace(/[^+\d]/g, '')) + '">' + html(m.tel) + '</a></div></div>';
+      s += '<div class="m"><b>🆔</b><div>' + html(m.chat) + (user ? ' · <a href="#" id="userLink">@' + html(user) + '</a>' : '') + '</div></div>';
+      s += '<div class="m"><b>🕒</b><div>' + html(m.sana) + ' &nbsp; <span class="holat ' + h[1] + '">' + html(h[0]) + '</span></div></div>';
+      s += '<label>💬 Murojaat</label><div class="savol">' + html(m.matn) + '</div>';
+      if (m.javob) s += '<label>↩️ Oldingi javob (' + html(m.jsana) + ')</label><div class="savol" style="border-color:#1f8a4c">' + html(m.javob) + '</div>';
+      $('malumot').innerHTML = s;
+      var ul = $('userLink');
+      if (ul) ul.onclick = function (e) { e.preventDefault(); tg.openTelegramLink('https://t.me/' + user); };
+      $('javobKarta').classList.remove('yashir');
+    }).catch(function () { $('malumot').innerHTML = '<div class="xato" style="display:block">⚠️ Internet bilan bogʻlanib bölmadi</div>'; });
+
+    function amal(tur, tugma) {
+      $('xato2').style.display = 'none';
+      var matn = $('javob').value.trim();
+      if (tur === 'javob' && !matn) return xato('xato2', 'Javob matnini yozing.');
+      var ish = function () {
+        ['jTugma', 'qTugma', 'rTugma'].forEach(function (x) { $(x).disabled = true; });
+        var eski = $(tugma).textContent; $(tugma).textContent = '⏳ …';
+        soro({ tur: tur, n: n, matn: matn }).then(function (r) {
+          if (r && r.ok) {
+            var t = { javob: 'Javob jönatildi', qabul: 'Qabul qilindi', rad: 'Rad etildi' }[tur];
+            tayyor(t, 'Murojaat №' + n + ' böyiça foydalanuvçiga xabar yuborildi.');
+          } else {
+            ['jTugma', 'qTugma', 'rTugma'].forEach(function (x) { $(x).disabled = false; });
+            $(tugma).textContent = eski;
+            xato('xato2', (r && r.xato) || 'Bajarib bölmadi');
+          }
+        }).catch(function () {
+          ['jTugma', 'qTugma', 'rTugma'].forEach(function (x) { $(x).disabled = false; });
+          $(tugma).textContent = eski;
+          xato('xato2', 'Internet bilan bogʻlanib bölmadi');
+        });
+      };
+      if (tur === 'rad' && tg && tg.showConfirm) tg.showConfirm('Murojaat rad etilsinmi?', function (ha) { if (ha) ish(); });
+      else ish();
+    }
+    $('jTugma').onclick = function () { amal('javob', 'jTugma'); };
+    $('qTugma').onclick = function () { amal('qabul', 'qTugma'); };
+    $('rTugma').onclick = function () { amal('rad', 'rTugma'); };
+    $('yTugma').onclick = function () { if (tg) tg.close(); };
+  }
+
+  if (n) adminBosh(); else formaBosh();
+</script>
+</body>
+</html>
