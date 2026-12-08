@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Umamatov.uz — Taʼlim portali</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  body { margin: 0; font-family: "Times New Roman", Times, serif; background: #eef3f8; color: #6b7a89;
+    display: flex; align-items: center; justify-content: center; height: 100vh; font-size: 17px; }
+</style>
+</head>
+<body>
+⏳ Oçilmoqda…
+<script>
+/* Botning asosiy web ilovasi: t.me/umamatov_uz_bot?startapp=… havolasi şu yerga keladi
+   va kerakli sahifaga yönaltiradi. Masalan: startapp=h_2026-12-07 → haftalik.html?h=2026-12-07 */
+(function () {
+  var tg = window.Telegram && Telegram.WebApp, p = '';
+  try { p = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('tgWebAppStartParam') || ''; } catch (e) {}
+  var m, url = 'index.html';
+  if ((m = /^h_?(\d{4}-\d\d-\d\d)?$/.exec(p))) url = 'haftalik.html' + (m[1] ? '?h=' + m[1] : '');
+  else if (p === 'pin') url = 'pin.html';
+  else if (p === 'natija') url = 'natija.html';
+  location.replace(url + location.hash);          // Telegram maʼlumotlari (#tgWebAppData) saqlanadi
+})();
+</script>
+</body>
+</html>
