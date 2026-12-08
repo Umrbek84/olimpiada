@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>Eʼlonlar</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --fon: var(--tg-theme-secondary-bg-color, #eef3f8);
+    --karta: var(--tg-theme-bg-color, #ffffff);
+    --matn: var(--tg-theme-text-color, #1d2b3a);
+    --xira: var(--tg-theme-hint-color, #6b7a89);
+    --asosiy: #e8590c;
+    --kok: #0068e0;
+    --yashil: #1f8a4c;
+    --qizil: #d62828;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Times New Roman", Times, serif; background: var(--fon); color: var(--matn); font-size: 17px; }
+  .bosh { background: linear-gradient(135deg, #e8590c, #f7b733); color: #fff; padding: 22px 18px 46px; text-align: center; }
+  .bosh .b { font-size: 46px; line-height: 1; }
+  .bosh h1 { font-size: 22px; margin: 8px 0 2px; }
+  .bosh p { margin: 0; opacity: .92; font-size: 15px; }
+  .q { padding: 0 14px 90px; margin-top: -30px; }
+  .karta { background: var(--karta); border-radius: 16px; padding: 16px; box-shadow: 0 6px 22px rgba(80, 40, 0, .12); margin-bottom: 14px; }
+  label { display: block; font-weight: bold; margin: 12px 0 6px; font-size: 15px; }
+  label:first-child { margin-top: 0; }
+  input, textarea { width: 100%; font: inherit; font-size: 17px; color: var(--matn); background: var(--fon);
+    border: 2px solid transparent; border-radius: 12px; padding: 11px 12px; outline: none; }
+  input:focus, textarea:focus { border-color: var(--asosiy); background: var(--karta); }
+  textarea { min-height: 190px; resize: vertical; line-height: 1.45; }
+  .izoh { color: var(--xira); font-size: 14px; margin-top: 6px; line-height: 1.4; }
+  .t { display: block; width: 100%; border: 0; border-radius: 13px; padding: 14px; font: inherit; font-size: 18px;
+    font-weight: bold; color: #fff; background: var(--asosiy); margin-top: 10px; cursor: pointer; }
+  .t:disabled { opacity: .55; }
+  .t.yashil { background: var(--yashil); } .t.kok { background: var(--kok); } .t.qizil { background: var(--qizil); }
+  .t.kul { background: #8a96a3; }
+  .ikki { display: flex; gap: 8px; } .ikki .t { flex: 1; font-size: 16px; }
+  .tanlov { display: flex; gap: 10px; align-items: flex-start; background: var(--fon); border-radius: 12px; padding: 11px; margin-top: 12px; cursor: pointer; }
+  .tanlov input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; }
+  .xato { background: #fde8e8; color: var(--qizil); border-radius: 10px; padding: 10px; margin-top: 10px; display: none; }
+  .elon { border-left: 5px solid var(--asosiy); }
+  .elon.oqilgan { border-left-color: #b9c3cc; }
+  .elon h3 { margin: 0 0 4px; font-size: 19px; }
+  .sana { color: var(--xira); font-size: 14px; }
+  .yangi { display: inline-block; background: var(--qizil); color: #fff; font-size: 13px; font-weight: bold; padding: 2px 9px; border-radius: 20px; margin-left: 6px; vertical-align: 2px; }
+  .matn { white-space: pre-wrap; line-height: 1.5; margin: 12px 0 4px; font-size: 18px; }
+  .belgi { display: inline-block; background: #e7f6ec; color: var(--yashil); border-radius: 20px; padding: 5px 12px; font-size: 15px; font-weight: bold; margin-top: 8px; }
+  .stat { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .stat span { background: var(--fon); border-radius: 20px; padding: 4px 10px; font-size: 14px; }
+  .bosh2 { text-align: center; color: var(--xira); padding: 30px 10px; }
+  .natija { text-align: center; padding: 26px 10px; }
+  .natija .b { font-size: 70px; }
+  .natija h2 { color: var(--yashil); margin: 8px 0; }
+  .raqam { display: flex; gap: 8px; margin-top: 14px; }
+  .raqam div { flex: 1; background: var(--fon); border-radius: 12px; padding: 10px 4px; }
+  .raqam b { display: block; font-size: 26px; }
+  .past { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 14px 14px; background: linear-gradient(transparent, var(--fon) 35%); }
+  .past .t { margin: 0; }
+  .yashir { display: none; }
+  h2.b2 { font-size: 18px; margin: 18px 4px 10px; }
+</style>
+</head>
+<body>
+<div class="bosh">
+  <div class="b">📢</div>
+  <h1 id="sarlavha">Eʼlonlar</h1>
+  <p id="ost">Bosh mutaxassis Umrbek Mamatov eʼlonlari</p>
+</div>
+
+<div class="q">
+  <!-- ========== ADMIN: eʼlon yoziş ========== -->
+  <div id="yozish" class="yashir">
+    <div class="karta">
+      <label for="esar">📌 Sarlavha (qisqa)</label>
+      <input id="esar" maxlength="150" placeholder="Masalan: Ertaga KRK testi böladi">
+      <label for="ematn">📝 Eʼlon matni</label>
+      <textarea id="ematn" maxlength="3500" placeholder="Eʼlon matnini şu yerga yozing…"></textarea>
+      <div class="izoh"><span id="hisob">0</span> / 3500 · Qatorlar va bandlar qanday yozilsa, şunday körinadi.</div>
+      <label class="tanlov"><input type="checkbox" id="emun">
+        <span><b>Munosabat tugmalari</b><br><span class="izoh">«Tanişdim», «Rahmat, tuşundim», «Savolim bor», «Rad etaman». Belgilanmasa, eʼlon şunçaki öqiladi.</span></span></label>
+      <div class="xato" id="xato1"></div>
+      <button class="t" id="jonat" type="button">📨 Barçaga jönatiş</button>
+      <button class="t kul" id="bekor" type="button">✖️ Bekor qiliş</button>
+    </div>
+    <h2 class="b2">📊 Yuborilgan eʼlonlar</h2>
+    <div id="aRoyxat"><div class="bosh2">⏳ Yuklanmoqda…</div></div>
+  </div>
+
+  <!-- ========== jönatildi ========== -->
+  <div id="natija" class="karta natija yashir">
+    <div class="b">✅</div>
+    <h2>Rahmat! Eʼlon jönatildi</h2>
+    <div>Bot aʼzolariga bildiriş (uvedomleniye) bilan yetkazildi.</div>
+    <div class="raqam">
+      <div><b id="rOk">0</b>yetkazildi</div>
+      <div><b id="rBlok">0</b>botni bloklagan</div>
+      <div><b id="rXato">0</b>yetmadi</div>
+    </div>
+    <button class="t" id="yana" type="button">📢 Eʼlonlar röyxati</button>
+  </div>
+
+  <!-- ========== ÖQITUVÇI: eʼlonlar ========== -->
+  <div id="royxat"><div class="bosh2">⏳ Yuklanmoqda…</div></div>
+</div>
+
+<div class="past"><button class="t kok" id="qayt" type="button">⬅️ Botga qaytiş</button></div>
+
+<script>
+  var API = 'https://script.google.com/macros/s/AKfycbx2nCva-ydRsxzXDgL1phU_h7qY_wasGquKEbTZPuWxkjyELYy1eO7uZmdgcIf85Z0iQQ/exec';
+  var tg = window.Telegram && Telegram.WebApp;
+  var $ = function (id) { return document.getElementById(id); };
+  if (tg) { tg.ready(); tg.expand(); }
+  var initData = (tg && tg.initData) || '';
+  var adminRejim = new URLSearchParams(location.search).get('admin') === '1';
+  var JAVOB = { tanishdim: '✅ Tanişdim', rahmat: '🙏 Rahmat, tuşundim', savol: '❓ Savolim bor', rad: '✖️ Rad etaman', oqidi: '👁 Öqildi' };
+
+  $('qayt').onclick = function () { if (tg) tg.close(); else history.back(); };
+  function html(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function soro(d) {
+    d.initData = initData;
+    return fetch(API, { method: 'POST', body: JSON.stringify(d) }).then(function (r) { return r.json(); });
+  }
+  function korsat(id) { ['yozish', 'natija', 'royxat'].forEach(function (x) { $(x).classList.toggle('yashir', x !== id); }); }
+  function tebran(t) { try { tg.HapticFeedback.notificationOccurred(t || 'success'); } catch (e) {} }
+
+  /* ---------- öqituvçi ---------- */
+  var elonlar = [];
+  function yukla() {
+    soro({ tur: 'elonlar' }).then(function (r) {
+      if (!r || !r.ok) throw 0;
+      elonlar = r.elonlar || [];
+      if (adminRejim) { if (r.admin) adminRoyxat(r); else $('aRoyxat').innerHTML = ''; return; }
+      chiz();
+    }).catch(function () {
+      $('royxat').innerHTML = '<div class="karta bosh2">⚠️ Yuklab bölmadi. Internetni tekşirib, qayta oçing.</div>';
+    });
+  }
+
+  function chiz() {
+    korsat('royxat');
+    if (!elonlar.length) { $('royxat').innerHTML = '<div class="karta bosh2">Hozirça eʼlon yöq.</div>'; return; }
+    var yangi = elonlar.filter(function (e) { return !e.oqildi; }).length;
+    $('ost').textContent = yangi ? 'Sizda ' + yangi + ' ta öqilmagan eʼlon bor' : 'Barça eʼlonlar öqilgan';
+    $('royxat').innerHTML = elonlar.map(function (e, i) {
+      var s = '<div class="karta elon' + (e.oqildi ? ' oqilgan' : '') + '" id="e' + e.n + '">';
+      s += '<h3>' + html(e.sarlavha || ('Eʼlon №' + e.n)) + (e.oqildi ? '' : '<span class="yangi">YANGI</span>') + '</h3>';
+      s += '<div class="sana">🕒 ' + html(e.sana) + ' · №' + html(e.n) + '</div>';
+      s += '<div class="matn">' + html(e.matn) + '</div>';
+      if (e.oqildi && e.oqildi !== 'oqidi') s += '<div class="belgi">' + html(JAVOB[e.oqildi] || '✅') + '</div>';
+      else if (e.mun) s += '<div class="ikki"><button class="t yashil" data-n="' + e.n + '" data-j="tanishdim">✅ Tanişdim</button>' +
+        '<button class="t kok" data-n="' + e.n + '" data-j="rahmat">🙏 Rahmat, tuşundim</button></div>' +
+        '<div class="ikki"><button class="t" data-n="' + e.n + '" data-j="savol">❓ Savolim bor</button>' +
+        '<button class="t qizil" data-n="' + e.n + '" data-j="rad">✖️ Rad etaman</button></div>';
+      else if (e.oqildi) s += '<div class="belgi">👁 Öqildi</div>';
+      return s + '</div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-j]'), function (b) {
+      b.onclick = function () { belgila(Number(b.dataset.n), b.dataset.j); };
+    });
+    // munosabat tugmasi yöq yangi eʼlonlar oçilişi bilan öqilgan deb belgilanadi
+    elonlar.forEach(function (e) { if (!e.oqildi && !e.mun) belgila(e.n, 'oqidi', true); });
+  }
+
+  function belgila(n, j, jim) {
+    var e = elonlar.filter(function (x) { return x.n == n; })[0];
+    if (!e) return;
+    if (!initData) {                                     // imzosiz oçilgan bölsa, bot orqali yetkaziladi
+      if (!jim && tg && tg.sendData) tg.sendData(JSON.stringify({ e: n, j: j }));
+      return;
+    }
+    e.oqildi = j;
+    if (!jim) chiz();
+    soro({ tur: 'oqidim', n: n, javob: j }).then(function () {
+      if (!jim) tebran();
+      if (j === 'savol' && tg) setTimeout(function () {
+        tg.showConfirm('Savolingizni bosh mutaxassisga yozasizmi?', function (ha) { if (ha) location.href = 'murojaat.html'; });
+      }, 300);
+    }).catch(function () {});
+  }
+
+  /* ---------- admin ---------- */
+  function adminBosh() {
+    korsat('yozish');
+    $('sarlavha').textContent = 'Yangi eʼlon';
+    $('ost').textContent = 'Barça bot aʼzolariga bildiriş bilan boradi';
+    $('ematn').addEventListener('input', function () { $('hisob').textContent = $('ematn').value.length; });
+    $('bekor').onclick = function () {
+      if (!$('ematn').value.trim() || !tg) { if (tg) tg.close(); return; }
+      tg.showConfirm('Yozilgan eʼlon bekor qilinsinmi?', function (ha) { if (ha) tg.close(); });
+    };
+    $('yana').onclick = function () { location.reload(); };
+    $('jonat').onclick = function () {
+      $('xato1').style.display = 'none';
+      var d = { tur: 'elon_yubor', sarlavha: $('esar').value.trim(), matn: $('ematn').value.trim(), mun: $('emun').checked };
+      if (d.matn.length < 3) { $('xato1').textContent = '⚠️ Eʼlon matnini yozing.'; $('xato1').style.display = 'block'; return; }
+      var ish = function () {
+        $('jonat').disabled = true; $('bekor').disabled = true;
+        $('jonat').textContent = '⏳ Jönatilmoqda… (bir necha daqiqa olişi mumkin)';
+        soro(d).then(function (r) {
+          if (!r || !r.ok) throw new Error((r && r.xato) || 'Jönatib bölmadi');
+          $('rOk').textContent = r.natija.ok; $('rBlok').textContent = r.natija.blok; $('rXato').textContent = r.natija.xato;
+          $('sarlavha').textContent = 'Eʼlon №' + r.n + ' jönatildi';
+          korsat('natija'); tebran();
+        }).catch(function (x) {
+          $('jonat').disabled = false; $('bekor').disabled = false; $('jonat').textContent = '📨 Barçaga jönatiş';
+          $('xato1').textContent = '⚠️ ' + (x.message || 'Internet bilan bogʻlanib bölmadi'); $('xato1').style.display = 'block';
+        });
+      };
+      if (tg && tg.showConfirm) tg.showConfirm('Eʼlon barça bot aʼzolariga jönatilsinmi?', function (ha) { if (ha) ish(); });
+      else ish();
+    };
+    if (!initData) {
+      $('xato1').textContent = '⚠️ Oyna Telegram tasdiqisiz oçildi. Botdagi «📢 Eʼlon yuboriş» tugmasi orqali qayta oçing.';
+      $('xato1').style.display = 'block';
+    }
+  }
+
+  function adminRoyxat(r) {
+    $('ost').textContent = 'Bot aʼzolari: ' + r.azolar + ' nafar';
+    $('aRoyxat').innerHTML = elonlar.length ? elonlar.map(function (e) {
+      var st = e.stat || {};
+      return '<div class="karta elon"><h3>' + html(e.sarlavha || ('Eʼlon №' + e.n)) + '</h3>' +
+        '<div class="sana">🕒 ' + html(e.sana) + ' · №' + html(e.n) + '</div>' +
+        '<div class="matn" style="font-size:16px">' + html(e.matn) + '</div>' +
+        '<div class="stat"><span>📨 Yetkazildi: <b>' + (st.jonatildi || 0) + '</b></span><span>👁 Öqidi: <b>' + st.oqidi + '</b></span>' +
+        (e.mun ? '<span>✅ ' + (st.tanishdim || 0) + '</span><span>🙏 ' + (st.rahmat || 0) + '</span><span>❓ ' + (st.savol || 0) + '</span><span>✖️ ' + (st.rad || 0) + '</span>' : '') +
+        (st.bloklagan ? '<span>🚫 ' + st.bloklagan + '</span>' : '') + '</div></div>';
+    }).join('') : '<div class="karta bosh2">Hali eʼlon yuborilmagan.</div>';
+  }
+
+  if (adminRejim) adminBosh();
+  yukla();
+</script>
+</body>
+</html>
