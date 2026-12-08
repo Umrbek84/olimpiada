@@ -20,7 +20,10 @@
   .qator { display: flex; align-items: stretch; gap: 12px; background: var(--karta); border-radius: 16px; padding: 12px;
     box-shadow: 0 4px 14px rgba(0,40,90,.09); margin-bottom: 10px; position: relative; }
   .qator.otgan { opacity: .62; }
-  .qator.bugun { box-shadow: 0 0 0 3px #3cc47c, 0 6px 18px rgba(31,138,76,.25); }
+  .qator.bugun { box-shadow: 0 0 0 3px #3cc47c, 0 6px 18px rgba(31,138,76,.25); background: #f3fbf6; padding-top: 22px; }
+  .qator.bugun::before { content: '🔥 BUGUN'; position: absolute; top: -10px; left: 14px; background: linear-gradient(135deg, #1f8a4c, #3cc47c);
+    color: #fff; font-size: 12.5px; font-weight: bold; letter-spacing: .5px; border-radius: 10px; padding: 3px 10px; box-shadow: 0 3px 8px rgba(31,138,76,.3); }
+  .oy.bugunOy { color: #1f8a4c; }
   .sana { flex: 0 0 58px; border-radius: 13px; text-align: center; padding: 6px 2px; background: #e7f0fc; color: #0b4a9e; }
   .qator.bugun .sana { background: linear-gradient(135deg, #1f8a4c, #3cc47c); color: #fff; }
   .qator.otgan .sana { background: #eceff2; color: #5a6b7c; }
@@ -94,9 +97,15 @@
     }).join('') + '</div>';
     var oy = '';
     if (!ro.length) t += '<div class="yoq">Bu bölimda KRS kuni yöq</div>';
+    if (filtr === 'kelgusi') {                          // bugungi KRS kuni alohida, tepada
+      ro.sort(function (a, b) { return (b.sana === bg) - (a.sana === bg) || (a.sana < b.sana ? -1 : 1); });
+      if (!ro.length || ro[0].sana !== bg) t += '<div class="oy bugunOy">📅 Bugun KRS yöq</div>';
+    }
     ro.forEach(function (x) {
       var p = x.sana.split('-'), o = OY[Number(p[1]) - 1] + ' ' + p[0];
-      if (o !== oy) { oy = o; t += '<div class="oy">' + o + '</div>'; }
+      if (filtr === 'kelgusi' && x.sana === bg) { oy = 'bugun'; t += '<div class="oy bugunOy">🔥 Bugungi KRS kuni</div>'; }
+      else if (filtr === 'kelgusi' && oy === 'bugun') { oy = o; t += '<div class="oy">⏳ Keyingi KRS kunlari · ' + o + '</div>'; }
+      else if (o !== oy) { oy = o; t += '<div class="oy">' + o + '</div>'; }
       var hafta = KUN[new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay()];
       var m = (x.tadbir.match(/(\d+)\s*-\s*maş/i) || [])[1];
       var fan = x.tadbir.replace(/\s*[—-]\s*\d+\s*-\s*maş\S*\s*$/i, '');
