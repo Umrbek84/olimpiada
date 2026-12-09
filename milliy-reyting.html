@@ -8,26 +8,30 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.5}
+body{margin:0;font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.5;position:relative;min-height:100vh}
+body::before{content:"";position:fixed;inset:-16px;z-index:-2;background:url('reyting-bg.jpg') center/cover no-repeat;filter:blur(4px);transform:scale(1.03)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(241,245,249,.60),rgba(241,245,249,.76))}
 a{color:inherit;text-decoration:none}
-.hd{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:20}
+.hd{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(226,232,240,.9);position:sticky;top:0;z-index:20}
 .hd-in{max-width:1180px;margin:auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .brand b{display:block;font-size:19px;color:#0b3d91}.brand span{font-size:14px;color:#475569}
 .back{padding:8px 18px;border-radius:50px;background:#f1f5f9;border:1px solid #cbd5e1;font-weight:700;font-size:15px}
-.hero{background:linear-gradient(135deg,#0b2a6b,#1d4ed8 60%,#0891b2);color:#fff;padding:34px 16px 70px}
+.hero{position:relative;overflow:hidden;background:#0b2a6b;color:#fff;padding:34px 16px 70px}
+.hero::before{content:"";position:absolute;inset:-12px;z-index:0;background:url('school-hero-bg.jpg') center/cover no-repeat;filter:blur(3px);transform:scale(1.04)}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,rgba(11,42,107,.74),rgba(29,78,216,.64) 60%,rgba(8,145,178,.66))}
 .hero-in{max-width:1180px;margin:auto}
 .kick{display:inline-block;background:rgba(255,255,255,.16);padding:5px 14px;border-radius:50px;font-size:15px;margin-bottom:12px}
 h1{font-size:clamp(24px,4vw,38px);line-height:1.15;margin:0 0 10px}h1 em{font-style:normal;color:#fde68a}
 .hero p{max-width:760px;font-size:16px;opacity:.95;margin:0}
 .kp{max-width:1180px;margin:-46px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.k{background:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+.k{background:rgba(255,255,255,.90);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(15,23,42,.08)}
 .k i{width:44px;height:44px;border-radius:12px;color:#fff;display:grid;place-items:center;font-size:19px}
 .k b{display:block;font-size:22px;line-height:1.1}.k small{color:#64748b;font-size:14px}
 .wrap{max-width:1180px;margin:22px auto;padding:0 16px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .tabs button{font:inherit;font-weight:700;padding:10px 18px;border-radius:50px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}
 .tabs button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
-.card{background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(15,23,42,.07);padding:16px;margin-bottom:16px}
+.card{background:rgba(255,255,255,.90);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;box-shadow:0 6px 18px rgba(15,23,42,.07);padding:16px;margin-bottom:16px}
 .tool{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .tool input,.tool select{font:inherit;padding:9px 14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff}
 .tool input{flex:1;min-width:200px}
@@ -49,8 +53,11 @@ table{border-collapse:collapse;width:100%}
 .bh{margin:14px 0 6px;font-weight:800;padding:6px 12px;border-radius:10px;display:flex;justify-content:space-between}
 .dt td{padding:6px 8px;border-bottom:1px solid #e2e8f0;font-size:13.5px}.dt td:nth-child(n+2){text-align:center}
 .fb{border-left:6px solid #1d4ed8;background:#eff6ff;border-radius:12px;padding:12px 16px;margin:10px 0;font-size:15px}
+.notice{background:rgba(254,243,199,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #f59e0b;border-left:6px solid #d97706;border-radius:16px;padding:16px 18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(15,23,42,.06);color:#78350f}
+.notice b{display:flex;align-items:center;gap:8px;font-size:16px;color:#92400e;margin-bottom:6px}
+.notice p{margin:0;font-size:14.5px;line-height:1.55}
 .formula{font-size:19px;font-weight:700;text-align:center;background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin:10px 0}
-details{background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:10px;box-shadow:0 3px 10px rgba(15,23,42,.06)}
+details{background:rgba(255,255,255,.90);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:12px 16px;margin-bottom:10px;box-shadow:0 3px 10px rgba(15,23,42,.06)}
 summary{font-weight:800;cursor:pointer;font-size:15.5px}details p{margin:8px 0 2px}
 .ft{background:#0f172a;color:#cbd5e1;padding:20px 16px;text-align:center;font-size:15px;margin-top:30px}
 .sc{overflow-x:auto}
@@ -69,7 +76,7 @@ summary{font-weight:800;cursor:pointer;font-size:15.5px}details p{margin:8px 0 2
 <div class="card"><div class="tool"><input id="q" placeholder="Maktabni qidiriş (masalan: 25)"><select id="sel"><option value="j">Jami ball bö‘yiça</option><option value="0">I blok — olimpiada (tuman bosqichi)</option><option value="1">II blok — öquvçi sertifikati</option><option value="2">III blok — öqituvçi sertifikati</option><option value="3">IV blok — malaka toifasi</option><option value="4">V blok — bilim va natijalar</option><option value="5">VI blok — OTM</option><option value="6">VII blok — iqtidorli va yönaltiriş</option><option value="7">VIII blok — pedagoglar rivojlanişi va muhit</option></select></div>
 <div class="leg"><span><i style="background:#15803d"></i>60 va yuqori</span><span><i style="background:#2563eb"></i>50–59,99</span><span><i style="background:#d97706"></i>40–49,99</span><span><i style="background:#dc2626"></i>40 dan past</span><span><i class="fa-solid fa-hand-pointer"></i> Maktab qatorini bosing — batafsil hisob ko‘rinadi</span></div>
 <div class="sc"><table class="rt"><thead><tr><th id="h0">Örin</th><th style="text-align:left">Maktab</th><th>Jami ball</th><th class="hid"></th><th title="Olimpiada (25)"><i class="fa-solid fa-trophy"></i> I</th><th title="Öquvçi sertifikati (15)"><i class="fa-solid fa-user-graduate"></i> II</th><th title="Öqituvçi sertifikati (12)"><i class="fa-solid fa-chalkboard-user"></i> III</th><th title="Malaka toifasi (10)"><i class="fa-solid fa-medal"></i> IV</th><th title="Bilim (8)"><i class="fa-solid fa-book-open"></i> V</th><th title="OTM (8)"><i class="fa-solid fa-building-columns"></i> VI</th><th title="Iqtidorli (6)"><i class="fa-solid fa-lightbulb"></i> VII</th><th title="Pedagoglar rivojlanişi va muhit (16)"><i class="fa-solid fa-users-gear"></i> VIII</th></tr></thead><tbody id="tb"></tbody></table></div></div>
-<div class="warn"><span class="newb">YANGI</span><div><b><i class="fa-solid fa-triangle-exclamation"></i> Diqqat! Bu tasdiqlanğan reyting emas.</b><p>Reyting yangi tartibda hisoblanğan <b>tavsiyaviy</b> xarakterga ega bölib, maktablar öz örnini oldindan bilib borişi uçun eʼlon qilinmoqda.</p><p>Reyting tasdiqlaş arafasida turibdi: unga qö‘şimçalar kiritilişi mumkin. Qö‘şimçalar kiritilğan taqdirda ham natijalarga unçalik taʼsir qilmaydi. Yangilangan reyting şu sahifada yana eʼlon qilinadi.</p></div></div>
+<div class="notice"><b><i class="fa-solid fa-triangle-exclamation"></i> Ogohlantiriş va izoh (Tavsiyaviy reyting) <span class="newb">YANGI</span></b><p>Uşbu reyting yangi tartib asosida hisoblangan <strong>tavsiyaviy</strong> körsatkiç bölib, maktablar özlarining qayerda ekanligini va örnini oldindan bilib borişlari uçun taqdim etilmoqda. Bu hozirça rasman tasdiqlangan reyting emas, biroq tasdiqlaniş arafasida turibdi. Tasdiqlaş jarayonida ayrim qöşimçalar kiritilişi mumkin; şunday bölgan taqdirda ham natijalarga sezilarli taʼsir qilmaydi va yakuniy reyting ham asosan şunga yaqin körinişda çiqadi.</p></div>
 </section>
 <section id="t2" style="display:none"></section>
 <section id="t3" style="display:none"></section>
