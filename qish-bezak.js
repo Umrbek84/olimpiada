@@ -15,10 +15,11 @@
     '#qb-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:94}',
     '#qb-snow i{position:absolute;top:-24px;display:block;animation:qb-fall linear infinite;will-change:transform}',
     '#qb-snow b{display:block;border-radius:50%;animation:qb-sway ease-in-out infinite alternate}',
-    '#qb-snow b.d{background:#b5d9fb;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 5px rgba(90,168,238,.55)}',
-    '#qb-snow b.f{border-radius:0;background:' + FLAKE + ' center/contain no-repeat;filter:drop-shadow(0 0 2px #fff)}',
+    '#qb-snow b.d{background:#b5d9fb;box-shadow:0 0 0 1px rgba(255,255,255,.9)}',
+    '#qb-snow b.f{border-radius:0;background:' + FLAKE + ' center/contain no-repeat}',
     '@keyframes qb-fall{to{transform:translate3d(0,calc(100vh + 48px),0)}}',
-    '@keyframes qb-sway{from{transform:translateX(-16px) rotate(-30deg)}to{transform:translateX(16px) rotate(60deg)}}',
+    '@keyframes qb-sway{from{transform:translateX(-14px)}to{transform:translateX(14px)}}',
+    '@media (max-width:768px){#qb-snow b{animation:none}}',
     '.qb-tree{position:relative}.qb-tree img{display:block;width:100%;height:auto}',
     '#qb-scene{width:min(320px,82%);margin:20px auto -14px;pointer-events:none;line-height:0;position:relative;z-index:1}',
     '#qb-scene s{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,rgba(255,225,120,.9) 38%,rgba(255,200,60,0) 70%)}',
@@ -29,7 +30,7 @@
     '@media (max-width:339px){#qb-mini{width:46px;top:8px}}',
     '@media (min-width:769px){#qb-mini{display:none}}',
     '@media (prefers-reduced-motion:reduce){#qb-snow{display:none}#qb-scene s{animation:none}}',
-    '#qb-drift{position:fixed;left:0;right:0;bottom:0;height:44px;margin:0;pointer-events:none;z-index:95;background:' + DRIFT + ' repeat-x left bottom/960px 44px;filter:drop-shadow(0 -2px 6px rgba(15,23,42,.12))}',
+    '#qb-drift{position:fixed;left:0;right:0;bottom:0;height:44px;margin:0;pointer-events:none;z-index:95;background:' + DRIFT + ' repeat-x left bottom/960px 44px}',
     '.mg-footer{padding-bottom:84px !important}',
     '.mg-sidebar{padding-bottom:58px !important}',
     '@media (max-width:768px){#qb-drift{height:34px;background-size:640px 34px}.mg-footer{padding-bottom:68px !important}}',
@@ -38,7 +39,7 @@
   var st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
 
   var snow = d.createElement('div'); snow.id = 'qb-snow'; snow.setAttribute('aria-hidden', 'true');
-  var n = window.innerWidth < 700 ? 30 : 48;
+  var n = window.innerWidth < 700 ? 14 : 36;
   for (var k = 0; k < n; k++) {
     var i = d.createElement('i'), b = d.createElement('b'), big = k % 3 === 0;
     var size = big ? 11 + Math.random() * 8 : 4 + Math.random() * 4;
