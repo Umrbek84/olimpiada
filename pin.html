@@ -109,17 +109,29 @@
     $('ich').innerHTML = '<span class="orqa" id="o1">⬅️ Fanlar</span><div class="yol">🏫 ' + html(m) + ' · 📚 ' + html(fan) + '</div><h2>👤 Özingizni tanlang</h2>' +
       '<div class="tanla">' + l.map(function (t, i) { return '<button data-i="' + i + '">' + jins(t[0]) + ' ' + html(t[0]) + '</button>'; }).join('') + '</div>';
     $('o1').onclick = function () { fanTanla(m); };
-    bos(function (b) { pinOl(l[b.dataset.i][0], m, fan); });
+    bos(function (b) { var t = l[b.dataset.i]; pinOl(t[0], m, fan, t[2]); });
   }
   function bos(fn) {
     Array.prototype.forEach.call(document.querySelectorAll('.tanla button'), function (b) { b.onclick = function () { fn(b); }; });
     window.scrollTo(0, 0);
   }
 
-  function pinOl(ism, m, fan) {
+  function pinOl(ism, m, fan, fanlar) {
     $('ich').innerHTML = '<div class="yuk">⏳ PIN-kod olinmoqda…</div>';
-    soro({ tur: 'pin', ism: ism, maktab: m, fan: fan }).then(function (r) {
+    soro({ tur: 'pin', ism: ism, maktab: m, fan: fan, fanlar: fanlar || [fan] }).then(function (r) {
       if (!r || !r.ok) throw new Error((r && r.xato) || 'Olib bölmadi');
+      if (r.rad) {                                   // bugungi KRS bu pedagog fani uçun emas
+        var k = r.keyingi;
+        $('ich').innerHTML = kunKarta() +
+          '<div class="bosh-yoq" style="margin-top:14px"><div class="ik">⛔</div><h2>Bugun sizning faningiz böyiça KRS yöq</h2>' +
+          '<div class="izoh">👤 ' + html(ism) + ' · 📚 ' + html(fan) + '<br>Bugungi PIN-kod faqat yuqorida körsatilgan fanlar öqituvçilari uçun.</div></div>' +
+          (k ? '<div class="el">📅 PIN-kodlar jadvaliga köra sizga PIN-kod <b>' + html(k.sana) + ' (' + html(k.kun) + ')</b> kuni beriladi.<br>📚 ' + html(k.tadbir) + '</div>'
+             : '<div class="el">📅 Faningiz böyiça keyingi KRS kuni jadvalda hali belgilanmagan.</div>') +
+          '<div class="t" id="orq">⬅️ Orqaga</div>';
+        $('orq').onclick = function () { fanTanla(m); };
+        window.scrollTo(0, 0);
+        return;
+      }
       if (!r.krs || !r.pin) return yoq(r.keyingi);
       $('ich').innerHTML = kunKarta() +
         '<div class="pin"><small>🔑 Bugungi PIN-kod</small><b id="kod">' + html(r.pin) + '</b><small>👤 ' + html(ism) + '</small></div>' +
