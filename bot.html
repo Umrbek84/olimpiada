@@ -43,7 +43,7 @@
       ['📝', 'KRK testi', 'Brauzerda oçiladi', 'https://krk.umamatov.uz/', '#fff4d6', 1],
       ['📘', 'KRS testi', 'Brauzerda oçiladi', 'https://pedagog.umamatov.uz/', '#e7f0fc', 1],
       ['🧮', '823-ustama hisoblagiç', 'Ustama miqdorini hisoblaş', '823qaror.html', '#f1e9fc'],
-      ['🗓', '3271-dars soatlari', 'Dars soatlari taqsimoti', 'taqsimot.html', '#ffe9d6']
+      ['🗓️', '3271-dars soatlari', 'Dars soatlari taqsimoti', 'taqsimot.html', '#ffe9d6']
     ] },
     t: { nom: '🏫 Taʼlim taşkilotlari', ost: 'Akkreditatsiya, baholaş va tahlillar', r1: '#5b3cc4', r2: '#9b7cf0', k: [
       ['🏅', 'Akkreditatsiya 2026', 'Maktablar akkreditatsiyasi', 'akkreditatsiya.html', '#fff4d6'],
@@ -92,8 +92,8 @@
     function adminTugma(bor) {
       if (b !== BOLIM.p) return;
       if (bor && !adminKafel.length) {
-        kafelQosh(['🚫', 'KRS testida bloklanganlar', 'Ruxsat beriş va yopiş (faqat admin)', 'bloklar.html', '#fde8e8', 0, 1], 1);
-        kafelQosh(['🗂', 'PIN-kodlar jadvali', 'Barça KRS kunlari va PIN-kodlar (faqat admin)', 'pinlar.html', '#fff4d6', 0, 1], 1);
+        kafelQosh(['⛔', 'KRS testida bloklanganlar', 'Ruxsat beriş va yopiş (faqat admin)', 'bloklar.html', '#fde8e8', 0, 1], 1);
+        kafelQosh(['🗂️', 'PIN-kodlar jadvali', 'Barça KRS kunlari va PIN-kodlar (faqat admin)', 'pinlar.html', '#fff4d6', 0, 1], 1);
         adminKafel = [kafel.children[0], kafel.children[1]];
       } else if (!bor && adminKafel.length) {
         adminKafel.forEach(function (a) { a.remove(); }); adminKafel = [];
