@@ -64,6 +64,27 @@ summary{font-weight:800;cursor:pointer;font-size:15.5px}details p{margin:8px 0 2
 @media(max-width:720px){body{font-size:16px}.rt th,.rt td{padding:6px 4px;font-size:14px}.hid{display:none}}
 .kp{position:relative;z-index:2}.hero-in{position:relative;z-index:1}
 .newb{display:inline-block;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:6px;box-shadow:0 2px 8px rgba(239,68,68,.35)}.warn{display:flex;gap:14px;align-items:flex-start;background:#fffbeb;border:2px solid #f59e0b;border-left:8px solid #f59e0b;border-radius:14px;padding:16px 18px;margin:0 0 16px;font-size:14.5px;line-height:1.55;color:#78350f}.warn b{color:#92400e}.warn p{margin:6px 0 0}.warn .newb{margin:2px 0 0;flex:none}@media(max-width:720px){.warn{flex-direction:column;gap:8px}}
+.cards{display:none}
+.tool input,.tool select{box-sizing:border-box;max-width:100%}
+@media(max-width:720px){
+.sc{display:none}.cards{display:grid;gap:12px}
+.tool{display:grid;grid-template-columns:1fr}.tool input,.tool select{width:100%}
+.leg{gap:8px 12px;font-size:13.5px}.leg span:last-child{flex-basis:100%}
+.cd{position:relative;background:#fff;border-radius:18px;padding:14px 14px 12px;box-shadow:0 4px 14px rgba(15,23,42,.10);border:1px solid #e2e8f0;border-left:8px solid var(--tc);cursor:pointer;overflow:hidden}
+.cd::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,var(--tb),rgba(255,255,255,0) 60%);pointer-events:none}
+.cd>*{position:relative}
+.ch{display:flex;align-items:center;gap:12px}
+.cr{flex:none;width:46px;height:46px;border-radius:14px;background:var(--tc);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,23,42,.2)}
+.cn{flex:1;min-width:0;font-weight:800;font-size:17px;line-height:1.25}
+.cn small{display:block;color:#64748b;font-weight:600;font-size:12.5px;margin-top:2px}
+.ct{text-align:right;line-height:1}.ct b{font-size:26px;color:var(--tc)}.ct span{display:block;font-size:11px;color:#64748b;margin-top:3px;font-weight:600}
+.cbar{height:9px;border-radius:999px;background:#e2e8f0;margin:11px 0 10px;overflow:hidden}.cbar i{display:block;height:100%;border-radius:999px;background:var(--tc)}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cc{border-radius:12px;padding:6px 2px 5px;text-align:center;font-weight:800;font-size:15px;line-height:1.1}
+.cc small{display:block;font-size:11px;font-weight:700;opacity:.85;margin-bottom:2px}
+.cc.sel{outline:3px solid #1d4ed8}
+.mb{max-width:100%;padding:16px 12px}.mb .dt,.mb .dt tbody{display:block;width:100%}.mb .dt tr{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;gap:3px 8px;padding:9px 0;border-bottom:1px solid #e2e8f0}.mb .dt td{padding:0;border:0;font-size:13px;white-space:nowrap;color:#475569}.mb .dt td:first-child{grid-column:1/-1;white-space:normal;font-weight:700;font-size:14px;color:#0f172a}.mb .dt td:last-child{color:#0f172a}
+}
 </style></head><body>
 <header class="hd"><div class="hd-in"><a href="index.html" class="brand"><b>Umrbek Mamatov</b><span>Boş mutaxassis · Taʼlim portali</span></a><a href="index.html" class="back"><i class="fa-solid fa-arrow-left"></i> Asosiy portalga qaytiş</a></div></header>
 <section class="hero"><div class="hero-in"><span class="kick"><i class="fa-solid fa-building-columns"></i> Taşkilotlar uçun · Maktablar reytingi 2026-yil holatiga <span class="newb">YANGI</span></span>
@@ -75,7 +96,7 @@ summary{font-weight:800;cursor:pointer;font-size:15.5px}details p{margin:8px 0 2
 <section id="t1">
 <div class="card"><div class="tool"><input id="q" placeholder="Maktabni qidiriş (masalan: 25)"><select id="sel"><option value="j">Jami ball bö‘yiça</option><option value="0">I blok — olimpiada (tuman bosqichi)</option><option value="1">II blok — öquvçi sertifikati</option><option value="2">III blok — öqituvçi sertifikati</option><option value="3">IV blok — malaka toifasi</option><option value="4">V blok — bilim va natijalar</option><option value="5">VI blok — OTM</option><option value="6">VII blok — iqtidorli va yönaltiriş</option><option value="7">VIII blok — pedagoglar rivojlanişi va muhit</option></select></div>
 <div class="leg"><span><i style="background:#15803d"></i>60 va yuqori</span><span><i style="background:#2563eb"></i>50–59,99</span><span><i style="background:#d97706"></i>40–49,99</span><span><i style="background:#dc2626"></i>40 dan past</span><span><i class="fa-solid fa-hand-pointer"></i> Maktab qatorini bosing — batafsil hisob ko‘rinadi</span></div>
-<div class="sc"><table class="rt"><thead><tr><th id="h0">Örin</th><th style="text-align:left">Maktab</th><th>Jami ball</th><th class="hid"></th><th title="Olimpiada (25)"><i class="fa-solid fa-trophy"></i> I</th><th title="Öquvçi sertifikati (15)"><i class="fa-solid fa-user-graduate"></i> II</th><th title="Öqituvçi sertifikati (12)"><i class="fa-solid fa-chalkboard-user"></i> III</th><th title="Malaka toifasi (10)"><i class="fa-solid fa-medal"></i> IV</th><th title="Bilim (8)"><i class="fa-solid fa-book-open"></i> V</th><th title="OTM (8)"><i class="fa-solid fa-building-columns"></i> VI</th><th title="Iqtidorli (6)"><i class="fa-solid fa-lightbulb"></i> VII</th><th title="Pedagoglar rivojlanişi va muhit (16)"><i class="fa-solid fa-users-gear"></i> VIII</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div class="cards" id="cards"></div><div class="sc"><table class="rt"><thead><tr><th id="h0">Örin</th><th style="text-align:left">Maktab</th><th>Jami ball</th><th class="hid"></th><th title="Olimpiada (25)"><i class="fa-solid fa-trophy"></i> I</th><th title="Öquvçi sertifikati (15)"><i class="fa-solid fa-user-graduate"></i> II</th><th title="Öqituvçi sertifikati (12)"><i class="fa-solid fa-chalkboard-user"></i> III</th><th title="Malaka toifasi (10)"><i class="fa-solid fa-medal"></i> IV</th><th title="Bilim (8)"><i class="fa-solid fa-book-open"></i> V</th><th title="OTM (8)"><i class="fa-solid fa-building-columns"></i> VI</th><th title="Iqtidorli (6)"><i class="fa-solid fa-lightbulb"></i> VII</th><th title="Pedagoglar rivojlanişi va muhit (16)"><i class="fa-solid fa-users-gear"></i> VIII</th></tr></thead><tbody id="tb"></tbody></table></div></div>
 <div class="notice"><b><i class="fa-solid fa-triangle-exclamation"></i> Ogohlantiriş va izoh (Tavsiyaviy reyting) <span class="newb">YANGI</span></b><p>Uşbu reyting yangi tartib asosida hisoblangan <strong>tavsiyaviy</strong> körsatkiç bölib, maktablar özlarining qayerda ekanligini va örnini oldindan bilib borişlari uçun taqdim etilmoqda. Bu hozirça rasman tasdiqlangan reyting emas, biroq tasdiqlaniş arafasida turibdi. Tasdiqlaş jarayonida ayrim qöşimçalar kiritilişi mumkin; şunday bölgan taqdirda ham natijalarga sezilarli taʼsir qilmaydi va yakuniy reyting ham asosan şunga yaqin körinişda çiqadi.</p></div>
 </section>
 <section id="t2" style="display:none"></section>
@@ -98,6 +119,9 @@ function draw(){const q=document.getElementById('q').value.trim().toLowerCase(),
 let L=S.filter(s=>s.n.toLowerCase().includes(q));
 const key=s=>k==='j'?s.j:s.bl[+k];L=[...L].sort((a,b)=>key(b)-key(a));
 const mxm=Math.max(...S.map(s=>s.j));document.getElementById('h0').textContent=k==='j'?'Örin':'Blok örni';
+const TC=['','#15803d','#2563eb','#d97706','#dc2626'],TB=['','rgba(21,128,61,.12)','rgba(37,99,235,.12)','rgba(217,119,6,.14)','rgba(220,38,38,.12)'],RM=['I','II','III','IV','V','VI','VII','VIII'];
+document.getElementById('cards').innerHTML=L.map((s,i)=>{const c=cl(s.j),rk=k==='j'?s.o:i+1,ic=rk==1?'<i class="fa-solid fa-trophy" style="color:#d97706"></i> ':rk==2?'<i class="fa-solid fa-medal" style="color:#94a3b8"></i> ':rk==3?'<i class="fa-solid fa-medal" style="color:#b45309"></i> ':'';
+return `<div class="cd" style="--tc:${TC[c]};--tb:${TB[c]}" onclick="openM(${S.indexOf(s)})"><div class="ch"><div class="cr">${rk}</div><div class="cn">${ic}${s.n}${k==='j'?'':`<small>umumiy örin: ${s.o}</small>`}</div><div class="ct"><b>${f2(s.j)}</b><span>jami ball</span></div></div><div class="cbar"><i style="width:${s.j/mxm*100}%"></i></div><div class="cg">${s.bl.map((v,b)=>`<div class="cc${String(b)===k?' sel':''}" style="background:${cc(v,BM[b])}"><small><i class="fa-solid ${BI[b]}"></i> ${RM[b]}</small>${f1(v)}</div>`).join('')}</div></div>`}).join('');
 document.getElementById('tb').innerHTML=L.map((s,i)=>{const c=cl(s.j),rk=k==='j'?s.o:i+1,medal=rk==1?'<i class="fa-solid fa-trophy med" style="color:#d97706"></i> ':rk==2?'<i class="fa-solid fa-medal med" style="color:#94a3b8"></i> ':rk==3?'<i class="fa-solid fa-medal med" style="color:#b45309"></i> ':'';
 const sub=k==='j'?'':` <small style="color:#64748b;font-weight:600;white-space:nowrap">· umumiy örin: ${s.o}</small>`;
 return `<tr class="row r${c}" onclick="openM(${S.indexOf(s)})"><td><span class="u g${c}">${rk}</span></td><td class="nm">${medal}${s.n}${sub}</td><td><b>${f2(s.j)}</b></td><td class="hid" style="width:140px"><div class="bar"><i style="width:${s.j/mxm*100}%;background:${['','#15803d','#2563eb','#d97706','#dc2626'][c]}"></i></div></td>${s.bl.map((v,b)=>`<td><span class="cell" style="background:${cc(v,BM[b])};${String(b)===k?'outline:3px solid #1d4ed8;font-weight:800':''}">${f1(v)}</span></td>`).join('')}</tr>`}).join('')}
