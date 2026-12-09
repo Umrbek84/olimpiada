@@ -37,7 +37,6 @@
       ['💡', 'Ixtiroçilikka qadam', 'Tanlov va göliblar', OLIMP + 'ixtirochilik/index.html', '#fff3e0']
     ] },
     p: { nom: '👩‍🏫 Pedagoglar uçun', ost: 'Attestatsiya, KRK va KRS, hisoblagiçlar', r1: '#0068e0', r2: '#4ec1f1', k: [
-      ['🔑', 'Bugungi KRS PIN-kodi', 'Faqat KRS kuni beriladi', 'pin.html', '#e9f6ee', 0, 1],
       ['📅', 'Attestatsiya test topşiriş grafigi', 'F.I.Ş. böyiça qidiriş', 'attestatsiya.html', '#e7f0fc', 0, 1],
       ['🔎', 'KRK/KRS natijalari', 'Özingizning natijalaringiz', 'natija.html', '#e9f6ee'],
       ['📊', 'Haftalik KRS monitoringi', 'Davomat va bilim tahlili', 'haftalik.html', '#e7f0fc'],
@@ -78,6 +77,14 @@
   }
   b.k.forEach(function (x) { kafelQosh(x); });
 
+  // «Bugungi KRS PIN-kodi» — faqat KRS kuni va adminga emas, boşqa pedagoglarga çiqadi
+  var pinKafel = null;
+  function pinTugma(bor) {
+    if (b !== BOLIM.p) return;
+    if (bor && !pinKafel) { kafelQosh(['🔑', 'Bugungi KRS PIN-kodi', 'Bugun KRS kuni — PIN-kodni oling', 'pin.html', '#e9f6ee', 0, 1], 1); pinKafel = kafel.firstChild; }
+    else if (!bor && pinKafel) { pinKafel.remove(); pinKafel = null; }
+  }
+
   // Bot chatidagi ortiqça xabarlarni tozalaş
   if (tg && (tg.initData || U_S)) {
     // Admin tugmalari: avval eslab qolingan holatdan darhol çiqadi, keyin bot javobi bilan tasdiqlanadi
@@ -100,6 +107,7 @@
         .then(function (d) {
           if (!d || !d.ok) return;
           adminTugma(!!d.admin);
+          pinTugma(!d.admin && !!d.krs);
           try { if (d.admin) ls.setItem('tgAdmin', '1'); else ls.removeItem('tgAdmin'); } catch (e) {}
         }).catch(function () {});
     } catch (e) {}
