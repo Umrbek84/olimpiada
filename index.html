@@ -664,97 +664,6 @@
       letter-spacing: -0.01em;
     }
 
-    /* Xorazm / Qo'shko'pir weather & air quality widget (my.gov.uz 1-to-1) */
-    .mg-weather {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-shrink: 0;
-    }
-    .mg-weather-ic {
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .mg-weather-ic svg {
-      width: 44px;
-      height: 44px;
-      display: block;
-      filter: drop-shadow(0 2px 8px rgba(251, 191, 36, 0.35));
-    }
-    .mg-weather-info {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .mg-weather-pills {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-    .mg-region-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 13px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-    .mg-region-pill.dark {
-      background: rgba(0, 104, 224, 0.36);
-      border-color: rgba(255, 255, 255, 0.42);
-      font-size: 11.5px;
-      font-weight: 600;
-    }
-    .mg-weather-temp {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 28px;
-      font-weight: 600;
-      color: #FFFFFF;
-      line-height: 1;
-      letter-spacing: -0.01em;
-    }
-    .mg-temp-part {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .mg-temp-part svg {
-      width: 16px;
-      height: 16px;
-      opacity: 0.92;
-      flex-shrink: 0;
-    }
-    .mg-temp-dash {
-      font-size: 20px;
-      font-weight: 400;
-      opacity: 0.82;
-    }
-
-    .mg-temp-now {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      padding-right: 12px;
-      margin-right: 2px;
-      border-right: 1.5px solid rgba(255, 255, 255, 0.4);
-    }
-    .mg-temp-now[hidden] { display: none; }
-    .mg-temp-now b { font-size: 34px; font-weight: 700; line-height: 1; }
-    .mg-temp-now small { font-size: 10.5px; font-weight: 600; opacity: 0.85; margin-top: 2px; letter-spacing: 0; }
-    .mg-temp-range { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; }
-
     /* Search Box */
     .mg-search-wrap {
       position: relative;
@@ -2233,36 +2142,6 @@
       .mg-hero-greeting {
         font-size: 28px;
       }
-      .mg-weather {
-        order: 2;
-        gap: 10px;
-      }
-      .mg-weather-ic,
-      .mg-weather-ic svg {
-        width: 32px;
-        height: 32px;
-      }
-      .mg-weather-info {
-        flex-direction: row-reverse;
-        align-items: center;
-        gap: 10px;
-      }
-      .mg-weather-temp {
-        font-size: 21px;
-        gap: 7px;
-      }
-      .mg-temp-part svg {
-        width: 14px;
-        height: 14px;
-      }
-      .mg-temp-now { padding-right: 8px; margin-right: 0; }
-      .mg-temp-now b { font-size: 26px; }
-      .mg-temp-now:not([hidden]) + .mg-temp-range { flex-direction: column; align-items: flex-start; gap: 3px; font-size: 13px; }
-      .mg-temp-now:not([hidden]) + .mg-temp-range .mg-temp-dash { display: none; }
-      .mg-temp-now:not([hidden]) + .mg-temp-range .mg-temp-part svg { width: 11px; height: 11px; }
-      .mg-region-pill.dark {
-        display: none;
-      }
       .mg-search-wrap {
         order: 3;
         max-width: 100%;
@@ -2652,47 +2531,6 @@
               <div class="mg-search-results" id="searchResults" role="listbox"></div>
             </div>
 
-            <!-- Xorazm / Qo'shko'pir jonli ob-havo va havo sifati (my.gov.uz 1-to-1) -->
-            <div class="mg-weather" id="weatherWidget" title="Qöşköpir tumani, Xorazm viloyati — jonli ob-havo va havo sifati (Open-Meteo)">
-              <span class="mg-weather-ic" id="weatherIcon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="24" cy="24" r="10.5" fill="#FDB813"/>
-                  <g stroke="#FDB813" stroke-width="3.2" stroke-linecap="round">
-                    <line x1="24" y1="4.5" x2="24" y2="9.5"/>
-                    <line x1="24" y1="38.5" x2="24" y2="43.5"/>
-                    <line x1="4.5" y1="24" x2="9.5" y2="24"/>
-                    <line x1="38.5" y1="24" x2="43.5" y2="24"/>
-                    <line x1="10.2" y1="10.2" x2="13.7" y2="13.7"/>
-                    <line x1="34.3" y1="34.3" x2="37.8" y2="37.8"/>
-                    <line x1="37.8" y1="10.2" x2="34.3" y2="13.7"/>
-                    <line x1="13.7" y1="34.3" x2="10.2" y2="37.8"/>
-                  </g>
-                </svg>
-              </span>
-              <div class="mg-weather-info">
-                <div class="mg-weather-pills">
-                  <span class="mg-region-pill">Xorazm v.</span>
-                  <span class="mg-region-pill dark" id="airQualityPill" title="Havo sifati (PM2.5 — PM10)">
-                    <i class="fa-solid fa-wind" style="font-size:10px;opacity:0.9;"></i>
-                    <span id="airQualityVal">Qöşköpir</span>
-                  </span>
-                </div>
-                <div class="mg-weather-temp" id="weatherTemp">
-                  <span class="mg-temp-now" id="tempNow" title="Hozirgi harorat" hidden><b id="tempNowVal">--°</b><small>hozir</small></span>
-                  <span class="mg-temp-range">
-                  <span class="mg-temp-part">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-                    <span id="tempMax">--°</span>
-                  </span>
-                  <span class="mg-temp-dash">–</span>
-                  <span class="mg-temp-part">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-                    <span id="tempMin">--°</span>
-                  </span>
-                  </span>
-                </div>
-              </div>
-            </div>
           </div>
 
           <!-- Vertical Story Cards Carousel -->
@@ -3380,7 +3218,24 @@
 
         <!-- 12. LAST UPDATED & FEEDBACK BAR (my.gov.uz 1-to-1) -->
         <section class="mg-feedback-wrap" aria-label="Sahifani baholaş">
-          <div class="mg-updated">Oxirgi özgartirilgan sana: 01.12.2026</div>
+          <div class="mg-updated" id="lastUpdated" hidden>Oxirgi özgartirilgan sana: <span id="lastUpdatedVal"></span></div>
+          <script>
+            // Sana GitHub Pages "Last-Modified" sarlavhasidan olinadi: har push/deploy da özi yangilanadi.
+            (function() {
+              var box = document.getElementById('lastUpdated');
+              var val = document.getElementById('lastUpdatedVal');
+              function show(h) {
+                var d = h ? new Date(h) : null;
+                if (!d || isNaN(d.getTime())) return;
+                var p = function(n) { return (n < 10 ? '0' : '') + n; };
+                val.textContent = p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear();
+                box.hidden = false;
+              }
+              fetch(location.pathname, { method: 'HEAD', cache: 'no-store' })
+                .then(function(r) { show(r.headers.get('Last-Modified')); })
+                .catch(function() {});
+            })();
+          </script>
           <div class="mg-feedback-q">Sahifadagi kontent sizga maʼqul keldimi?</div>
           <div class="mg-feedback-btns">
             <button type="button" class="mg-fb-btn" id="fbYes" onclick="umFeedback('yes')">Ha <i class="fa-regular fa-thumbs-up"></i></button>
@@ -3468,7 +3323,7 @@
 
         <div class="mg-footer-copy-row">
           <div>© 2026 Umrbek Mamatov. Barça huquqlar himoyalangan.</div>
-          <div class="gc-bar"><i class="fa-solid fa-eye"></i> Sayt taşriflari: <b id="gcN">4 768</b></div>
+          <div class="gc-bar"><i class="fa-solid fa-eye"></i> Sayt taşriflari: <b id="gcN">6 316</b></div>
         </div>
       </div>
 
@@ -3477,7 +3332,7 @@
         (function() {
           var e = document.getElementById('gcN');
           try { var c0 = localStorage.getItem('gcN'); if (e && c0) e.textContent = c0; } catch (x) {}
-          fetch('https://umamatov.goatcounter.com/counter/TOTAL.json')
+          fetch('https://umamatov.goatcounter.com/counter/TOTAL.json', { cache: 'no-store' })
             .then(function(r) { return r.json(); })
             .then(function(d) {
               var cnt = d.count_unique || d.count;
@@ -3628,69 +3483,6 @@
       next.addEventListener('click', function() { track.scrollBy({ left: 280, behavior: 'smooth' }); });
     })();
 
-    // 3. Qo'shko'pir (Xorazm) jonli ob-havo va havo sifati (Open-Meteo — avtomatik har 30 daqiqada yangilanadi)
-    (function() {
-      var maxEl = document.getElementById('tempMax');
-      var minEl = document.getElementById('tempMin');
-      var iconEl = document.getElementById('weatherIcon');
-      var aqEl = document.getElementById('airQualityVal');
-      var widgetEl = document.getElementById('weatherWidget');
-      if (!maxEl || !minEl) return;
-
-      var SVGS = {
-        sun: '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="10.5" fill="#FDB813"/><g stroke="#FDB813" stroke-width="3.2" stroke-linecap="round"><line x1="24" y1="4.5" x2="24" y2="9.5"/><line x1="24" y1="38.5" x2="24" y2="43.5"/><line x1="4.5" y1="24" x2="9.5" y2="24"/><line x1="38.5" y1="24" x2="43.5" y2="24"/><line x1="10.2" y1="10.2" x2="13.7" y2="13.7"/><line x1="34.3" y1="34.3" x2="37.8" y2="37.8"/><line x1="37.8" y1="10.2" x2="34.3" y2="13.7"/><line x1="13.7" y1="34.3" x2="10.2" y2="37.8"/></g></svg>',
-        partly: '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="19" r="8.5" fill="#FDB813"/><g stroke="#FDB813" stroke-width="2.6" stroke-linecap="round"><line x1="20" y1="5" x2="20" y2="8.5"/><line x1="6" y1="19" x2="9.5" y2="19"/><line x1="10.2" y1="9.2" x2="12.6" y2="11.6"/><line x1="29.8" y1="9.2" x2="27.4" y2="11.6"/></g><path d="M16 37h19a8 8 0 0 0 1.4-15.88A10 10 0 0 0 17 20.5a7.5 7.5 0 0 0-1 16.5Z" fill="#FFFFFF" fill-opacity="0.95"/></svg>',
-        rain: '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 31h21a7.5 7.5 0 0 0 1.3-14.88A9.5 9.5 0 0 0 18 15.5 7 7 0 0 0 14 31Z" fill="#E0F2FE"/><g stroke="#7DD3FC" stroke-width="2.8" stroke-linecap="round"><line x1="17" y1="35" x2="15" y2="41"/><line x1="24" y1="35" x2="22" y2="41"/><line x1="31" y1="35" x2="29" y2="41"/></g></svg>',
-        snow: '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 30h21a7.5 7.5 0 0 0 1.3-14.88A9.5 9.5 0 0 0 18 14.5 7 7 0 0 0 14 30Z" fill="#FFFFFF"/><g fill="#E0F2FE"><circle cx="17" cy="37" r="2.3"/><circle cx="24" cy="39" r="2.3"/><circle cx="31" cy="37" r="2.3"/></g></svg>'
-      };
-
-      var CLOUD = '<path d="M16 37h19a8 8 0 0 0 1.4-15.88A10 10 0 0 0 17 20.5a7.5 7.5 0 0 0-1 16.5Z" fill="#FFFFFF" fill-opacity="0.95"/>';
-      SVGS.moon = '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M30 8a17 17 0 1 0 11 25A15 15 0 0 1 30 8Z" fill="#FDE68A"/></svg>';
-      SVGS.partlyNight = '<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6a12 12 0 1 0 12 17A11 11 0 0 1 20 6Z" fill="#FDE68A"/>' + CLOUD + '</svg>';
-
-      function loadWeather() {
-        fetch('https://api.open-meteo.com/v1/forecast?latitude=41.5333&longitude=60.35&current=temperature_2m,weathercode,is_day&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=Asia%2FTashkent&forecast_days=1')
-          .then(function(r) { return r.json(); })
-          .then(function(d) {
-            if (!d || !d.daily) return;
-            var mx = Math.round(d.daily.temperature_2m_max[0]);
-            var mn = Math.round(d.daily.temperature_2m_min[0]);
-            var wc = (d.current && typeof d.current.weathercode === 'number') ? d.current.weathercode : d.daily.weathercode[0];
-            maxEl.textContent = mx + '°';
-            minEl.textContent = mn + '°';
-            if (iconEl) {
-              if ((wc >= 71 && wc <= 77) || wc === 85 || wc === 86) iconEl.innerHTML = SVGS.snow;
-              else if (wc >= 51) iconEl.innerHTML = SVGS.rain;
-              else if (wc >= 2) iconEl.innerHTML = (d.current && d.current.is_day === 0) ? SVGS.partlyNight : SVGS.partly;
-              else iconEl.innerHTML = (d.current && d.current.is_day === 0) ? SVGS.moon : SVGS.sun;
-            }
-            var nowEl = document.getElementById('tempNow');
-            if (nowEl && d.current && typeof d.current.temperature_2m === 'number') {
-              document.getElementById('tempNowVal').textContent = Math.round(d.current.temperature_2m) + '°';
-              nowEl.hidden = false;
-            }
-            if (widgetEl && d.current && typeof d.current.temperature_2m === 'number') {
-              widgetEl.title = 'Qöşköpir tumani (Xorazm): hozir ' + Math.round(d.current.temperature_2m) + '°C, kunlik ' + mx + '° / ' + mn + '° (Open-Meteo jonli)';
-            }
-          }).catch(function() {
-            if (maxEl.textContent === '--°') { maxEl.textContent = '10°'; minEl.textContent = '3°'; }
-          });
-
-        fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=41.5333&longitude=60.35&current=pm2_5,pm10&timezone=Asia%2FTashkent')
-          .then(function(r) { return r.json(); })
-          .then(function(d) {
-            if (!d || !d.current || !aqEl) return;
-            var p25 = Math.round(d.current.pm2_5 || 0);
-            var p10 = Math.round(d.current.pm10 || 0);
-            if (p25 > 0 || p10 > 0) {
-              aqEl.textContent = 'PM ' + p25 + ' — PM ' + p10;
-            }
-          }).catch(function() {});
-      }
-
-      loadWeather();
-      setInterval(loadWeather, 30 * 60 * 1000);
-    })();
 
     // 4. Mobile Slide-in Drawer
     (function() {
