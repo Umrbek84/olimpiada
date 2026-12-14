@@ -214,7 +214,7 @@ footer.ft{background:#0f172a;color:#94a3b8;padding:48px 24px 28px;margin-top:20p
   </div>
  </div>
  <div class="ft-cp">© 2026 Umrbek Mamatov. Barça huquqlar himoyalangan.</div>
- <div class="gc-bar" id="gcBar"><i class="fa-solid fa-eye"></i> Sayt taşrifları: <b id="gcN" style="color:#fff">…</b></div>
+ <div class="gc-bar" id="gcBar"><i class="fa-solid fa-eye"></i> Sayt taşriflari: <b id="gcN" style="color:#fff">…</b></div>
 </footer>
 
 <button type="button" class="totop" id="yzTop" aria-label="Yuqoriga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -351,7 +351,7 @@ function q(){if(!t){t=true;requestAnimationFrame(u)}}window.addEventListener('sc
 window.addEventListener('scroll',u,{passive:true});u();
 b.addEventListener('click',function(){var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})})})();
 /* tashrif soni */
-(function(){var e=$('gcN');fetch('https://umamatov.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(d){if(d.count&&d.count!=='0'){e.textContent=d.count;$('gcBar').style.display='block'}}).catch(function(){})})();
+(function(){var e=$('gcN'),b=$('gcBar');try{var c0=localStorage.getItem('gcN');if(c0){e.textContent=c0;b.style.display='block'}}catch(x){}fetch('https://umamatov.goatcounter.com/counter/TOTAL.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){var c=d.count_unique||d.count;if(c&&c!=='0'){e.textContent=c;b.style.display='block';try{localStorage.setItem('gcN',c)}catch(x){}}}).catch(function(){})})();
 })();
 </script>
 <script data-goatcounter="https://umamatov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
