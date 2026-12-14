@@ -81,7 +81,18 @@
     .sc-mid{background:#dbeafe;color:#1d4ed8;font-weight:700;padding:3px 7px;border-radius:6px}
     .sc-low{background:#fef3c7;color:#b45309;font-weight:700;padding:3px 7px;border-radius:6px}
     .notice{background:#eff6ff;border:1px solid #bfdbfe;border-left:5px solid #1d4ed8;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:14px;color:#1e3a8a}
-    .notice b{display:flex;align-items:center;gap:7px;margin-bottom:4px;font-size:15px}
+    .notice > b{display:flex;align-items:center;gap:7px;margin-bottom:4px;font-size:15px}
+    .xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+    .xcard{border-radius:14px;padding:15px 16px;border:1px solid #e2e8f0;background:#f8fafc;display:flex;flex-direction:column;gap:8px}
+    .xcard.c-blue{background:linear-gradient(135deg,#eff6ff,#fff);border-color:#bfdbfe}
+    .xcard.c-indigo{background:linear-gradient(135deg,#eef2ff,#fff);border-color:#c7d2fe}
+    .xcard.c-green{background:linear-gradient(135deg,#f0fdf4,#fff);border-color:#bbf7d0}
+    .xcard.c-teal{background:linear-gradient(135deg,#ecfeff,#fff);border-color:#a5f3fc}
+    .xtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .xic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:16px;flex-shrink:0}
+    .xval{font-size:22px;font-weight:800;color:#0f172a;line-height:1.15}
+    .xtitle{font-size:13.5px;font-weight:700;color:#334155}
+    .xdesc{font-size:13px;color:#475569;line-height:1.45}
     .mod{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;z-index:50;overflow:auto;padding:16px}
     .mod.on{display:block}
     .mb{background:#fff;max-width:780px;margin:24px auto;border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(15,23,42,.25)}
@@ -210,9 +221,46 @@
           </table>
         </div>
       </div>
-      <div class="notice">
-        <b><i class="fa-solid fa-circle-info"></i> Asosiy xulosalar</b>
-        <div>2026-yil bahor davrida tuman örtaça balli <b>60,40</b> ga yetib, 2025-yil kuzga nisbatan <b>+4,91 ball</b>ga ösdi. Oliy toifa olgan pedagoglar soni <b>85</b> nafardan <b>129</b> nafarga (+51,8%), 86+ ball töplaganlar esa <b>37</b> nafardan <b>66</b> nafarga (+78,4%) köpaydi.</div>
+      <div class="card">
+        <h2><i class="fa-solid fa-lightbulb" style="color:#d97706"></i> Asosiy xulosalar (2025 Kuz → 2026 Bahor)</h2>
+        <div class="xgrid">
+          <div class="xcard c-blue">
+            <div class="xtop">
+              <span class="xic" style="background:#1d4ed8"><i class="fa-solid fa-arrow-trend-up"></i></span>
+              <span class="pill up">+4,91 ball</span>
+            </div>
+            <div class="xtitle">Tuman örtaça balli</div>
+            <div class="xval">55,49 → 60,40</div>
+            <div class="xdesc">2026-yil bahor davrida tumanning umumiy örtaça balli sezilarli darajada yuqoriladi.</div>
+          </div>
+          <div class="xcard c-indigo">
+            <div class="xtop">
+              <span class="xic" style="background:#4f46e5"><i class="fa-solid fa-medal"></i></span>
+              <span class="pill up">+51,8%</span>
+            </div>
+            <div class="xtitle">Oliy toifa olganlar</div>
+            <div class="xval">85 → 129 nafar</div>
+            <div class="xdesc">Oliy malaka toifasiga erişgan pedagoglar soni avvalgi davrga nisbatan 44 nafarga köpaydi.</div>
+          </div>
+          <div class="xcard c-green">
+            <div class="xtop">
+              <span class="xic" style="background:#15803d"><i class="fa-solid fa-trophy"></i></span>
+              <span class="pill up">+78,4%</span>
+            </div>
+            <div class="xtitle">86+ ball (Ustama)</div>
+            <div class="xval">37 → 66 nafar</div>
+            <div class="xdesc">Yuqori natija körsatib, ustama olish huquqiga ega bölgan ustozlar qariyb ikki baravar oşdi.</div>
+          </div>
+          <div class="xcard c-teal">
+            <div class="xtop">
+              <span class="xic" style="background:#0891b2"><i class="fa-solid fa-chart-pie"></i></span>
+              <span class="pill up">30,7%</span>
+            </div>
+            <div class="xtitle">70+ ball töplaganlar</div>
+            <div class="xval">329 → 446 nafar</div>
+            <div class="xdesc">2026 Bahor davrida qatnaşganlarning deyarli üçdan biri 70 va undan yuqori ball qayd etdi.</div>
+          </div>
+        </div>
       </div>`;
   }
 
