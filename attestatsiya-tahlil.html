@@ -63,7 +63,7 @@
     .btrack{height:10px;border-radius:8px;background:#e2e8f0;overflow:hidden}
     .bfill{height:100%;border-radius:8px}
     .tool{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-    .tool input,.tool select{font:inherit;font-size:14px;padding:9px 14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff}
+    .tool input,.tool select{font:inherit;font-size:14px;padding:9px 14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;max-width:100%}
     .tool input{flex:1;min-width:200px}
     .sc{overflow-x:auto}
     table{border-collapse:collapse;width:100%}
@@ -102,6 +102,7 @@
     @media(max-width:720px){
       .rt th,.rt td{padding:7px 5px;font-size:12.5px}
       .tabs button{font-size:13px;padding:8px 13px}
+      .tool select{width:100%}
     }
   </style>
 </head>
@@ -411,11 +412,27 @@
   }
 
   function renderT4() {
+    const scList = [...new Set(DATA.top86.map(x => x.sc))].sort((a, b) => {
+      const ma = a.match(/^(\d+)/), mb = b.match(/^(\d+)/);
+      if (ma && mb) return Number(ma[1]) - Number(mb[1]);
+      if (ma) return -1;
+      if (mb) return 1;
+      return a.localeCompare(b);
+    });
+    const fnList = [...new Set(DATA.top86.map(x => x.fn))].sort((a, b) => a.localeCompare(b));
     document.getElementById('t4').innerHTML = `
       <div class="card">
-        <h2><i class="fa-solid fa-award"></i> 86 va undan yuqori ball olgan pedagoglar (${DATA.top86.length} nafar)</h2>
+        <h2><i class="fa-solid fa-award"></i> 86 va undan yuqori ball olgan pedagoglar (<span id="cnt86">${DATA.top86.length}</span> nafar)</h2>
         <div class="tool">
-          <input id="q86" placeholder="F.I.Sh., maktab yoki fan böyiça qidiriş...">
+          <input id="q86" placeholder="F.I.Ş. böyiça qidiriş...">
+          <select id="sc86">
+            <option value="all">Barça maktablar (${scList.length})</option>
+            ${scList.map(s => `<option value="${s.replace(/"/g,'&quot;')}">${s}</option>`).join('')}
+          </select>
+          <select id="fn86">
+            <option value="all">Barça fanlar (${fnList.length})</option>
+            ${fnList.map(f => `<option value="${f.replace(/"/g,'&quot;')}">${f}</option>`).join('')}
+          </select>
           <select id="p86">
             <option value="all">Barça 3 ta davr (${DATA.top86.length})</option>
             <option value="2026b">2026 Bahor (${DATA.periods[2].c86})</option>
@@ -425,16 +442,24 @@
         </div>
         <div class="sc">
           <table class="rt">
-            <thead><tr><th>№</th><th>F.I.Sh.</th><th>Maktab</th><th>Fan</th><th>Ball</th><th>Toifa</th><th>Davr</th></tr></thead>
+            <thead><tr><th>№</th><th>F.I.Ş.</th><th>Maktab</th><th>Fan</th><th>Ball</th><th>Toifa</th><th>Davr</th></tr></thead>
             <tbody id="tb86"></tbody>
           </table>
         </div>
       </div>`;
     const draw86 = () => {
       const q = document.getElementById('q86').value.trim().toLowerCase();
+      const sc = document.getElementById('sc86').value;
+      const fn = document.getElementById('fn86').value;
       const pv = document.getElementById('p86').value;
-      const list = DATA.top86.filter(x => (pv === 'all' || x.pid === pv) && (!q || x.fio.toLowerCase().includes(q) || x.sc.toLowerCase().includes(q) || x.fn.toLowerCase().includes(q)));
-      document.getElementById('tb86').innerHTML = list.map((x, i) => `
+      const list = DATA.top86.filter(x =>
+        (pv === 'all' || x.pid === pv) &&
+        (sc === 'all' || x.sc === sc) &&
+        (fn === 'all' || x.fn === fn) &&
+        (!q || x.fio.toLowerCase().includes(q) || x.sc.toLowerCase().includes(q) || x.fn.toLowerCase().includes(q))
+      );
+      document.getElementById('cnt86').textContent = list.length;
+      document.getElementById('tb86').innerHTML = list.length ? list.map((x, i) => `
         <tr>
           <td>${i+1}</td>
           <td class="nm">${x.fio}</td>
@@ -443,9 +468,11 @@
           <td><span class="sc-hi">${x.b}</span></td>
           <td>${x.tf}</td>
           <td>${x.p}</td>
-        </tr>`).join('');
+        </tr>`).join('') : '<tr><td colspan="7" style="padding:18px;color:#64748b">Tanlangan mezon böyiça natija topilmadi.</td></tr>';
     };
     document.getElementById('q86').oninput = draw86;
+    document.getElementById('sc86').onchange = draw86;
+    document.getElementById('fn86').onchange = draw86;
     document.getElementById('p86').onchange = draw86;
     draw86();
   }
