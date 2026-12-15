@@ -764,7 +764,9 @@
     }
     for(var k=n.firstChild;k;k=k.nextSibling)walk(k);
   }
-  function run(){ if(busy)return;busy=true;try{walk(document.body)}catch(e){}busy=false }
+  /* Eski yozuv (Sh, Ch) tanlangan bo'lsa aralashmaydi: aks holda qulaylik.js bilan cheksiz aylanib, sahifa qotadi */
+  function eski(){ try{return window.innerWidth>991&&localStorage.getItem('qz_a')==='std'}catch(e){return false} }
+  function run(){ if(busy||eski())return;busy=true;try{walk(document.body)}catch(e){}busy=false }
   var t=null;
   function later(){ clearTimeout(t); t=setTimeout(run,60) }
   function init(){ run(); new MutationObserver(function(){ if(!busy)later() }).observe(document.body,{childList:true,subtree:true,characterData:true}); }
