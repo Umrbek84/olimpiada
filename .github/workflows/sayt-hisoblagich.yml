@@ -1,0 +1,25 @@
+name: Sayt taşriflari hisoblagiçi
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  yangila:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: GoatCounter umumiy sonini olish
+        run: |
+          J=$(curl -fsS https://umamatov.goatcounter.com/counter/TOTAL.json)
+          N=$(echo "$J" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('count_unique') or d.get('count'))")
+          if [ -n "$N" ] && [ "$N" != "0" ] && [ "$N" != "None" ]; then
+            printf '{"count":"%s","updated":"%s"}\n' "$N" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > counter.json
+          fi
+      - name: Yozib qoyish
+        run: |
+          git config user.name "hisoblagich-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add counter.json
+          git diff --cached --quiet || (git commit -m "hisoblagich: avtomatik yangilandi" && git push)

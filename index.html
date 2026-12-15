@@ -3340,7 +3340,12 @@
                 if (e) { e.textContent = cnt; e.parentNode.style.display = 'inline-flex'; }
                 try { localStorage.setItem('gcN', cnt); } catch (x) {}
               }
-            }).catch(function() {});
+            }).catch(function() {
+              fetch('counter.json', { cache: 'no-store' })
+                .then(function(r) { return r.json(); })
+                .then(function(d) { if (e && d.count) e.textContent = d.count; })
+                .catch(function() {});
+            });
         })();
       </script>
     </footer>
