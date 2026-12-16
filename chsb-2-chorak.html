@@ -68,6 +68,13 @@ a{color:inherit;text-decoration:none}
 .i-mat{background:#2563eb}.i-ona{background:#dc2626}.i-alg{background:#7c3aed}.i-fiz{background:#0891b2}.i-bio{background:#16a34a}.i-kim{background:#ea580c}.i-cet{background:#db2777}
 .lg{padding:0 18px 14px;color:#475569;font-size:.98rem}
 .lg i{color:#2563eb;margin-right:6px}
+.sq{width:100%;font-size:1.1rem;padding:12px 16px;border:2px solid #cbd5e1;border-radius:14px;outline:none;background:#f8fafc;margin-bottom:14px}
+.sq:focus{border-color:#2563eb;background:#fff}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.sc{display:flex;gap:12px;align-items:flex-start;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px}
+.sn{flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#1d4ed8,#0f766e);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1rem}
+.sc b{display:block;font-size:1.05rem;line-height:1.25}.sc small{display:block;color:#64748b;font-size:.92rem;margin-top:2px}.sc small i{color:#2563eb;margin-right:4px}
+.sp{display:inline-block;margin-top:3px;background:#fef3c7;color:#92400e;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px}
 .note{display:flex;gap:14px;background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:16px 18px;color:#78350f;font-size:1.05rem}
 .note i{font-size:1.4rem;color:#d97706;margin-top:2px}
 .src{margin-top:18px;color:#64748b;font-size:.98rem;text-align:center}
@@ -87,7 +94,7 @@ a{color:inherit;text-decoration:none}
   <p class="lead">2026–2027-öquv yili II çorak yakuni böyiça markazlaşgan summativ baholaş sinovlari — «eMaktab» platformasida onlayn şaklda ötkaziladi.</p>
   <div class="pills">
     <span><i class="fa-regular fa-calendar-days"></i>17–25-dekabr</span>
-    <span><i class="fa-solid fa-school"></i>45 ta maktab</span>
+    <a href="#maktablar" style="text-decoration:none;color:inherit"><span><i class="fa-solid fa-school"></i>45 ta maktab</span></a>
     <span><i class="fa-solid fa-user-graduate"></i>5–11-sinflar</span>
     <span><i class="fa-solid fa-laptop"></i>Onlayn, «eMaktab»</span>
   </div>
@@ -142,6 +149,59 @@ a{color:inherit;text-decoration:none}
   </div>
 </section>
 
+<section class="panel" id="maktablar">
+  <div class="ph"><i class="fa-solid fa-school"></i> Sinov ötkaziladigan 45 ta maktab</div>
+  <input type="search" id="sq" class="sq" placeholder="Maktab raqami, MFY yoki köça böyiça qidiriş..." autocomplete="off" aria-label="Maktab qidiriş">
+  <div class="sg" id="sg">
+<div class="sc" data-q="1-sonli umumiy örta taʼlim maktabi qöşköpir tumani, mustaqillik köçasi"><span class="sn">1</span><div><b>1-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Qöşköpir tumani, Mustaqillik köçasi</small></div></div>
+<div class="sc" data-q="3-sonli umumiy örta taʼlim maktabi qotoğon qişloği"><span class="sn">2</span><div><b>3-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Qotoğon qişloği</small></div></div>
+<div class="sc" data-q="4-son ayrim fanlar çuqur öqitiladigan maktab qöşköpir tumani, bahoriston mfy, al-xorazmiy köçasi 12-uy"><span class="sn">3</span><div><b>4-son ayrim fanlar çuqur öqitiladigan maktab</b><span class="sp">Ixtisoslaşgan</span><small><i class="fa-solid fa-location-dot"></i> Qöşköpir tumani, Bahoriston MFY, Al-Xorazmiy köçasi 12-uy</small></div></div>
+<div class="sc" data-q="4-sonli umumtaʼlim maktabi taraqqiyot mfy, olçazor köçasi 71-uy"><span class="sn">4</span><div><b>4-sonli umumtaʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Taraqqiyot MFY, Olçazor köçasi 71-uy</small></div></div>
+<div class="sc" data-q="5-sonli ayrim fanlar çuqur öqitiladigan maktab çaros köçasi 80-uy"><span class="sn">5</span><div><b>5-sonli ayrim fanlar çuqur öqitiladigan maktab</b><span class="sp">Ixtisoslaşgan</span><small><i class="fa-solid fa-location-dot"></i> Çaros köçasi 80-uy</small></div></div>
+<div class="sc" data-q="6-sonli umumiy örta taʼlim maktabi qöşköpir tumani, ayronköl mahallasi, yoşlik köçasi 79a-uy"><span class="sn">6</span><div><b>6-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Qöşköpir tumani, Ayronköl mahallasi, Yoşlik köçasi 79A-uy</small></div></div>
+<div class="sc" data-q="7-sonli umumtaʼlim maktabi şixmaşhad mahallasi, yangi qoromon köçasi"><span class="sn">7</span><div><b>7-sonli umumtaʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Şixmaşhad mahallasi, Yangi qoromon köçasi</small></div></div>
+<div class="sc" data-q="9-son ayrim fanlar çuqur öqitiladigan maktab dovud mahallasi, zakovat köçasi 1-uy"><span class="sn">8</span><div><b>9-son ayrim fanlar çuqur öqitiladigan maktab</b><span class="sp">Ixtisoslaşgan</span><small><i class="fa-solid fa-location-dot"></i> Dovud mahallasi, Zakovat köçasi 1-uy</small></div></div>
+<div class="sc" data-q="10-sonli umumiy örta taʼlim maktabi kenagas qişloği"><span class="sn">9</span><div><b>10-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Kenagas qişloği</small></div></div>
+<div class="sc" data-q="11-sonli umumiy örta taʼlim maktabi kenagas mahallasi, köçaboğ köçasi 20-a uy"><span class="sn">10</span><div><b>11-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Kenagas mahallasi, Köçaboğ köçasi 20-A uy</small></div></div>
+<div class="sc" data-q="12-sonli umumiy örta taʼlim maktabi şixmaşhad mfy, servikor köçasi 34-uy"><span class="sn">11</span><div><b>12-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Şixmaşhad MFY, Servikor köçasi 34-uy</small></div></div>
+<div class="sc" data-q="13-sonli umumiy örta taʼlim maktabi qöşköpir tumani, şixmaşhad şaharçasi, zarbdor mahallasi, marjon köçasi 6-uy"><span class="sn">12</span><div><b>13-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Qöşköpir tumani, Şixmaşhad şaharçasi, Zarbdor mahallasi, Marjon köçasi 6-uy</small></div></div>
+<div class="sc" data-q="15-sonli umumiy örta taʼlim maktabi xadra qişloği, polvon mfy"><span class="sn">13</span><div><b>15-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Xadra qişloği, Polvon MFY</small></div></div>
+<div class="sc" data-q="16-sonli umumiy örta taʼlim maktabi xadra qişloği"><span class="sn">14</span><div><b>16-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Xadra qişloği</small></div></div>
+<div class="sc" data-q="18-sonli umumtaʼlim maktabi xonobod qişloği, qadriyat mahallasi"><span class="sn">15</span><div><b>18-sonli umumtaʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Xonobod qişloği, Qadriyat mahallasi</small></div></div>
+<div class="sc" data-q="19-sonli umumiy örta taʼlim maktabi xonobod qişloği"><span class="sn">16</span><div><b>19-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Xonobod qişloği</small></div></div>
+<div class="sc" data-q="20-sonli umumiy örta taʼlim maktabi qöşköpir tumani, hayrobod qişloği"><span class="sn">17</span><div><b>20-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Qöşköpir tumani, Hayrobod qişloği</small></div></div>
+<div class="sc" data-q="21-sonli umumiy örta taʼlim maktabi qöşköpir tumani, xayrabod qişloği, könazey mfy, yurt ravnaqi köçasi 63a-uy"><span class="sn">18</span><div><b>21-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Qöşköpir tumani, Xayrabod qişloği, Könazey MFY, Yurt ravnaqi köçasi 63a-uy</small></div></div>
+<div class="sc" data-q="23-sonli umumiy örta taʼlim maktabi örtayop qişloği, adolat mfy, boğbonlar köçasi 31-uy"><span class="sn">19</span><div><b>23-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Örtayop qişloği, Adolat MFY, Boğbonlar köçasi 31-uy</small></div></div>
+<div class="sc" data-q="24-sonli umumiy örta taʼlim maktabi örtayop qişloği"><span class="sn">20</span><div><b>24-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Örtayop qişloği</small></div></div>
+<div class="sc" data-q="25-son örta taʼlim maktabi al-beruniy köçasi 37-uy"><span class="sn">21</span><div><b>25-son örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Al-Beruniy köçasi 37-uy</small></div></div>
+<div class="sc" data-q="26-sonli umumiy örta taʼlim maktabi şix qişloği"><span class="sn">22</span><div><b>26-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Şix qişloği</small></div></div>
+<div class="sc" data-q="27-sonli umumiy örta taʼlim maktabi oşoq-qalʼa mahallasi, oşoq-qalʼa köçasi 64-a uy"><span class="sn">23</span><div><b>27-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Oşoq-qalʼa mahallasi, Oşoq-qalʼa köçasi 64-A uy</small></div></div>
+<div class="sc" data-q="28-son umumtaʼlim maktabi oqdarband qişloq, &quot;ittifoq&quot; mahallasi, yuqori qalʼa 1-berk köça 15-uy"><span class="sn">24</span><div><b>28-son umumtaʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Oqdarband qişloq, "Ittifoq" mahallasi, Yuqori qalʼa 1-berk köça 15-uy</small></div></div>
+<div class="sc" data-q="29-sonli umumiy örta taʼlim maktabi qöşköpir tumani, şix qişloği"><span class="sn">25</span><div><b>29-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Qöşköpir tumani, Şix qişloği</small></div></div>
+<div class="sc" data-q="30-sonli umumiy örta taʼlim maktabi ğozovot qişloği, şerobod mahallasi, çamanzor köçasi 2a-uy"><span class="sn">26</span><div><b>30-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Ğozovot qişloği, Şerobod mahallasi, Çamanzor köçasi 2A-uy</small></div></div>
+<div class="sc" data-q="31-son umumiy örta taʼlim maktabi ğozovot qişloği"><span class="sn">27</span><div><b>31-son umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Ğozovot qişloği</small></div></div>
+<div class="sc" data-q="32-sonli umumiy örta taʼlim maktabi ğozovot qişloği"><span class="sn">28</span><div><b>32-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Ğozovot qişloği</small></div></div>
+<div class="sc" data-q="33-son umumiy örta taʼlim maktabi ğozovot qişloği"><span class="sn">29</span><div><b>33-son umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Ğozovot qişloği</small></div></div>
+<div class="sc" data-q="36-sonli umumiy örta taʼlim maktabi özbekyop qişloği"><span class="sn">30</span><div><b>36-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Özbekyop qişloği</small></div></div>
+<div class="sc" data-q="38-sonli umumiy örta taʼlim maktabi özbekyop qişloği, amirqum mahallasi"><span class="sn">31</span><div><b>38-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Özbekyop qişloği, Amirqum mahallasi</small></div></div>
+<div class="sc" data-q="39-sonli umumiy örta taʼlim maktabi xosiyon qişloği"><span class="sn">32</span><div><b>39-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Xosiyon qişloği</small></div></div>
+<div class="sc" data-q="41-son umumiy örta taʼlim maktabi örtayop qfy, adolat mfy"><span class="sn">33</span><div><b>41-son umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Örtayop QFY, Adolat MFY</small></div></div>
+<div class="sc" data-q="42-son umumiy örta taʼlim maktabi özbekyop qişloği"><span class="sn">34</span><div><b>42-son umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Özbekyop qişloği</small></div></div>
+<div class="sc" data-q="43-son umumiy örta taʼlim maktabi xadra qişloği, polvon mahallasi"><span class="sn">35</span><div><b>43-son umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Xadra qişloği, Polvon mahallasi</small></div></div>
+<div class="sc" data-q="44-sonli umumiy örta taʼlim maktabi xonobod qişloği, köktom mahallasi"><span class="sn">36</span><div><b>44-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Xonobod qişloği, Köktom mahallasi</small></div></div>
+<div class="sc" data-q="45-sonli umumiy örta taʼlim maktabi ğozovot qişloği"><span class="sn">37</span><div><b>45-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Ğozovot qişloği</small></div></div>
+<div class="sc" data-q="46-sonli umumiy örta taʼlim maktabi örtayop qişloği"><span class="sn">38</span><div><b>46-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Örtayop qişloği</small></div></div>
+<div class="sc" data-q="47-son umumiy örta taʼlim maktabi xosiyon qişloği"><span class="sn">39</span><div><b>47-son umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Xosiyon qişloği</small></div></div>
+<div class="sc" data-q="48-son umumiy örta taʼlim maktabi xonobod qişloği"><span class="sn">40</span><div><b>48-son umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Xonobod qişloği</small></div></div>
+<div class="sc" data-q="49-son umumiy örta taʼlim maktabi yoşlik mahallasi, avaz ötar köçasi"><span class="sn">41</span><div><b>49-son umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Yoşlik mahallasi, Avaz Ötar köçasi</small></div></div>
+<div class="sc" data-q="50-sonli umumiy örta taʼlim maktabi baratlar mfy"><span class="sn">42</span><div><b>50-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Baratlar MFY</small></div></div>
+<div class="sc" data-q="51-sonli umumiy örta taʼlim maktabi xosiyon qişloq, tagalak mfy"><span class="sn">43</span><div><b>51-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Xosiyon qişloq, Tagalak MFY</small></div></div>
+<div class="sc" data-q="52-son umumiy örta taʼlim maktabi şixmaşhad şaharçasi"><span class="sn">44</span><div><b>52-son umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Şixmaşhad şaharçasi</small></div></div>
+<div class="sc" data-q="54-sonli umumiy örta taʼlim maktabi yovğir mfy, az-zamaxşariy köçasi 1/15-uy"><span class="sn">45</span><div><b>54-sonli umumiy örta taʼlim maktabi</b><small><i class="fa-solid fa-location-dot"></i> Yovğir MFY, Az-Zamaxşariy köçasi 1/15-uy</small></div></div>
+  </div>
+  <p class="dn" id="sno" style="display:none"><i class="fa-solid fa-circle-info"></i> Hiç narsa topilmadi.</p>
+</section>
+
 <section class="panel">
   <div class="note"><i class="fa-solid fa-lightbulb"></i><div>Öquvçilar sonidan kelib çiqib, maktab maʼmuriyati tomonidan vaqt jadvaliga qöşimça özgartiriş kiritilişi mumkin. Sinovlar yuqori saviyada, xolis va şaffof ötkazilişi uçun maktablarda kompyuterlar, elektr energiyasi va internet uzluksiz işlaşi şart.</div></div>
   <p class="src"><i class="fa-solid fa-file-lines"></i> Asos: Özbekiston Respublikasi Taʼlim va ilm-fan vazirining 2026-yil 15-dekabrdagi 122-sonli buyruği (2-ilova).</p>
@@ -175,6 +235,8 @@ if(today<t0){
   tx.textContent='II çorak ÇSB sinovlari yakunlandi';
 }
 })();
+(function(){var q=document.getElementById('sq'),g=document.getElementById('sg'),no=document.getElementById('sno');if(!q)return;
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),c=0;[].forEach.call(g.children,function(e){var ok=!v||e.getAttribute('data-q').indexOf(v)>-1;e.style.display=ok?'':'none';if(ok)c++});no.style.display=c?'none':'block'})})();
 (function(){var b=document.getElementById('yzTop');function u(){b.classList.toggle('show',(window.pageYOffset||document.documentElement.scrollTop)>350)}
 window.addEventListener('scroll',u,{passive:true});u();
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();
