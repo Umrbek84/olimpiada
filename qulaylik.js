@@ -284,7 +284,7 @@
 
     var btn = document.createElement('a');
     btn.id = 'um-floating-home';
-    btn.href = 'index.html';
+    btn.href = '/';
     btn.setAttribute('aria-label', 'Bosh sahifaga qaytish');
     btn.setAttribute('title', 'umamatov.uz asosiy portaliga qaytish');
     btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>Boş sahifa</span>';
