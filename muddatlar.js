@@ -5,16 +5,18 @@
      nom        – olimpiada / tanlov nomi
      bosqich    – bosqiç (bölmasa "")
      sana       – sahifada körinadigan sana matni
-     boshlanish – taymer sanaydigan vaqt "YYYY-MM-DDTHH:MM"
+     boshlanish – taymer sanaydigan vaqt "YYYY-MM-DDTHH:MM" (Toşkent vaqti)
      tugash     – şu vaqtdan keyin karta avtomatik yaşiriladi
-   Kunlar va taymer brauzerda har soniyada hisoblanadi.
+   Katta raqam – kalendar kunlari (bugundan olimpiada kunigaça).
+   Soat:daqiqa:soniya – boşlaniş vaqtigaça aniq qolgan vaqt.
+   Hammasi Toşkent vaqti (UTC+5) böyiça, brauzerda har soniyada hisoblanadi.
    ===================================================================== */
 (function () {
   'use strict';
 
   var TANLOVLAR = [
     { nom: 'IOAI — Xalqaro sunʼiy intellekt olimpiadasi', bosqich: '1-saralaş (tuman) bosqiçi',
-      sana: '19-dekabr 2026', boshlanish: '2026-12-19T09:00', tugash: '2026-12-19T11:00' },
+      sana: '19-dekabr 2026, soat 08:30', boshlanish: '2026-12-19T08:30', tugash: '2026-12-19T11:00' },
     { nom: 'Muhandislik-ixtiroçilik olimpiadasi', bosqich: '1-(maktab) bosqiçi, 11-sinf',
       sana: '20-dekabrgaça 2026', boshlanish: '2026-12-20T23:59', tugash: '2026-12-20T23:59' },
     { nom: '«Jaloliddin izdoşlari — vatanimiz posbonlari» olimpiadasi', bosqich: '9-sinf, matematika va ingliz tili',
@@ -23,14 +25,16 @@
 
   var KOP = 4; // bir vaqtda nechta karta körinadi
 
+  var TZ = 5 * 3600e3; // Toşkent: UTC+5
   function vaqt(s) {
     var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(s || '');
-    return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null;
+    return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) - TZ) : null;
   }
+  function tsh(d) { return new Date(d.getTime() + TZ); } // UTC getterlari Toşkent vaqtini beradi
   function kunFarq(a, b) {
-    var x = new Date(a.getFullYear(), a.getMonth(), a.getDate());
-    var y = new Date(b.getFullYear(), b.getMonth(), b.getDate());
-    return Math.round((y - x) / 864e5);
+    var x = tsh(a), y = tsh(b);
+    return Math.round((Date.UTC(y.getUTCFullYear(), y.getUTCMonth(), y.getUTCDate()) -
+      Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate())) / 864e5);
   }
   function ikki(n) { return (n < 10 ? '0' : '') + n; }
   function esc(t) {
@@ -83,7 +87,7 @@
       .slice(0, KOP);
 
     var html = '<div class="md-head"><h2 class="md-title"><span class="md-dot" aria-hidden="true"></span>Yaqinlaşayotgan olimpiadalar</h2>' +
-      '<div class="md-today">Bugun: ' + now.getDate() + '-' + OYLAR[now.getMonth()] + ' ' + now.getFullYear() + '</div></div>';
+      '<div class="md-today">Bugun: ' + tsh(now).getUTCDate() + '-' + OYLAR[tsh(now).getUTCMonth()] + ' ' + tsh(now).getUTCFullYear() + '</div></div>';
     if (!royxat.length) {
       html += '<div class="md-empty">Yaqin kunlarda rejalaştirilgan olimpiada yöq.</div>';
     } else {
@@ -117,8 +121,8 @@
         c.textContent = 'bölib ötmoqda';
       } else {
         var s = Math.floor(ms / 1000);
-        d.innerHTML = '<b>' + Math.floor(s / 86400) + '</b><span>kun</span>';
-        c.textContent = ikki(Math.floor(s % 86400 / 3600)) + ' soat  ' + ikki(Math.floor(s % 3600 / 60)) + ' daq  ' + ikki(s % 60) + ' son qoldi';
+        d.innerHTML = kun > 0 ? '<b>' + kun + '</b><span>kun</span>' : '<b>Bugun</b>';
+        c.textContent = ikki(Math.floor(s / 3600)) + ' soat  ' + ikki(Math.floor(s % 3600 / 60)) + ' daq  ' + ikki(s % 60) + ' son qoldi';
       }
       el.className = 'md-card ' + (kun <= 4 ? 'c-shosh' : kun <= 21 ? 'c-yaqin' : 'c-kelgusi');
     });
