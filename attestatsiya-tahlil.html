@@ -185,7 +185,7 @@
       return `<div class="pcard ${idx===2 ? 'latest' : ''}">
         <div class="phead">
           <div><h3>${p.label}</h3><small>${p.sub}</small></div>
-          <span class="pbadge">${idx===2 ? 'Oxirgi yakunlangan' : idx===3 ? 'Davom etmoqda' : (idx+1)+'-davr'}</span>
+          <span class="pbadge">${idx===2 ? 'Oxirgi yakunlangan' : idx===3 ? 'Qarorlar keladi' : (idx+1)+'-davr'}</span>
         </div>
         <div class="pstats">
           <div class="pst"><span>${idx===3 ? 'Ariza bergan' : 'Unikal iştirokçi'}</span><b>${fmt(p.total)}</b></div>
@@ -224,7 +224,7 @@
             <tbody>${rows.map((r, i) => `<tr><td>${i+1}</td><td class="nm">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody>
           </table>
         </div>
-        <p style="color:#64748b;font-size:13px;margin:10px 0 0">* 2026 Kuz davri davom etmoqda: ${fmt(DATA.kuz.total)} nafar ariza bergan (03.10.2026), şulardan ${fmt(DATA.kuz.withBall)} nafariga 15.12.2026 holatida sertifikat berilgan; örtaça ball va toifalar faqat shu sertifikat olganlar böyiça.</p>
+        <p style="color:#64748b;font-size:13px;margin:10px 0 0">* 2026 Kuz: ${fmt(DATA.kuz.total)} nafar ariza bergan (03.10.2026). Sertifikat olgan ${fmt(DATA.kuz.withBall)} nafar (15.12.2026 holati) — örtaça ball va toifalar faqat şular böyiça. Qolganlar sinovdan öta olmagan; ularning qarori alohida keladi, kelgandan söng jadvalga qöşiladi.</p>
       </div>
       <div class="card">
         <h2><i class="fa-solid fa-lightbulb" style="color:#d97706"></i> Asosiy xulosalar (2025 Kuz → 2026 Bahor)</h2>
