@@ -247,4 +247,5 @@ fetch('https://umamatov.goatcounter.com/counter/TOTAL.json',{cache:'no-store'}).
   fetch('counter.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(d.count){e.textContent=d.count;b.style.display='block'}}).catch(function(){})})})();
 </script>
 <script data-goatcounter="https://umamatov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>/* bugungi taşriflar: umamatov.uz */(function(){var n=document.getElementById('gcN');if(!n||!n.parentNode)return;var d=new Date(Date.now()+5*3600*1000).toISOString().slice(0,10);var b=document.createElement('span');b.style.display='none';b.innerHTML=' &nbsp;·&nbsp; Bugun: <b></b>';n.parentNode.appendChild(b);fetch('https://umamatov.goatcounter.com/counter/TOTAL.json?start='+d+'&end='+d,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var c=j.count_unique||j.count;if(c&&c!=='0'){b.lastChild.textContent=c;b.style.display='inline'}}).catch(function(){})})();</script>
 </body></html>
