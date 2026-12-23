@@ -25,6 +25,8 @@
   .hol { font-size: 13px; font-weight: bold; border-radius: 9px; padding: 4px 9px; background: #fde8e8; color: var(--qizil); }
   .b.ochiq .hol { background: #e9f6ee; color: var(--yashil); }
   .vq { font-size: 12.5px; color: var(--xira); flex: 1; }
+  .dg { display: inline-block; font-size: 13px; font-weight: bold; border-radius: 9px; padding: 4px 9px; margin: 0 0 8px; background: #e7f0fc; color: #1a56a8; }
+  .dg.yoq { background: #f1f1f1; color: var(--xira); }
   .tug { font: inherit; font-size: 15px; font-weight: bold; border: 0; border-radius: 11px; padding: 9px 13px; color: #fff; cursor: pointer;
     background: var(--yashil); }
   .tug.yop { background: var(--qizil); }
@@ -103,6 +105,7 @@
       return '<div class="b' + (o ? ' ochiq' : '') + '">' +
         '<div class="ism">' + html(x.ism) + '</div>' +
         '<div class="mf">🏫 ' + html(x.maktab) + ' · 📚 ' + html(x.fan) + '</div>' +
+        (x.diag === undefined ? '' : '<div class="dg' + (x.diag ? '' : ' yoq') + '">🩺 ' + (x.diag ? 'Diagnostika topşirgan · ' + html(x.diag) : 'Diagnostika topşirmagan') + '</div>') +
         '<div class="past"><span class="hol">' + (o ? '🔓 Ruxsat berilgan' : '🔒 Bloklangan') + '</span>' +
         '<span class="vq">🕒 ' + html(x.vaqt) + ' · ' + html(x.soni || 4) + ' marta çiqqan</span>' +
         '<button class="tug' + (o ? ' yop' : '') + '" data-q="' + x.q + '">' + (o ? '🔒 Yopiş' : '🔓 Ruxsat beriş') + '</button></div></div>';
