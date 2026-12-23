@@ -50,6 +50,8 @@
   var API = 'https://script.google.com/macros/s/AKfycbx2nCva-ydRsxzXDgL1phU_h7qY_wasGquKEbTZPuWxkjyELYy1eO7uZmdgcIf85Z0iQQ/exec';
   var tg = window.Telegram && Telegram.WebApp;
   var UQ = new URLSearchParams(location.search), U_ID = UQ.get('u') || '', U_S = UQ.get('s') || '';
+  var DIAG = UQ.get('t') === 'diag';   // diagnostika (attestatsiya.umamatov.uz) bloklanganlari
+  if (DIAG) { document.title = 'Diagnostikada bloklanganlar'; document.querySelector('h1').textContent = '🩺 Diagnostikada bloklanganlar'; }
   if (tg) { tg.ready(); tg.expand(); }
   var $ = function (id) { return document.getElementById(id); };
   function html(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
@@ -67,7 +69,7 @@
     if (!tg || (!tg.initData && !U_S)) {
       $('bosh').innerHTML = '<div class="xato">⚠️ Bu sahifa faqat Telegramdagi @umamatov_uz_bot orqali oçiladi.</div>'; return;
     }
-    soro({ tur: 'bloklar' }).then(function (r) {
+    soro({ tur: DIAG ? 'diagBloklar' : 'bloklar' }).then(function (r) {
       if (!r || !r.ok) throw new Error((r && r.xato) || 'Yuklab bölmadi');
       R = r.r; chiz();
     }).catch(function (x) { $('bosh').innerHTML = '<div class="xato">⚠️ ' + html(x.message || 'Internet bilan boğlanib bölmadi') + '</div>'; });
@@ -123,7 +125,7 @@
     var bajar = function (ha) {
       if (!ha) return;
       b.disabled = true; b.textContent = '⏳';
-      soro({ tur: 'blokRuxsat', q: x.q, ism: x.ism, ruxsat: yangi }).then(function (r) {
+      soro({ tur: DIAG ? 'diagRuxsat' : 'blokRuxsat', q: x.q, ism: x.ism, ruxsat: yangi }).then(function (r) {
         if (!r || !r.ok) throw new Error((r && r.xato) || 'Saqlanmadi');
         x.ruxsat = r.ruxsat;
         if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');

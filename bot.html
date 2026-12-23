@@ -95,9 +95,10 @@
     function adminTugma(bor) {
       if (b !== BOLIM.p) return;
       if (bor && !adminKafel.length) {
+        kafelQosh(['🩺', 'Diagnostikada bloklanganlar', 'Ruxsat beriş va yopiş (faqat admin)', 'bloklar?t=diag', '#fde8e8', 0, 1], 1);
         kafelQosh(['⛔', 'KRS testida bloklanganlar', 'Ruxsat beriş va yopiş (faqat admin)', 'bloklar', '#fde8e8', 0, 1], 1);
         kafelQosh(['🗂️', 'PIN-kodlar jadvali', 'Barça KRS kunlari va PIN-kodlar (faqat admin)', 'pinlar', '#fff4d6', 0, 1], 1);
-        adminKafel = [kafel.children[0], kafel.children[1]];
+        adminKafel = [kafel.children[0], kafel.children[1], kafel.children[2]];
       } else if (!bor && adminKafel.length) {
         adminKafel.forEach(function (a) { a.remove(); }); adminKafel = [];
       }
