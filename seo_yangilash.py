@@ -12,6 +12,7 @@ PAGES = {
  "index.html": ("Umrbek Mamatov taʼlim portali: olimpiada, attestatsiya, tahlil va rasmiy hujjatlar.", False, None),
  "1-chorak-yakunlari.html": ("Qöşköpir tumani maktablarida 1-çorak yakunlari: öquvçilar bilim darajasi tahlili.", True, None),
  "yangi-baholash.html": ("Yangi baholaş tizimi va 1-çorak onlayn ÇSB grafigi.", True, None),
+ "2027-yil-nomi.html": ("Prezident Şavkat Mirziyoyev 2027-yilni «Sifatli taʼlim va ilğor ilm-fan yili» deb eʼlon qilişni taklif etdi.", True, "assets/yangilik/2027-yil-nomi.jpg"),
  "farmon-265.html": ("Prezidentning 2026-yil 10-dekabrdagi PF–265-son Farmoni: milliy sertifikat uçun 50 foiz ustama, «Etakçi öqituvçi» mukofoti, vauçer asosida malaka oşiriş va maktablarni baholaş.", True, "assets/yangilik/farmon-265.jpg"),
  "musiqa-ustama.html": ("Musiqa öqituvçilari uçun 20 foizgaça ustama: VMning 617-son qarori.", True, "assets/yangilik/musiqa-darsi.jpg"),
  "goliblar-geografiya.html": ("Xorazm viloyati hududiy bosqiçi, geografiya: Matkarimov Dostonbek 3-örin.", True, "assets/yangilik/geografiya-3-orin.jpg"),
