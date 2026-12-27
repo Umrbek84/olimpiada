@@ -2662,6 +2662,13 @@
             .yn-body{padding:16px 18px}.yn-body time{font-size:14px;color:var(--mg-muted)}
             .yn-body h3{font-size:21px;line-height:1.25;margin:4px 0 6px;color:var(--mg-text-dark)}
             .yn-body p{font-size:17px;line-height:1.4;margin:0 0 8px}.yn-more{color:var(--mg-primary);font-weight:700}
+            #yangiliklar{scroll-margin-top:90px}
+            .yn-card[hidden]{display:none}
+            .yn-pages{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+            .yn-pages[hidden]{display:none}
+            .yn-pages button{min-width:44px;height:44px;padding:0 12px;border:1px solid var(--mg-border);border-radius:10px;background:var(--mg-surface);color:var(--mg-text-dark);font-size:18px;font-weight:700;cursor:pointer}
+            .yn-pages button[aria-current="page"]{background:var(--mg-primary);border-color:var(--mg-primary);color:#fff}
+            .yn-pages button:disabled{opacity:.4;cursor:default}
             @media(max-width:640px){.yn-card{grid-template-columns:1fr}.yn-card img{height:auto;aspect-ratio:16/9}}
           </style>
           <div class="mg-sec-head">
@@ -2777,6 +2784,49 @@
               </div>
             </a>
           </div>
+          <nav class="yn-pages" aria-label="Yangiliklar varaqlari" hidden></nav>
+          <script>
+          /* Yangiliklar 5 tadan varaqlanadi. Yangi karta röyxat boşiga qöşilsa, varaqlar özi qayta hisoblanadi. */
+          (function(){
+            var SON = 5;
+            var bolim = document.getElementById('yangiliklar');
+            var kartalar = bolim.querySelectorAll('.yn-card');
+            var nav = bolim.querySelector('.yn-pages');
+            var jami = Math.ceil(kartalar.length / SON);
+            if (jami < 2) return;
+            function tugma(yozuv, varaq, nom){
+              var b = document.createElement('button');
+              b.type = 'button'; b.textContent = yozuv; b.setAttribute('data-varaq', varaq);
+              if (nom) b.setAttribute('aria-label', nom);
+              nav.appendChild(b); return b;
+            }
+            var oldingi = tugma('‹', 0, 'Oldingi varaq');
+            var raqamlar = [];
+            for (var i = 1; i <= jami; i++) raqamlar.push(tugma(String(i), i, i + '-varaq'));
+            var keyingi = tugma('›', 0, 'Keyingi varaq');
+            var joriy = 1;
+            function korsat(n){
+              joriy = Math.min(Math.max(n, 1), jami);
+              for (var k = 0; k < kartalar.length; k++) kartalar[k].hidden = Math.floor(k / SON) !== joriy - 1;
+              raqamlar.forEach(function(b, j){
+                if (j === joriy - 1) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+              });
+              oldingi.disabled = joriy === 1; keyingi.disabled = joriy === jami;
+              try { sessionStorage.setItem('ynVaraq', joriy); } catch (e) {}
+            }
+            nav.addEventListener('click', function(e){
+              var b = e.target.closest('button'); if (!b) return;
+              korsat(b === oldingi ? joriy - 1 : b === keyingi ? joriy + 1 : +b.getAttribute('data-varaq'));
+              bolim.scrollIntoView({behavior: 'smooth', block: 'start'});
+            });
+            var saqlangan = 1;
+            try {
+              var t = performance.getEntriesByType('navigation')[0];
+              if (t && t.type === 'back_forward') saqlangan = +sessionStorage.getItem('ynVaraq') || 1;
+            } catch (e) {}
+            nav.hidden = false; korsat(saqlangan);
+          })();
+          </script>
         </section>
 
         <!-- 5. TWO-COLUMN FEATURE PROMO CARDS -->
