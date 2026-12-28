@@ -165,7 +165,36 @@ return `<div class="card"><table><thead><tr><th>№</th><th>Maktab</th><th class
 function fans(){return '<div class="svg">'+G.map(g=>{const x=V.filter(p=>p.fan===g.fan&&p.s===g.s&&p.v),best=x.length?Math.min(...x.map(p=>p.v)):0;
 const line=(t,v)=>v?`<p><span>${t}</span><b>${v}</b></p>`:'';
 return `<div class="fg" style="${col(g.fan)}"><h3><i class="fa-solid ${ico(g.fan)}"></i> ${esc(g.fan)} · ${g.s}-sinf</h3>${line('Viloyat qatnaşçilari',g.n)}${line('Tumanimizdan',g.v)}${line('Eng yaxşi örnimiz',best)}${line('Tuman örtaça bali',num(g.avg))}${line('Örtaça ball böyiça örnimiz',g.rank)}${line('3-örin bali',num(g.third))}${g.avg&&g.third?`<div class="bar" title="Örtaça ball / 3-örin bali"><i style="width:${Math.min(100,g.avg/g.third*100)}%"></i></div>`:''}</div>`}).join('')+'</div>'}
-const TB=[['trophy','Sovrindorlar',()=>chips()+'<div class="svg">'+S.map(card).join('')+'</div>'],['id-card','Viloyat qatnaşçilari ('+V.length+')',list],['users','Tuman ğoliblari ('+P.length+')',list],['school','Maktablar kesimida',schools],['book','Fanlar kesimida',fans]];
+const TB=[['trophy','Sovrindorlar',()=>chips()+'<div class="svg">'+S.map(card).join('')+'</div>'],['id-card','Viloyat qatnaşçilari ('+V.length+')',list],['users','Tuman ğoliblari ('+P.length+')',list],['school','Maktablar kesimida',schools],['book','Fanlar kesimida',fans],['chart-simple','Tuman bosqiçi tahlili',()=>tuman()]];
+/* ---- Tuman bosqiçi tahlili (tuman-2025.json) ---- */
+let TD=null,sub=0,lim=100;const Q={q:'',fan:'',s:'',m:''};
+const avg=a=>a.length?num((a.reduce((s,r)=>s+r[4],0)/a.length).toFixed(1)):'';
+const wrap=(h,b)=>`<div class="card" style="overflow-x:auto"><table><thead><tr>${h}</tr></thead><tbody>${b}</tbody></table></div>`;
+const md3=m=>m.map(n=>`<td class="n">${n||''}</td>`).join('');
+const cmpW=(a,b)=>b.md[0]-a.md[0]||b.md[1]-a.md[1]||b.md[2]-a.md[2];
+const medalW=a=>[1,2,3].map(p=>a.filter(w=>w.p===p).length);
+function tFan(){const sn=[9,10,11];
+return wrap('<th>Sinf</th><th class="n">Qatnaşçilar</th><th class="n">Fanlar</th><th class="n">Sovrindorlar</th>',sn.map(s=>{const a=TD.rows.filter(r=>r[1]===s);return `<tr><td><b>${s}-sinf</b></td><td class="n">${a.length}</td><td class="n">${new Set(a.map(r=>r[0])).size}</td><td class="n">${TD.W.filter(w=>w.s===s).length}</td></tr>`}).join(''))
++'<div class="svg">'+TD.fans.map((f,i)=>`<div class="fg" style="${col(f)}"><h3><i class="fa-solid ${ico(f)}"></i> ${esc(f)}</h3>`+sn.map(s=>{const a=TD.rows.filter(r=>r[0]===i&&r[1]===s);if(!a.length)return '';const w=TD.W.find(w=>w.fan===f&&w.s===s&&w.p===1);
+return `<p><span><b>${s}-sinf</b> · ${a.length} qatnaşçi</span><span>örtaça <b>${avg(a)}</b> · eng yuqori <b>${num(Math.max(...a.map(r=>r[4])))}</b></span></p>${w?`<p><span>🥇 ${esc(w.f)}</span><b>${esc(w.m)}</b></p>`:''}`}).join('')+'</div>').join('')+'</div>'}
+function tSch(){const a=TD.schs.map((m,i)=>{const x=TD.rows.filter(r=>r[2]===i),md=medalW(TD.W.filter(w=>w.m===m));return{m,x,md,av:x.reduce((s,r)=>s+r[4],0)/(x.length||1)}}).sort((a,b)=>cmpW(a,b)||b.av-a.av);
+return wrap('<th>Örin</th><th>Taʼlim muassasasi</th><th class="n">Qatnaşçilar</th><th class="n">Örtaça ball</th><th class="n">🥇</th><th class="n">🥈</th><th class="n">🥉</th><th class="n">Jami</th>',a.map((r,i)=>`<tr class="${r.md[0]?'g1':r.md[1]+r.md[2]?'g3':''}"><td>${i+1}</td><td><b>${esc(r.m)}</b></td><td class="n">${r.x.length}</td><td class="n">${avg(r.x)}</td>${md3(r.md)}<td class="n"><b>${r.md[0]+r.md[1]+r.md[2]||''}</b></td></tr>`).join(''))
++'<p>Tartib: avval 1-, 2-, 3-örinlar soni, söng örtaça ball böyiça.</p>'}
+function tTea(){const g={};TD.W.forEach(w=>{if(w.u)(g[w.u]=g[w.u]||[]).push(w)});
+const a=Object.entries(g).map(([u,x])=>({u,x,md:medalW(x)})).sort((a,b)=>cmpW(a,b)||a.u.localeCompare(b.u));
+const j=(x,k)=>[...new Set(x.map(w=>w[k]))].map(esc).join(', ');
+return wrap('<th>Örin</th><th>Öqituvçi</th><th>Taʼlim muassasasi</th><th>Fan</th><th class="n">🥇</th><th class="n">🥈</th><th class="n">🥉</th><th class="n">Jami</th>',a.map((r,i)=>`<tr class="${r.md[0]?'g1':'g3'}"><td>${i+1}</td><td><b>${esc(r.u)}</b></td><td>${j(r.x,'m')}</td><td>${j(r.x,'fan')}</td>${md3(r.md)}<td class="n"><b>${r.x.length}</b></td></tr>`).join(''))
++'<p>Reyting sovrindor öquvçilarning öqituvçilari böyiça tuzilgan.</p>'}
+function tAll(){const sel=(k,t,o)=>`<select data-t="${k}"><option value="">${t}</option>${o.map(([v,n])=>`<option value="${v}" ${Q[k]===String(v)?'selected':''}>${esc(n)}</option>`).join('')}</select>`;
+return `<div class="card"><div class="ctl"><input data-t="q" placeholder="Öquvçi ismi" value="${esc(Q.q)}">${sel('fan','Barça fanlar',TD.fans.map((f,i)=>[i,f]))}${sel('s','Barça sinflar',[9,10,11].map(s=>[s,s+'-sinf']))}${sel('m','Barça maktablar',TD.schs.map((m,i)=>[i,m]))}</div></div><div id="tl"></div>`}
+function tRows(){const q=Q.q.toLowerCase();const a=TD.rows.filter(r=>(!q||r[3].toLowerCase().includes(q))&&(Q.fan===''||r[0]==Q.fan)&&(Q.s===''||r[1]==Q.s)&&(Q.m===''||r[2]==Q.m));
+$('tl').innerHTML=`<p><b>${a.length}</b> ta natija</p>`+wrap('<th>№</th><th>Öquvçi</th><th>Taʼlim muassasasi</th><th>Fan</th><th class="n">Sinf</th><th class="n">Ball</th><th class="n">Örin</th>',a.slice(0,lim).map((r,i)=>`<tr class="${r[5]===1?'g1':r[5]&&r[5]<4?'g3':''}"><td>${i+1}</td><td><b>${esc(r[3])}</b></td><td>${esc(TD.schs[r[2]])}</td><td>${esc(TD.fans[r[0]])}</td><td class="n">${r[1]}</td><td class="n">${r[4]?num(r[4]):''}</td><td class="n">${r[5]||''}</td></tr>`).join(''))+(a.length>lim?'<div class="tabs"><button data-more="1">Yana körsatiş</button></div>':'')}
+const SUB=[['book','Fanlar va sinflar',tFan],['school','Maktablar reytingi',tSch],['chalkboard-user','Öqituvçilar reytingi',tTea],['list-ol','Barça qatnaşçilar',tAll]];
+function tDraw(){$('tu').innerHTML=`<div class="tabs">${SUB.map((t,i)=>`<button data-sub="${i}" class="${i===sub?'on':''}"><i class="fa-solid fa-${t[0]}"></i> ${t[1]}</button>`).join('')}</div>`+SUB[sub][2]();if(sub===3)tRows()}
+function tuman(){if(TD){setTimeout(tDraw);}else fetch('tuman-2025.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{TD=d;if($('tu'))tDraw()}).catch(()=>{if($('tu'))$('tu').innerHTML='<p>Maʼlumot yuklanmadi. Sahifani yangilang.</p>'});
+return '<div id="tu"><p>Yuklanmoqda…</p></div>'}
+$('view').addEventListener('click',e=>{const b=e.target.closest('[data-sub],[data-more]');if(!b)return;if(b.dataset.more){lim+=200;tRows()}else{sub=+b.dataset.sub;lim=100;tDraw()}});
+$('view').addEventListener('input',e=>{const k=e.target.dataset.t;if(k){Q[k]=e.target.value;lim=100;tRows()}});
 function show(i){cur=i;Object.assign(F,{q:'',fan:'',s:'',m:''});[...$('tabs').children].forEach((x,j)=>x.className=i===j?'on':'');$('view').innerHTML=TB[i][2]();if(i===1||i===2)rows()}
 TB.forEach((t,i)=>{const x=document.createElement('button');x.innerHTML=`<i class="fa-solid fa-${t[0]}"></i> ${t[1]}`;x.onclick=()=>show(i);$('tabs').appendChild(x)});
 $('view').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){F[k]=e.target.value;rows()}});
