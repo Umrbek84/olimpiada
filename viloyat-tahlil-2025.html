@@ -64,6 +64,38 @@
   .p small { display:block; color:#475569; }
   .med.m2 { background:#64748b; color:#fff; }
   .sec { font-size:1.35rem; color:var(--navy); margin:4px 0 14px; }
+
+.svg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin-top:16px}
+.svc{display:flex;flex-direction:column;gap:9px;background:#fff;border:1px solid #e2e8f0;border-left:6px solid #d4a017;border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(15,23,42,.07);box-sizing:border-box;min-width:0}
+.svc.r2{border-left-color:#8a94a6}.svc.r3{border-left-color:#c27a2c}
+.svc-t{display:flex;align-items:center;gap:8px}
+.svc-no{background:#0f172a;color:#fff;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800}
+.svc-bl{margin-left:auto;display:inline-flex;flex-direction:column;align-items:center;background:linear-gradient(135deg,#fef3c7,#fde68a);border:1px solid #fcd34d;border-radius:10px;padding:4px 11px;line-height:1}
+.svc-bl b{font-size:18px;font-weight:900;color:#78350f}.svc-bl small{font-size:9px;font-weight:800;color:#92400e;text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.svc-fan{align-self:flex-start;background:#fffbeb;border:1px solid #fde68a;color:#b45309;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+.svc-fan i{margin-right:6px}
+.svc-p{display:flex;align-items:center;gap:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px}
+.svc-ph{width:72px;height:94px;object-fit:cover;border-radius:10px;border:2px solid #f0d58a;flex:none;background:#eef2f8}
+.svc-ph.no{display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:1.8rem}
+.svc-nm{font-size:16px;font-weight:800;color:#0f172a;line-height:1.3;overflow-wrap:anywhere}
+.svc-sc{align-self:flex-start;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700}
+.svc-sc .l{color:#60a5fa;font-size:11px;font-weight:600;text-transform:uppercase}
+.svc-bx,.svc-us,.svc-dt{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 11px;font-size:13px;color:#334155;line-height:1.4}
+.svc .l{font-weight:700;color:#64748b}
+.svc-us b{color:#0f172a}
+.svc-rk{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.svc-rk span{border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.svc-rk .a{background:#fffbeb;border:1.5px solid #fde68a;color:#92400e}
+.svc-rk .b{background:#f0fdf4;border:1.5px solid #bbf7d0;color:#166534}
+.svc-dt .nw{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:6px;padding:2px 7px;font-size:10px;font-weight:800;margin-left:8px}
+
+.svs3{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.svs3 span{border-radius:999px;padding:8px 16px;font-weight:700;color:#fff}.svs3 b{font-size:1.15em}.svs3 .m1,.mdl.m1{background:linear-gradient(135deg,#f6d37a,#b8860b);color:#3a2800}.svs3 .m2,.mdl.m2{background:linear-gradient(135deg,#e5e9ef,#8a94a6);color:#1f2937}.svs3 .m3,.mdl.m3{background:linear-gradient(135deg,#e29a52,#a85f1a)}.svs3 .mt{background:var(--navy)}
+.mdl{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;color:#fff}
+.svs3 .mt{background:#0f2a5c}.svs3{margin:0 0 4px}
+.svg{margin-bottom:22px}
+.vw{display:flex;gap:8px;margin-bottom:12px}.vw button{border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer}.vw button.on{background:#0f2a5c;color:#fff}
+.tabs button i,.vw button i{margin-right:6px}
+.kpi small i{margin-right:6px;color:#b45309}
 </style>
 <script src="tgorqaga.js" defer></script>
 </head>
@@ -91,22 +123,35 @@ const med=o=>`<span class="med m${o}">${o}-örin</span>`;
 const uniq=k=>[...new Set(P.map(p=>p[k]))].sort((a,b)=>String(a).localeCompare(String(b),'uz',{numeric:true}));
 const medals=a=>[1,2,3].map(o=>a.filter(x=>x.o===o).length);
 const [g,k,b]=medals(S);
-$('kpi').innerHTML=[['Tuman bosqiçi ğoliblari',P.length,'örin'],['Qatnaşgan fanlar',uniq('fan').length,'fan böyiça'],
-['Maktablar',uniq('m').length,'taʼlim muassasasi'],['Viloyat sovrindorlari',S.length,`1-örin: ${g} · 2-örin: ${k} · 3-örin: ${b}`]]
+$('kpi').innerHTML=[['<i class="fa-solid fa-users"></i>Tuman bosqiçi ğoliblari',P.length,'örin'],['<i class="fa-solid fa-book"></i>Qatnaşgan fanlar',uniq('fan').length,'fan böyiça'],
+['<i class="fa-solid fa-school"></i>Maktablar',uniq('m').length,'taʼlim muassasasi'],['<i class="fa-solid fa-trophy"></i>Viloyat sovrindorlari',S.length,`1-örin: ${g} · 2-örin: ${k} · 3-örin: ${b}`]]
 .map(x=>`<div class="kpi"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
-function sov(){return '<h2 class="sec">Viloyat bosqiçi sovrindorlari</h2><div class="cards">'+S.map(p=>`<div class="p"><div class="ph">${img(p)}</div>${med(p.o)}<b>${esc(p.f)}</b><small>${esc(p.fan)} · ${p.s}-sinf</small><small>${esc(p.m)}</small>${p.u?`<small>Ustoz: ${esc(p.u)}</small>`:''}</div>`).join('')+'</div>'}
-const F={q:'',fan:'',s:'',m:''};
+const FIC={Matematika:'fa-square-root-variable',Fizika:'fa-atom',Kimyo:'fa-flask',Biologiya:'fa-dna',Informatika:'fa-laptop-code',Tarix:'fa-landmark',Geografiya:'fa-earth-asia',Huquq:'fa-scale-balanced','Ona tili':'fa-book-open','Özbek tili':'fa-book-open','Ingliz tili':'fa-language','Nemis tili':'fa-language','Fransuz tili':'fa-language','Rus tili':'fa-language'};
+const RK={I:1,II:2,III:3};
+function card(c,i){const r=c.o||0;return `<div class="svc r${r}"><div class="svc-t"><span class="svc-no">№ ${i+1}</span>${r?`<span class="mdl m${r}"><i class="fa-solid fa-medal"></i> ${r}-örin</span>`:''}${c.b?`<span class="svc-bl"><b>${num(c.b)}</b><small>tuman bali</small></span>`:''}</div>
+<div class="svc-fan"><i class="fa-solid ${FIC[c.fan]||'fa-book-open'}"></i> ${esc(c.fan)} · ${c.s}-sinf</div>
+<div class="svc-p">${c.r?`<img class="svc-ph" alt="" loading="lazy" src="${esc(c.r)}">`:'<span class="svc-ph no"><i class="fa-solid fa-user-graduate"></i></span>'}<div class="svc-nm">${esc(c.f)}</div></div>
+<div class="svc-sc"><span class="l">Maktab:</span> <b>${esc(c.m)}</b></div>
+${c.u?`<div class="svc-us"><span class="l">Ustoz:</span> <b>${esc(c.u)}</b></div>`:''}
+<div class="svc-rk">${c.t?`<span class="a">Tumanda: <b>${c.t}</b></span>`:''}${c.v?`<span class="b">Viloyatda: <b>${c.v}</b></span>`:''}</div></div>`}
+function sov(){const m=medals(S);return `<div class="svs3">${[1,2,3].map(o=>`<span class="m${o}"><i class="fa-solid fa-medal"></i> ${o}-örin: <b>${m[o-1]}</b></span>`).join('')}<span class="mt"><i class="fa-solid fa-award"></i> Jami: <b>${S.length}</b></span></div><div class="svg">`+S.map((w,i)=>{
+ const d=P.find(p=>p.f===w.f&&p.fan===w.fan&&p.s===w.s), o=d?null:P.find(p=>p.f===w.f);
+ return card({...w,v:w.o+'-örin',b:d?d.b:0,u:d?d.u:w.u,t:d?RK[d.o]+'-örin':o?RK[o.o]+'-örin ('+o.fan+')':''},i)}).join('')+'</div>'}
+const F={q:'',fan:'',s:'',m:''};let VW='k';
 function rows(){const q=F.q.toLowerCase();
  const a=P.filter(p=>(!q||(p.f+' '+p.u).toLowerCase().includes(q))&&(!F.fan||p.fan===F.fan)&&(!F.s||p.s==F.s)&&(!F.m||p.m===F.m));
- $('tb').innerHTML=a.map((p,i)=>`<tr><td>${i+1}</td><td><span class="mini">${img(p)}</span></td><td><b>${esc(p.f)}</b></td><td>${esc(p.m)}</td><td>${esc(p.fan)}</td><td class="n">${p.s}</td><td class="n">${num(p.b)}</td><td>${p.o}</td><td>${(p.v||[]).map(v=>typeof v==='number'?med(v):`<span class="med m${parseInt(v)}">${parseInt(v)}-örin</span> ${esc(v.slice(2))}`).join(' ')}</td><td>${esc(p.u)}</td></tr>`).join('')||'<tr><td colspan="10">Hech narsa topilmadi</td></tr>';}
+ if(VW==='k'){$('tb').innerHTML=a.map((p,i)=>{const w=p.v&&typeof p.v[0]==='number'?p.v[0]+'-örin':p.v?p.v[0]:'';return card({f:p.f,m:p.m,fan:p.fan,s:p.s,r:p.r,u:p.u,b:p.b,o:RK[p.o],t:RK[p.o]+'-örin',v:w},i)}).join('')||'<p>Hech narsa topilmadi</p>';return}
+ $('tb').innerHTML=a.map((p,i)=>`<tr><td>${i+1}</td><td><span class="mini">${img(p)}</span></td><td><b>${esc(p.f)}</b></td><td>${esc(p.m)}</td><td>${esc(p.fan)}</td><td class="n">${p.s}</td><td class="n">${num(p.b)}</td><td>${p.o}</td><td>${(p.v||[]).map(v=>typeof v==='number'?med(v):`<span class="med m${parseInt(v)}">${parseInt(v)}-örin</span> ${esc(v.slice(2))}`).join(' ')}</td><td>${esc(p.u)}</td></tr>`).join('')||'<tr><td colspan="10">Hech narsa topilmadi</td></tr>';
+}
 function list(){const sel=(k,t)=>`<select data-k="${k}"><option value="">${t}</option>${uniq(k).map(v=>`<option value="${esc(v)}" ${F[k]==v?'selected':''}>${k==='s'?v+'-sinf':esc(v)}</option>`).join('')}</select>`;
- return `<div class="card"><div class="ctl"><input data-k="q" placeholder="Öquvçi yoki ustoz ismi" value="${esc(F.q)}">${sel('fan','Barça fanlar')}${sel('s','Barça sinflar')}${sel('m','Barça maktablar')}</div><table><thead><tr><th>№</th><th>Rasm</th><th>Öquvçi</th><th>Maktab</th><th>Fan</th><th class="n">Sinf</th><th class="n">Tuman bali</th><th>Tuman örni</th><th>Viloyat</th><th>Ustoz</th></tr></thead><tbody id="tb"></tbody></table></div>`}
+ return `<div class="vw"><button data-w="k" class="${VW==='k'?'on':''}"><i class="fa-solid fa-id-card"></i> Kartoçkalar</button><button data-w="j" class="${VW==='j'?'on':''}"><i class="fa-solid fa-table"></i> Jadval</button></div><div class="card"><div class="ctl"><input data-k="q" placeholder="Öquvçi yoki ustoz ismi" value="${esc(F.q)}">${sel('fan','Barça fanlar')}${sel('s','Barça sinflar')}${sel('m','Barça maktablar')}</div>${VW==='k'?'</div><div class="svg" id="tb"></div>':`<table><thead><tr><th>№</th><th>Rasm</th><th>Öquvçi</th><th>Maktab</th><th>Fan</th><th class="n">Sinf</th><th class="n">Tuman bali</th><th>Tuman örni</th><th>Viloyat</th><th>Ustoz</th></tr></thead><tbody id="tb"></tbody></table></div>`}`}
 function group(key,title,ball){const a=uniq(key).map(v=>{const x=P.filter(p=>p[key]===v),w=S.filter(p=>p[key]===v);return{v,x,w,md:medals(w)}});
  a.sort((p,q)=>q.w.length-p.w.length||q.x.length-p.x.length);
  return `<div class="card"><table><thead><tr><th>№</th><th>${title}</th><th class="n">Tuman örinlari</th><th class="n">I</th><th class="n">II</th><th class="n">III</th>${ball?'<th class="n">Örtaça tuman bali</th><th class="n">Eng yuqori ball</th>':''}<th class="n">Viloyat: 1</th><th class="n">Viloyat: 2</th><th class="n">Viloyat: 3</th></tr></thead><tbody>`+a.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.v)}</b></td><td class="n">${r.x.length}</td>${['I','II','III'].map(o=>`<td class="n">${r.x.filter(p=>p.o===o).length||''}</td>`).join('')}${ball?`<td class="n">${num((r.x.reduce((s,p)=>s+p.b,0)/r.x.length).toFixed(1))}</td><td class="n">${num(Math.max(...r.x.map(p=>p.b)))}</td>`:''}${r.md.map(n=>`<td class="n">${n||''}</td>`).join('')}</tr>`).join('')+'</tbody></table></div>'}
-const T=[['Sovrindorlar',sov],['Tuman ğoliblari ('+P.length+')',list],['Maktablar kesimida',()=>group('m','Maktab')],['Fanlar kesimida',()=>group('fan','Fan',1)]];
+const T=[['<i class="fa-solid fa-trophy"></i> Sovrindorlar',sov],['<i class="fa-solid fa-users"></i> Tuman ğoliblari ('+P.length+')',list],['<i class="fa-solid fa-school"></i> Maktablar kesimida',()=>group('m','Maktab')],['<i class="fa-solid fa-book"></i> Fanlar kesimida',()=>group('fan','Fan',1)]];
 function show(i){[...$('tabs').children].forEach((x,j)=>x.className=i===j?'on':'');$('view').innerHTML=T[i][1]();if(i===1)rows();}
-T.forEach((t,i)=>{const x=document.createElement('button');x.textContent=t[0];x.onclick=()=>show(i);$('tabs').appendChild(x)});
+T.forEach((t,i)=>{const x=document.createElement('button');x.innerHTML=t[0];x.onclick=()=>show(i);$('tabs').appendChild(x)});
+$('view').addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(w){VW=w.dataset.w;$('view').innerHTML=list();rows()}});
 $('view').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){F[k]=e.target.value;rows()}});
 show(0);
 </script>
