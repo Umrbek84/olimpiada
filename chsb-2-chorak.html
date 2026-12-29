@@ -241,11 +241,7 @@ q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),c=0;[].
 (function(){var b=document.getElementById('yzTop');function u(){b.classList.toggle('show',(window.pageYOffset||document.documentElement.scrollTop)>350)}
 window.addEventListener('scroll',u,{passive:true});u();
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();
-(function(){var e=document.getElementById('gcN'),b=document.getElementById('gcBar');
-try{var c0=localStorage.getItem('gcN');if(c0){e.textContent=c0;b.style.display='block'}}catch(x){}
-fetch('https://umamatov.goatcounter.com/counter/TOTAL.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){var c=d.count_unique||d.count;if(c&&c!=='0'){e.textContent=c;b.style.display='block';try{localStorage.setItem('gcN',c)}catch(x){}}}).catch(function(){
-  fetch('counter.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(d.count){e.textContent=d.count;b.style.display='block'}}).catch(function(){})})})();
 </script>
 <script data-goatcounter="https://umamatov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>/* bugungi taşriflar: umamatov.uz */(function(){var n=document.getElementById('gcN');if(!n||!n.parentNode)return;var d=new Date(Date.now()+5*3600*1000).toISOString().slice(0,10);var b=document.createElement('span');b.style.display='none';b.innerHTML=' &nbsp;·&nbsp; Bugun: <b></b>';n.parentNode.appendChild(b);fetch('https://umamatov.goatcounter.com/counter/TOTAL.json?start='+d+'&end='+d,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var c=j.count_unique||j.count;if(c&&c!=='0'){b.lastChild.textContent=c;b.style.display='inline'}}).catch(function(){})})();</script>
+<script src="/hisoblagich.js?v=1"></script>
 </body></html>
