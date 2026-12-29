@@ -27,14 +27,27 @@
     return fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); });
   }
 
+  var bugun = 0;
+  function showToday(s) {
+    var n = num(s);
+    if (n <= bugun) return;
+    bugun = n;
+    today.lastChild.textContent = s;
+    today.style.display = 'inline';
+  }
+
   function yangila() {
-    get('/counter.json?t=' + Date.now()).then(function (d) { show(d.count); }).catch(function () {});
-    get(API).then(function (d) { show(d.count_unique || d.count); }).catch(function () {});
-    /* bugun (Toşkent vaqti). "end" berilmaydi: end=bugun bolsa javob doim 0 boladi */
+    /* bugun (Toşkent vaqti) */
     var day = new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(0, 10);
+    /* zaxira fayl: GoatCounter ayrim telefonlarda oçilmaydi */
+    get('/counter.json?t=' + Date.now()).then(function (d) {
+      show(d.count);
+      if (d.day === day) showToday(d.today);
+    }).catch(function () {});
+    get(API).then(function (d) { show(d.count_unique || d.count); }).catch(function () {});
+    /* "end" berilmaydi: end=bugun bolsa javob doim 0 boladi */
     get(API + '?start=' + day).then(function (j) {
-      var c = j.count_unique || j.count;
-      if (num(c)) { today.lastChild.textContent = c; today.style.display = 'inline'; }
+      showToday(j.count_unique || j.count);
     }).catch(function () {});
   }
 

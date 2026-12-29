@@ -12,10 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: GoatCounter umumiy sonini olish
         run: |
-          J=$(curl -fsS https://umamatov.goatcounter.com/counter/TOTAL.json)
-          N=$(echo "$J" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('count_unique') or d.get('count'))")
-          if [ -n "$N" ] && [ "$N" != "0" ] && [ "$N" != "None" ]; then
-            printf '{"count":"%s","updated":"%s"}\n' "$N" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > counter.json
+          B=https://umamatov.goatcounter.com/counter/TOTAL.json
+          DAY=$(TZ=Asia/Tashkent date +%F)
+          J=$(curl -fsS "$B")
+          N=$(echo "$J" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('count_unique') or d.get('count') or '')")
+          T=$(curl -fsS "$B?start=$DAY" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('count_unique') or d.get('count') or '')" || true)
+          if [ -n "$N" ] && [ "$N" != "0" ]; then
+            printf '{"count":"%s","today":"%s","day":"%s","updated":"%s"}\n' "$N" "$T" "$DAY" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > counter.json
           fi
       - name: Yozib qoyish
         run: |
