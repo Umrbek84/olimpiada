@@ -12,6 +12,7 @@ PAGES = {
  "index.html": ("Umrbek Mamatov taʼlim portali: olimpiada, attestatsiya, tahlil va rasmiy hujjatlar.", False, None),
  "1-chorak-yakunlari.html": ("Qöşköpir tumani maktablarida 1-çorak yakunlari: öquvçilar bilim darajasi tahlili.", True, None),
  "yangi-baholash.html": ("Yangi baholaş tizimi va 1-çorak onlayn ÇSB grafigi.", True, None),
+ "byudjet-2027.html": ("Taʼlim va ilm-fan vazirligiga ajratilgan mablağlar: darsliklar, boğçalar, tögaraklar, kompyuter sinflari va kontrakt yengilliklari.", True, "assets/yangilik/byudjet-2027.jpg"),
  "xorijiy-otm-rektorlar.html": ("Prezidentga taqdim etilgan takliflar: xorijiy filiallarga kompensatsiya, 1500 ta davlat granti, yangi adabiyotlar va rektorlar uçun KPI.", True, "assets/yangilik/xorijiy-otm-rektorlar.jpg"),
  "malaka-kurslari-masofaviy.html": ("2027-yil yanvarida rejalaştirilgan pedagoglar malaka oşiriş kurslari vaqtinça masofaviy şaklda ötkaziladi.", True, "assets/yangilik/malaka-kurslari-masofaviy.jpg"),
  "texnikumga-otish.html": ("10-sinf öquvçilari öqişini texnikumga köçiriş uçun 28-dekabrdan 17-yanvargaça ariza topşirişi mumkin.", True, "assets/yangilik/texnikumga-otish.jpg"),
