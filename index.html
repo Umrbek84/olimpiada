@@ -2261,7 +2261,7 @@
     }
   </style>
   <style id="qalpoq">
-    /* Qiş mavsumi: «u» harfi katta va qalpoq kiygan. 2027-yil 10-yanvardan keyin qalpoq va katta «u» avtomat o'chadi, galichka SVG chiqmaydi, oddiy «umamatov.uz» qoladi. */
+    /* Qiş mavsumi: «u» harfi katta va qalpoq kiygan. 2027-yil 4-yanvar 09:00 dan keyin qalpoq va katta «u» avtomat o'chadi, galichka SVG chiqmaydi, oddiy «umamatov.uz» qoladi. */
     .mg-sb-logo,.mg-mobile-logo,.mg-drawer-brand,.mg-banner-brand,.mg-footer-logo { position: relative; }
     .mg-sb-logo::before,.mg-mobile-logo::before,.mg-drawer-brand::before,.mg-banner-brand::before,.mg-footer-logo::before {
       content: ""; position: absolute; z-index: 2; pointer-events: none;
@@ -2281,7 +2281,7 @@
     .mg-banner-brand { --f: 34px; --x: 0px; }
     .mg-footer-logo { --f: 38px; --x: 0px; }
 
-    /* 2027-yil 10-yanvardan keyin avtomatik holat: qalpoq yo'q, «u» kichik, galichka SVG chiqmaydi */
+    /* 2027-yil 4-yanvar 09:00 dan keyin avtomatik holat: qalpoq yo'q, «u» kichik, galichka SVG chiqmaydi */
     html.qish-tugadi .mg-sb-logo::before,
     html.qish-tugadi .mg-mobile-logo::before,
     html.qish-tugadi .mg-drawer-brand::before,
@@ -2294,9 +2294,14 @@
   </style>
   <script>
     (function () {
-      var cutoff = new Date('2027-01-10T00:00:00+05:00').getTime();
-      if (Date.now() >= cutoff) {
-        document.documentElement.classList.add('qish-tugadi');
+      var cutoff = new Date('2027-01-04T09:00:00+05:00').getTime();
+      function tugat() {
+        if (Date.now() >= cutoff) document.documentElement.classList.add('qish-tugadi');
+      }
+      tugat();
+      if (Date.now() < cutoff) {
+        setTimeout(tugat, cutoff - Date.now());
+        document.addEventListener('visibilitychange', tugat);
       }
     })();
   </script>
@@ -3814,7 +3819,7 @@
     })();
   </script>
   <script>/* #home manzilda qolmasin: umamatov.uz */(function(){function c(){if(location.hash==='#home')history.replaceState(null,'',location.pathname+location.search)}c();document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#home"]');if(!a)return;e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});c()})})();</script>
-<script src="qish-bezak.js?v=20261209" defer></script>
+<script src="qish-bezak.js?v=20270101" defer></script>
 <script src="https://umamatov.uz/telegram.js" defer></script>
 
 </body>
