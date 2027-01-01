@@ -2309,8 +2309,8 @@
 <style id="um-ramka">
     /* Kartalar atrofida aylanuvçi sariq-kök ramka */
     @property --um-burchak { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-    .mg-sector-card, .mg-sit-card, .mg-promo-card, .yn-card, .mg-story, .mg-banner, .md-card, .mg-bento-tall, .mg-bento-box, .mg-pop-card, .mg-stats-panel, .mg-cap-item, .mg-author-card, .mo-box, .mo-tile { position: relative; }
-    .mg-sector-card::after, .mg-sit-card::after, .mg-promo-card::after, .yn-card::after, .mg-story::after, .mg-banner::after, .md-card::after, .mg-bento-tall::after, .mg-bento-box::after, .mg-pop-card::after, .mg-stats-panel::after, .mg-cap-item::after, .mg-author-card::after, .mo-box::after, .mo-tile::after {
+    .mg-sector-card, .mg-sit-card, .mg-promo-card, .yn-card, .mg-pop-card { position: relative; }
+    .mg-sector-card::after, .mg-sit-card::after, .mg-promo-card::after, .yn-card::after, .mg-pop-card::after {
       content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 3px; pointer-events: none;
       background: conic-gradient(from var(--um-burchak),
         #1656C9 0 8%, #4FB3FF 20%, #FFD84D 32%, #F5B800 42% 58%, #FFD84D 68%, #4FB3FF 80%, #1656C9 92% 100%);
@@ -2319,12 +2319,11 @@
       mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
       animation: um-aylan 4s linear infinite;
     }
-    .yn-card::after, .mg-story::after, .mg-banner::after, .md-card::after, .mg-bento-tall::after, .mg-bento-box::after { inset: 0; z-index: 3; }
-    .mg-cap-item { padding: 12px; border-radius: 14px; }
+    .yn-card::after { inset: 0; z-index: 3; }
     .um-toxta::after { animation-play-state: paused !important; }
     @keyframes um-aylan { to { --um-burchak: 360deg; } }
     @media (prefers-reduced-motion: reduce) {
-      .mg-sector-card::after, .mg-sit-card::after, .mg-promo-card::after, .yn-card::after, .mg-story::after, .mg-banner::after, .md-card::after, .mg-bento-tall::after, .mg-bento-box::after, .mg-pop-card::after, .mg-stats-panel::after, .mg-cap-item::after, .mg-author-card::after, .mo-box::after, .mo-tile::after { animation: none; }
+      .mg-sector-card::after, .mg-sit-card::after, .mg-promo-card::after, .yn-card::after, .mg-pop-card::after { animation: none; }
     }
   </style>
 </head>
@@ -3859,7 +3858,7 @@
     var umKuzat = new IntersectionObserver(function (r) {
       r.forEach(function (e) { e.target.classList.toggle('um-toxta', !e.isIntersecting); });
     });
-    document.querySelectorAll('.mg-sector-card, .mg-sit-card, .mg-promo-card, .yn-card, .mg-story, .mg-banner, .md-card, .mg-bento-tall, .mg-bento-box, .mg-pop-card, .mg-stats-panel, .mg-cap-item, .mg-author-card, .mo-box, .mo-tile').forEach(function (k) { umKuzat.observe(k); });
+    document.querySelectorAll('.mg-sector-card, .mg-sit-card, .mg-promo-card, .yn-card, .mg-pop-card').forEach(function (k) { umKuzat.observe(k); });
   });
 </script>
 </body>
